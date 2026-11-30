@@ -1,5 +1,5 @@
 {
-  "edicao_padrao": "negocios",
+  "edicao_padrao": "fechamento",
   "data_referencia": "2026-11-30",
   "data_formatada": "30/11/2026",
   "edicoes": {
@@ -245,20 +245,162 @@
       "icone": "🏁",
       "horario": "18h15",
       "titulo": "RADAR DE FECHAMENTO — 30/11/2026",
-      "subtitulo": "Edição de Fechamento prevista para as 18h15 (30/11/2026).",
-      "mercado_geral": {},
-      "acoes_blue_chips": [],
+      "subtitulo": "Ibovespa encerra a segunda-feira aos 178.356 pts; Dólar fecha a R$ 5,57 e S&P 500 marca 7.345 pts",
+      "mercado_geral": {
+        "ibov": {
+          "nome": "Ibovespa",
+          "pontos": "178.356 pts",
+          "valor": "178.356 pts",
+          "variacao": "+0,55%",
+          "positivo": true
+        },
+        "dolar": {
+          "nome": "Dólar Comercial",
+          "valor": "R$ 5,57",
+          "variacao": "+0,15%",
+          "positivo": true
+        },
+        "sp500": {
+          "nome": "S&P 500",
+          "valor": "7.345 pts",
+          "variacao": "+0,65%",
+          "positivo": true
+        },
+        "bitcoin": {
+          "nome": "Bitcoin (BTC)",
+          "valor": "US$ 58.639",
+          "variacao": "-2,17%",
+          "positivo": false
+        },
+        "brent": {
+          "nome": "Petróleo Brent",
+          "valor": "US$ 88,23",
+          "variacao": "-3,88%",
+          "positivo": false
+        }
+      },
+      "acoes_blue_chips": [
+        {
+          "ticker": "PETR4",
+          "nome": "Petrobras PN",
+          "preco": "R$ 41,72",
+          "variacao_dia": "-1,42%",
+          "variacao_mes": "-20,85%",
+          "positivo": false
+        },
+        {
+          "ticker": "VALE3",
+          "nome": "Vale ON",
+          "preco": "R$ 57,80",
+          "variacao_dia": "+0,78%",
+          "variacao_mes": "-6,80%",
+          "positivo": true
+        },
+        {
+          "ticker": "ITUB4",
+          "nome": "Itaú Unibanco PN",
+          "preco": "R$ 43,55",
+          "variacao_dia": "+1,18%",
+          "variacao_mes": "+12,61%",
+          "positivo": true
+        },
+        {
+          "ticker": "WEGE3",
+          "nome": "WEG ON",
+          "preco": "R$ 50,43",
+          "variacao_dia": "+0,20%",
+          "variacao_mes": "+4,28%",
+          "positivo": true
+        },
+        {
+          "ticker": "BBAS3",
+          "nome": "Banco do Brasil ON",
+          "preco": "R$ 16,83",
+          "variacao_dia": "+0,00%",
+          "variacao_mes": "+2,19%",
+          "positivo": true
+        },
+        {
+          "ticker": "BBDC4",
+          "nome": "Bradesco PN",
+          "preco": "R$ 16,04",
+          "variacao_dia": "-0,62%",
+          "variacao_mes": "+15,89%",
+          "positivo": false
+        },
+        {
+          "ticker": "B3SA3",
+          "nome": "B3 ON",
+          "preco": "R$ 17,31",
+          "variacao_dia": "+0,12%",
+          "variacao_mes": "+28,89%",
+          "positivo": true
+        },
+        {
+          "ticker": "PRIO3",
+          "nome": "PRIO ON",
+          "preco": "R$ 63,05",
+          "variacao_dia": "+1,87%",
+          "variacao_mes": "-11,81%",
+          "positivo": true
+        }
+      ],
       "destaques": {
         "titulo": "Destaques entre as blue chips monitoradas",
-        "altas": [],
-        "quedas": []
+        "altas": [
+          {
+            "ticker": "PRIO3",
+            "variacao": "+1,87%"
+          },
+          {
+            "ticker": "ITUB4",
+            "variacao": "+1,18%"
+          }
+        ],
+        "quedas": [
+          {
+            "ticker": "PETR4",
+            "variacao": "-1,42%"
+          },
+          {
+            "ticker": "BBDC4",
+            "variacao": "-0,62%"
+          }
+        ]
       },
-      "leitura_rapida": [],
-      "comparacao_anterior": [],
-      "disponivel": false,
-      "status_publicacao": "Prevista para as 18h15",
+      "leitura_rapida": [
+        {
+          "texto": "A bolsa brasileira encerra as negociações nesta segunda-feira com o Ibovespa em 178.356 pts, em pregão marcado por disciplina seletiva dos investidores.",
+          "fonte": "TradeMap",
+          "link": "https://trademap.com.br"
+        },
+        {
+          "texto": "No câmbio, o dólar registra R$ 5,57 (+0,15%), refletindo fluxo de capitais e o cenário macroeconômico global.",
+          "fonte": "ADVFN",
+          "link": "https://br.advfn.com/jornal"
+        },
+        {
+          "texto": "Entre as commodities, o barril de petróleo Brent finalizou a sessão a US$ 88,23; em Wall Street, o índice S&P 500 registrou 7.345 pts.",
+          "fonte": "Investing",
+          "link": "https://br.investing.com"
+        },
+        {
+          "texto": "No universo cripto, o Bitcoin opera no patamar de US$ 58.639, preservando acompanhamento contínuo pelo motor de longo prazo.",
+          "fonte": "Binance / CoinMarketCap"
+        }
+      ],
+      "comparacao_anterior": [
+        {
+          "texto": "Fechamento nesta segunda-feira consolida as cotações oficiais do dia na B3."
+        },
+        {
+          "texto": "Mercado aguarda a abertura do próximo pregão para novos indicadores."
+        }
+      ],
+      "disponivel": true,
+      "status_publicacao": "Publicado",
       "horario_exibicao": "18h15",
-      "capturado_em": null,
+      "capturado_em": "2026-11-30T18:20:37.971213-03:00",
       "data_referencia": "2026-11-30",
       "data_formatada": "30/11/2026"
     },
