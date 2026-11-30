@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artigos & Guias Educativos de Mercado Financeiro — CafeRadar</title>
+  <meta name="description" content="Central de artigos, guias didáticos e pesquisas quantitativas sobre mercado financeiro, análise técnica, alocação de longo prazo e macroeconomia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="canonical" href="https://caferadar.com.br/artigos/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6721082194258309" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-50J887FJDV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-50J887FJDV');
+  </script>
+
+  <style>
+    .artigos-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 48px 20px;
+      border-radius: var(--raio-lg);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    .artigos-hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .artigos-hero p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .grid-artigos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .card-artigo {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card-artigo:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+      border-color: var(--destaque);
+    }
+    .tag-categoria {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    .tag-macro { background: #dbeafe; color: #1e40af; }
+    .tag-swing { background: #dcfce7; color: #166534; }
+    .tag-gestao { background: #fef3c7; color: #92400e; }
+    .tag-tecnica { background: #f3e8ff; color: #6b21a8; }
+    .card-artigo h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primaria);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .card-artigo p {
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .meta-artigo {
+      font-size: 0.8rem;
+      color: var(--texto-mutado);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .leia-mais {
+      color: var(--destaque);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="cabecalho-portal">
+    <div class="container container-header">
+      <div class="marca-portal">
+        <a href="../" style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+          <div class="logo-icone">CR</div>
+          <div>
+            <div class="portal-titulo">CAFERADAR</div>
+            <p class="portal-slogan">Inteligência Financeira & Análise Quantitativa</p>
+          </div>
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="../" class="nav-link">Início</a>
+        <a href="./" class="nav-link ativa">Artigos & Guias</a>
+        <a href="../edicoes/" class="nav-link">Edições</a>
+        <a href="../calculadora-rendimento.html" class="nav-link">Calculadora</a>
+        <a href="../sobre.html" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:1140px; margin:32px auto 60px;">
+    <div class="artigos-hero">
+      <span style="background:rgba(255,255,255,0.15); font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:9999px; text-transform:uppercase; letter-spacing:0.05em; display:inline-block; margin-bottom:14px;">Educação Financeira & Metodologia</span>
+      <h1>Artigos, Guias & Estudos Quantitativos</h1>
+      <p>Compreenda a fundo os fundamentos matemáticos, estratégias de alocação estrutural, gestão de risco estatística e funcionamento dos mercados globais.</p>
+    </div>
+
+    <div class="grid-artigos">
+      <!-- Artigo 1: Longo Prazo e Tesouro IPCA+ 2038 -->
+      <a href="alocacao-longo-prazo-tesouro-ipca-2038.html" class="card-artigo">
+        <div>
+          <span class="tag-categoria tag-macro">Alocação Estrutural</span>
+          <h2>Alocação de Longo Prazo e a Paridade com o Tesouro IPCA+ 2038</h2>
+          <p>Entenda a metodologia do CafeRadar: como a marcação a mercado do título IPCA+ 2038 serve como referencial de custo de oportunidade e balizador de risco patrimonial.</p>
+        </div>
+        <div class="meta-artigo">
+          <span>Tempo de leitura: 7 min</span>
+          <span class="leia-mais">Ler Guia Completo →</span>
+        </div>
+      </a>
+
+      <!-- Artigo 2: Swing Trade Quantitativo vs Day Trade -->
+      <a href="swing-trade-quantitativo-vs-day-trade.html" class="card-artigo">
+        <div>
+          <span class="tag-categoria tag-swing">Estatística & Trading</span>
+          <h2>Swing Trade Quantitativo vs Day Trade: Por que Eliminar o Viés Emocional</h2>
+          <p>Descubra a diferença prática entre operar setups mecânicos baseados em backtests comprovados na B3 e especular no ruído intradia sem vantagem probabilística.</p>
+        </div>
+        <div class="meta-artigo">
+          <span>Tempo de leitura: 6 min</span>
+          <span class="leia-mais">Ler Guia Completo →</span>
+        </div>
+      </a>
+
+      <!-- Artigo 3: Proteção Cambial e Dolarização -->
+      <a href="protecao-cambial-dolarizacao-carteira.html" class="card-artigo">
+        <div>
+          <span class="tag-categoria tag-macro">Gestão de Carteira</span>
+          <h2>Dolarização Estratégica: O Papel da PTAX na Proteção de Ativos Locais</h2>
+          <p>Como a dinâmica cambial e a taxa PTAX oficial do Banco Central funcionam como amortecedores fundamentais contra choques fiscais e inflacionários domésticos.</p>
+        </div>
+        <div class="meta-artigo">
+          <span>Tempo de leitura: 8 min</span>
+          <span class="leia-mais">Ler Guia Completo →</span>
+        </div>
+      </a>
+
+      <!-- Artigo 4: Médias Móveis SMA 21 e SMA 200 -->
+      <a href="medias-moveis-sma-21-200-b3.html" class="card-artigo">
+        <div>
+          <span class="tag-categoria tag-tecnica">Análise Técnica</span>
+          <h2>Como Interpretar as Médias Móveis SMA 21 e SMA 200 nas Blue Chips da B3</h2>
+          <p>Guia detalhado sobre o uso das médias simples de 21 e 200 períodos para filtrar tendências institucionais, evitar armadilhas e detectar exaustão de movimentos.</p>
+        </div>
+        <div class="meta-artigo">
+          <span>Tempo de leitura: 7 min</span>
+          <span class="leia-mais">Ler Guia Completo →</span>
+        </div>
+      </a>
+
+      <!-- Artigo 5: Gerenciamento de Risco e R:R -->
+      <a href="gerenciamento-risco-relacao-retorno-risco.html" class="card-artigo">
+        <div>
+          <span class="tag-categoria tag-gestao">Gestão de Risco</span>
+          <h2>Gerenciamento de Risco e Assimetria Matemática: A Relação Retorno/Risco</h2>
+          <p>Por que a taxa de acerto por si só não garante rentabilidade sustentável. Como estruturar alvos de +5% com controle de rebaixamento de capital (drawdown).</p>
+        </div>
+        <div class="meta-artigo">
+          <span>Tempo de leitura: 6 min</span>
+          <span class="leia-mais">Ler Guia Completo →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Bloco de Transparência e Disclaimer CVM -->
+    <div style="background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:24px; font-size:0.85rem; color:var(--texto-secundario); line-height:1.6;">
+      <h3 style="font-size:0.95rem; font-weight:700; color:var(--primaria); margin-bottom:8px;">Compromisso Editorial & Transparência Regulatória</h3>
+      <p>Todos os artigos publicados pelo CafeRadar são de caráter exclusivamente educacional, analítico e de pesquisa quantitativa independente, em conformidade com as Resoluções CVM nº 19/2021 e nº 20/2021. Nenhuma publicação constitui oferta pública, recomendação direta de investimento ou consultoria financeira individualizada. Decisões de investimento devem sempre considerar o perfil individual e apetite de risco de cada participante.</p>
+    </div>
+  </main>
+
+  <footer class="rodape-portal">
+    <div class="container" style="text-align:center; padding:24px 0; font-size:0.85rem; color:var(--texto-secundario);">
+      <p>© 2026 CafeRadar. Conteúdo informativo e educacional. <a href="../" style="color:var(--destaque);">Página Inicial</a> · <a href="../sobre.html" style="color:var(--destaque);">Sobre Nós</a> · <a href="../rules.html" style="color:var(--destaque);">Regras do Motor</a> · <a href="../privacy.html" style="color:var(--destaque);">Privacidade</a></p>
+    </div>
+  </footer>
+</body>
+</html>

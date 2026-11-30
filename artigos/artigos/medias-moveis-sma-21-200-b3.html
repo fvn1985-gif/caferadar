@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Médias Móveis SMA 21 e SMA 200 nas Blue Chips da B3 — CafeRadar</title>
+  <meta name="description" content="Guia técnico sobre a aplicação das Médias Móveis Simples (SMA 21 e SMA 200) na análise quantitativa de ações da B3. Tendências institucionais e pontos de gatilho.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="canonical" href="https://caferadar.com.br/artigos/medias-moveis-sma-21-200-b3.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6721082194258309" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-50J887FJDV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-50J887FJDV');
+  </script>
+
+  <style>
+    .artigo-corpo {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-lg);
+      padding: 40px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+      color: #334155;
+      font-size: 1.05rem;
+    }
+    .artigo-cabecalho {
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--borda);
+      padding-bottom: 24px;
+    }
+    .artigo-cabecalho h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primaria);
+      line-height: 1.3;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .artigo-meta {
+      display: flex;
+      gap: 16px;
+      color: var(--texto-secundario);
+      font-size: 0.9rem;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+    .artigo-corpo h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primaria);
+      margin: 36px 0 16px;
+      line-height: 1.4;
+      border-left: 4px solid var(--destaque);
+      padding-left: 12px;
+    }
+    .artigo-corpo p {
+      margin-bottom: 20px;
+    }
+    .artigo-corpo ul, .artigo-corpo ol {
+      margin: 0 0 24px 24px;
+    }
+    .artigo-corpo li {
+      margin-bottom: 8px;
+    }
+    .caixa-destaque {
+      background: #f8fafc;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      padding: 20px 24px;
+      margin: 28px 0;
+      font-size: 0.95rem;
+    }
+    .caixa-destaque strong {
+      color: var(--primaria);
+    }
+    .nav-voltar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--destaque);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .nav-voltar:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="cabecalho-portal">
+    <div class="container container-header">
+      <div class="marca-portal">
+        <a href="../" style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+          <div class="logo-icone">CR</div>
+          <div>
+            <div class="portal-titulo">CAFERADAR</div>
+            <p class="portal-slogan">Inteligência Financeira & Análise Quantitativa</p>
+          </div>
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="../" class="nav-link">Início</a>
+        <a href="./" class="nav-link ativa">Artigos & Guias</a>
+        <a href="../edicoes/" class="nav-link">Edições</a>
+        <a href="../calculadora-rendimento.html" class="nav-link">Calculadora</a>
+        <a href="../sobre.html" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:900px; margin:32px auto 60px;">
+    <a href="./" class="nav-voltar">← Voltar para a Central de Artigos</a>
+
+    <article class="artigo-corpo">
+      <header class="artigo-cabecalho">
+        <span style="background:#f3e8ff; color:#6b21a8; font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:9999px; text-transform:uppercase; display:inline-block; margin-bottom:14px;">Análise Técnica & Indicadores</span>
+        <h1>Como Interpretar as Médias Móveis SMA 21 e SMA 200 nas Blue Chips da B3</h1>
+        <div class="artigo-meta">
+          <span>Por Equipe CafeRadar</span>
+          <span>•</span>
+          <span>Tempo estimado: 7 min de leitura</span>
+          <span>•</span>
+          <span>Indicadores Quantitativos & Price Action</span>
+        </div>
+      </header>
+
+      <p>Dentre as centenas de indicadores técnicos disponíveis nas plataformas de negociação, as <strong>Médias Móveis Simples (Simple Moving Averages - SMA)</strong> continuam sendo a ferramenta mais robusta, objetiva e amplamente utilizada por gestores de fundos institucionais e sistemas quantitativos em todo o mundo.</p>
+
+      <p>No modelo do CafeRadar, utilizamos prioritariamente duas parametrizações clássicas: a <strong>SMA 21 períodos</strong> (curto/médio prazo) e a <strong>SMA 200 períodos</strong> (longo prazo). Entenda a lógica matemática por trás dessa combinação e como aplicá-la com rigor na B3.</p>
+
+      <h2>O Que é a Média Móvel Simples?</h2>
+      <p>A SMA é calculada somando-se os preços de fechamento dos últimos <em>N</em> pregões e dividindo o total pelo número de períodos:</p>
+      <div class="caixa-destaque">
+        <strong>Fórmula:</strong> SMA(N) = (Fechamento_1 + Fechamento_2 + ... + Fechamento_N) / N
+      </div>
+      <p>Ao suavizar a flutuação diária dos preços, a média atua como uma linha dinâmica de centro de gravidade, permitindo identificar com clareza se os compradores ou vendedores mantêm o controle da tendência dominante.</p>
+
+      <h2>1. A Média de Longo Prazo: SMA 200</h2>
+      <p>A média de 200 períodos no gráfico diário corresponde aproximadamente a um ano corrido de negociações no mercado acionário (cerca de 248 a 252 pregões). Ela é o principal termômetro utilizado por grandes fundos de pensão e investidores institucionais globais:</p>
+      <ul>
+        <li><strong>Preço Acima da SMA 200:</strong> Indica regime de mercado altista (Bull Market estrutural). A probabilidade estatística de rompimentos de resistência terem continuidade positiva é significativamente maior.</li>
+        <li><strong>Preço Abaixo da SMA 200:</strong> Sinaliza regime de Bear Market ou desaceleração econômica. Qualquer repique de alta deve ser tratado com prudência, pois a média tende a atuar como uma pesada resistência dinâmica.</li>
+      </ul>
+
+      <h2>2. A Média de Condução Tática: SMA 21</h2>
+      <p>A SMA de 21 períodos corresponde a aproximadamente um mês de pregões na B3. Ela é o indicador predileto para capturar o ritmo e o fôlego das tendências intermediárias:</p>
+      <ul>
+        <li><strong>Toque na Média (Pullback):</strong> Em uma tendência de alta saudável, quando o preço recua temporariamente e encosta na SMA 21 sem rompê-la para baixo, ocorre o setup clássico de "Toque na SMA 21". Trata-se de uma oportunidade técnica onde o ativo descansou sem desconfigurar a estrutura compradora.</li>
+        <li><strong>Rompimento com Volume:</strong> Quando uma ação supera uma resistência anterior após consolidar acima da SMA 21, confirma-se o rompimento de volatilidade.</li>
+      </ul>
+
+      <h2>A Armadilha do Cruzamento Atrasado (Golden Cross & Death Cross)</h2>
+      <p>Muitos operadores iniciantes tentam comprar apenas quando a média rápida cruza a média lenta para cima (o chamado <em>Golden Cross</em>). Embora seja um evento relevante, em mercados laterais ou voláteis como a B3, os cruzamentos diretos chegam com grande atraso, fazendo com que o operador compre no topo ou venda no fundo.</p>
+
+      <p>No CafeRadar, a abordagem é quantitativa: as médias não são usadas para gatilhos cegos de compra, mas sim como <strong>filtros de regime e condições de contorno</strong>. Só são elegíveis para monitoramento ações que apresentem coerência de tendência primária e relação favorável de retorno sobre risco.</p>
+
+      <div class="caixa-destaque">
+        <strong>Conclusão Técnica:</strong> As médias móveis não preveem o futuro; elas mapeiam o presente com clareza matemática. Eliminar a subjetividade ao olhar para um gráfico é o primeiro passo para a consistência operacional.
+      </div>
+    </article>
+
+    <!-- Transparência CVM -->
+    <div style="background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:20px; font-size:0.85rem; color:var(--texto-secundario); line-height:1.6;">
+      <strong>Aviso de Conformidade CVM:</strong> Conteúdo analítico e didático focado em métricas quantitativas de mercado financeiro, nos termos das Resoluções CVM nº 19/2021 e nº 20/2021. Gráficos e indicadores técnicos são ferramentas de estudo estatístico e não representam promessa de lucratividade futura.
+    </div>
+  </main>
+
+  <footer class="rodape-portal">
+    <div class="container" style="text-align:center; padding:24px 0; font-size:0.85rem; color:var(--texto-secundario);">
+      <p>© 2026 CafeRadar. Conteúdo informativo e educacional. <a href="../" style="color:var(--destaque);">Página Inicial</a> · <a href="./" style="color:var(--destaque);">Central de Artigos</a> · <a href="../sobre.html" style="color:var(--destaque);">Sobre Nós</a></p>
+    </div>
+  </footer>
+</body>
+</html>
