@@ -1,6 +1,6 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-04T18:35:16.964027-03:00",
+  "generated_at": "2026-12-04T19:55:47.411465-03:00",
   "reference_date": "2026-12-04",
   "status": "● MONITORAMENTO DIÁRIO ATIVO — 04/12/2026",
   "indicators": {
@@ -62,7 +62,7 @@
       "drawdown_from_high_percent": -50.48,
       "last_close": {
         "date": "2026-12-04",
-        "value": 48312.79
+        "value": 45973.47
       },
       "positive_trend_confirmed": true,
       "valid": true
