@@ -619,6 +619,9 @@ Acompanhe os dados consolidados e a varredura das 59 blue chips da B3 no painel 
 
 🔗 https://caferadar.com.br
 
+Ferramentas gratuitas de carteira B3, simuladores e planilhas de apoio:
+🧰 https://caferadar.com.br/carteira-ir.html
+
 —
 
 $IBOV $USDBRL $BTC $SPX #CafeRadar #BolsaDeValores #MercadoFinanceiro #Investimentos
@@ -836,6 +839,9 @@ Destaques da B3 nesta manhã:
 Acompanhe as cotações completas e o scanner ao vivo:
 
 🔗 https://caferadar.com.br
+
+Ferramentas gratuitas de carteira B3, simuladores e planilhas de apoio:
+🧰 https://caferadar.com.br/carteira-ir.html
 
 —
 
@@ -1113,6 +1119,9 @@ Confira a cobertura completa e os estudos quantitativos de mercado no Café Rada
 
 🔗 https://caferadar.com.br
 
+Ferramentas gratuitas de carteira B3, simuladores e planilhas de apoio:
+🧰 https://caferadar.com.br/carteira-ir.html
+
 —
 
 $IBOV $BOVA11 $USDBRL {cashtags_str}
@@ -1385,6 +1394,9 @@ Confira a auditoria pública e os 173 trades abertos em:
 
 🔗 https://caferadar.com.br/historico-swing.html
 
+Ferramentas gratuitas de carteira B3, backtest Colab e planilhas de apoio:
+🧰 https://caferadar.com.br/carteira-ir.html
+
 —
 
 $IBOV {cashtags_str}
@@ -1591,6 +1603,9 @@ Simule o rendimento comparado na calculadora oficial:
 
 🔗 https://caferadar.com.br/calculadora-rendimento.html
 
+Ferramentas gratuitas de carteira B3, simuladores e planilhas de apoio:
+🧰 https://caferadar.com.br/carteira-ir.html
+
 —
 
 $IBOV $BOVA11 $IVVB11 $BTC
@@ -1717,6 +1732,9 @@ Criamos uma calculadora gratuita no Café Radar que faz essa conta na ponta do l
 
 Simule qualquer valor gratuitamente sem cadastro:
 🔗 https://caferadar.com.br/calculadora-rendimento.html
+
+Ferramentas gratuitas de carteira B3, simuladores e planilhas de apoio:
+🧰 https://caferadar.com.br/carteira-ir.html
 
 —
 $SELIC $CDI $TESOURO

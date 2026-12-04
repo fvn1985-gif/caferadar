@@ -145,6 +145,47 @@ def _construir_bloco_contexto_metodologico(slug_canonico: str) -> str:
         '''
 
 
+def _construir_bloco_ferramentas_portal() -> str:
+    """Retorna bloco de conversão automática para as ferramentas, planilhas e app do portal."""
+    return '''
+      <section class="secao-vitrine-monetizacao" aria-label="Ferramentas e Planilhas do CafeRadar" style="margin-bottom:24px;">
+        <div class="secao-vitrine-cabecalho" style="margin-bottom:14px;">
+          <div>
+            <span class="badge-produto-auto verde">FERRAMENTAS E PLANILHAS DO PORTAL</span>
+            <h2 style="font-size:1.12rem; margin:6px 0 4px;">Organize Sua Carteira B3, Renda Fixa &amp; Estudos Quantitativos</h2>
+            <p>Acesse nossos utilitários gratuitos no navegador ou baixe planilhas e códigos educativos para uso offline permanente.</p>
+          </div>
+        </div>
+        <div class="vitrine-monetizacao-grid">
+          <div class="card-produto-quant">
+            <div>
+              <span class="badge-produto-auto">SIMULADOR GRATUITO</span>
+              <h4 style="margin-top:8px;">Calculadora Poupança vs CDB vs Tesouro Selic</h4>
+              <p>Compare o rendimento líquido real já com a tabela regressiva de Imposto de Renda.</p>
+            </div>
+            <a href="../calculadora-rendimento.html" class="btn-produto-cta secundario">Simular Rendimento ↗</a>
+          </div>
+          <div class="card-produto-quant">
+            <div>
+              <span class="badge-produto-auto verde">LOCAL-FIRST · PRIVACIDADE</span>
+              <h4 style="margin-top:8px;">App Carteira B3 &amp; Apuração de IR / DARF</h4>
+              <p>Importe suas planilhas <code>.xlsx</code> da B3 sem enviar dados financeiros a servidores externos.</p>
+            </div>
+            <a href="../carteira-ir.html" class="btn-produto-cta secundario">Abrir Carteira &amp; IR ↗</a>
+          </div>
+          <div class="card-produto-quant">
+            <div>
+              <span class="badge-produto-auto">PLANILHAS &amp; COLAB</span>
+              <h4 style="margin-top:8px;">Kit Bússola 2038, Backtest Python &amp; Guia IRPF</h4>
+              <p>Planilha de aportes pelo fluxo, notebook de backtest no Google Colab e manual de códigos da Receita.</p>
+            </div>
+            <a href="../carteira-ir.html#kit-ferramentas-pro" class="btn-produto-cta">Ver Kit de Ferramentas ↗</a>
+          </div>
+        </div>
+      </section>
+        '''
+
+
 def _renderizar_tabela_destaques(itens: list[dict], cor_hex: str, msg_vazia: str) -> str:
     """Renderiza tabela estruturada de altas/quedas ou mensagem informativa quando vazia."""
     if not itens:
@@ -397,6 +438,7 @@ def gerar_pagina_edicao(
         meta_robots = '<meta name="robots" content="noindex, nofollow">'
         adsense_head_tag = ""
         bloco_contexto_metodologico = ""
+        bloco_ferramentas_portal = ""
         banner_aviso_sem_captura = '''
       <div style="background:#fffbeb; border:1px solid #fef3c7; border-left:4px solid #f59e0b; border-radius:8px; padding:16px; margin-bottom:24px;">
         <strong style="color:#b45309;">⚠️ Edição sem captura no horário:</strong> <span style="color:#78350f; font-size:0.92rem;">Os dados de pré-mercado das 08h00 não foram capturados nesta data. Conteúdo preservado unicamente para integridade do acervo histórico.</span>
@@ -406,6 +448,7 @@ def gerar_pagina_edicao(
         meta_robots = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
         adsense_head_tag = '\n  <!-- Google AdSense Oficial -->\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6721082194258309" crossorigin="anonymous"></script>'
         bloco_contexto_metodologico = _construir_bloco_contexto_metodologico(slug_canonico)
+        bloco_ferramentas_portal = _construir_bloco_ferramentas_portal()
         banner_aviso_sem_captura = "" 
 
     html = f"""<!DOCTYPE html>
@@ -590,6 +633,7 @@ def gerar_pagina_edicao(
 
       {bloco_mercado_acoes}
       {bloco_contexto_metodologico}
+      {bloco_ferramentas_portal}
 
       <div class="aviso-legal-cvm" style="margin-top:24px;">
         <span class="icone-balanca">⚖️</span>
