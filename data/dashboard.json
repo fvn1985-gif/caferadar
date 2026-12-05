@@ -1,6 +1,6 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-04T19:55:47.411465-03:00",
+  "generated_at": "2026-12-04T23:53:29.587087-03:00",
   "reference_date": "2026-12-04",
   "status": "● MONITORAMENTO DIÁRIO ATIVO — 04/12/2026",
   "indicators": {
@@ -31,7 +31,7 @@
       "filter_active": false,
       "last_sale": {
         "date": "2026-12-04",
-        "value": 5.7034
+        "value": 5.6585
       },
       "sma200": {
         "value": 5.1852,
