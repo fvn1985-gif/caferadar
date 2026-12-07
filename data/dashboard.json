@@ -1,8 +1,8 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-04T23:53:29.587087-03:00",
+  "generated_at": "2026-12-07T08:00:45.402200-03:00",
   "reference_date": "2026-12-04",
-  "status": "● MONITORAMENTO DIÁRIO ATIVO — 04/12/2026",
+  "status": "● PRÉ-MERCADO (07/12/2026 às 08h00) — Aguardando Abertura B3",
   "indicators": {
     "ibov": {
       "fallback_used": false,
@@ -61,8 +61,8 @@
     "bitcoin": {
       "drawdown_from_high_percent": -50.48,
       "last_close": {
-        "date": "2026-12-04",
-        "value": 45973.47
+        "date": "2026-12-07",
+        "value": 47445.01
       },
       "positive_trend_confirmed": true,
       "valid": true
