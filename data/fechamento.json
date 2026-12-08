@@ -1,5 +1,5 @@
 {
-  "edicao_padrao": "abertura",
+  "edicao_padrao": "negocios",
   "data_referencia": "2026-12-08",
   "data_formatada": "08/12/2026",
   "edicoes": {
@@ -80,20 +80,162 @@
       "nome": "Abertura B3",
       "horario": "10h30",
       "horario_exibicao": "10h30",
-      "disponivel": false,
-      "status_publicacao": "Prevista para as 10h30",
+      "disponivel": true,
+      "status_publicacao": "Publicado",
       "titulo": "RADAR DE ABERTURA B3 — 08/12/2026",
-      "subtitulo": "Edição de Abertura B3 prevista para as 10h30 (08/12/2026).",
-      "mercado_geral": {},
-      "leitura_rapida": [],
-      "comparacao_anterior": [],
+      "subtitulo": "Pregão à vista da B3 aberto nesta terça-feira; Ibovespa em 167.640 pts e Dólar a R$ 5,77 na primeira hora de negócios",
+      "mercado_geral": {
+        "ibov": {
+          "nome": "Ibovespa",
+          "pontos": "167.640 pts",
+          "valor": "167.640 pts",
+          "variacao": "-0,71%",
+          "positivo": false
+        },
+        "dolar": {
+          "nome": "Dólar Comercial",
+          "valor": "R$ 5,77",
+          "variacao": "+1,47%",
+          "positivo": true
+        },
+        "sp500": {
+          "nome": "S&P 500 Futuro",
+          "valor": "7.256 pts",
+          "variacao": "+0,04%",
+          "positivo": true
+        },
+        "bitcoin": {
+          "nome": "Bitcoin (BTC)",
+          "valor": "US$ 47.452",
+          "variacao": "+0,11%",
+          "positivo": true
+        },
+        "brent": {
+          "nome": "Petróleo Brent",
+          "valor": "US$ 90,90",
+          "variacao": "+1,47%",
+          "positivo": true
+        }
+      },
+      "leitura_rapida": [
+        {
+          "texto": "Com o pregão regular aberto a partir das 10h00 nesta terça-feira, o Ibovespa marca 167.640 pts na primeira hora de negócios com foco no fluxo institucional.",
+          "fonte": "TradeMap",
+          "link": "https://trademap.com.br"
+        },
+        {
+          "texto": "Grandes bancos e Vale concentram o giro financeiro da abertura, enquanto petroleiras monitoram o barril de petróleo Brent em US$ 90,90.",
+          "fonte": "Visno Invest",
+          "link": "https://visnoinvest.com.br"
+        },
+        {
+          "texto": "No câmbio doméstico, o dólar comercial marca R$ 5,77 (+1,47%) nas primeiras cotações, acompanhando os juros futuros.",
+          "fonte": "ADVFN",
+          "link": "https://br.advfn.com/jornal"
+        },
+        {
+          "texto": "Nos contratos futuros de Wall Street, o S&P 500 Futuro marca 7.256 pts antes da abertura regular de Nova York, enquanto o Bitcoin é negociado a US$ 47.452.",
+          "fonte": "BB InvesTalk"
+        }
+      ],
+      "comparacao_anterior": [
+        {
+          "texto": "Primeira hora de negócios de terça-feira registra a formação de preços após a abertura da B3."
+        },
+        {
+          "texto": "Os alvos de curto prazo e posições ativas podem ser acompanhados na aba Swing Trade (+5%)."
+        }
+      ],
       "destaques": {
         "titulo": "Destaques entre as blue chips monitoradas",
-        "altas": [],
-        "quedas": []
+        "altas": [
+          {
+            "ticker": "BBAS3",
+            "variacao": "+0,99%"
+          },
+          {
+            "ticker": "VALE3",
+            "variacao": "+0,91%"
+          }
+        ],
+        "quedas": [
+          {
+            "ticker": "PETR4",
+            "variacao": "-4,04%"
+          },
+          {
+            "ticker": "B3SA3",
+            "variacao": "-1,16%"
+          }
+        ]
       },
-      "capturado_em": null,
-      "acoes_blue_chips": [],
+      "capturado_em": "2026-12-08T10:30:52.061805-03:00",
+      "acoes_blue_chips": [
+        {
+          "ticker": "PETR4",
+          "nome": "Petrobras PN",
+          "preco": "R$ 40,61",
+          "variacao_dia": "-4,04%",
+          "variacao_mes": "-7,46%",
+          "positivo": false
+        },
+        {
+          "ticker": "VALE3",
+          "nome": "Vale ON",
+          "preco": "R$ 58,65",
+          "variacao_dia": "+0,91%",
+          "variacao_mes": "-11,28%",
+          "positivo": true
+        },
+        {
+          "ticker": "ITUB4",
+          "nome": "Itaú Unibanco PN",
+          "preco": "R$ 39,52",
+          "variacao_dia": "-1,00%",
+          "variacao_mes": "-5,23%",
+          "positivo": false
+        },
+        {
+          "ticker": "WEGE3",
+          "nome": "WEG ON",
+          "preco": "R$ 49,07",
+          "variacao_dia": "+0,14%",
+          "variacao_mes": "-3,29%",
+          "positivo": true
+        },
+        {
+          "ticker": "BBAS3",
+          "nome": "Banco do Brasil ON",
+          "preco": "R$ 15,27",
+          "variacao_dia": "+0,99%",
+          "variacao_mes": "-10,28%",
+          "positivo": true
+        },
+        {
+          "ticker": "BBDC4",
+          "nome": "Bradesco PN",
+          "preco": "R$ 14,12",
+          "variacao_dia": "+0,86%",
+          "variacao_mes": "-3,76%",
+          "positivo": true
+        },
+        {
+          "ticker": "B3SA3",
+          "nome": "B3 ON",
+          "preco": "R$ 15,32",
+          "variacao_dia": "-1,16%",
+          "variacao_mes": "+3,10%",
+          "positivo": false
+        },
+        {
+          "ticker": "PRIO3",
+          "nome": "PRIO ON",
+          "preco": "R$ 58,47",
+          "variacao_dia": "+0,39%",
+          "variacao_mes": "-1,62%",
+          "positivo": true
+        }
+      ],
       "data_referencia": "2026-12-08",
       "data_formatada": "08/12/2026"
     },
@@ -124,20 +266,162 @@
       "nome": "Abertura B3",
       "horario": "10h30",
       "horario_exibicao": "10h30",
-      "disponivel": false,
-      "status_publicacao": "Prevista para as 10h30",
+      "disponivel": true,
+      "status_publicacao": "Publicado",
       "titulo": "RADAR DE ABERTURA B3 — 08/12/2026",
-      "subtitulo": "Edição de Abertura B3 prevista para as 10h30 (08/12/2026).",
-      "mercado_geral": {},
-      "leitura_rapida": [],
-      "comparacao_anterior": [],
+      "subtitulo": "Pregão à vista da B3 aberto nesta terça-feira; Ibovespa em 167.640 pts e Dólar a R$ 5,77 na primeira hora de negócios",
+      "mercado_geral": {
+        "ibov": {
+          "nome": "Ibovespa",
+          "pontos": "167.640 pts",
+          "valor": "167.640 pts",
+          "variacao": "-0,71%",
+          "positivo": false
+        },
+        "dolar": {
+          "nome": "Dólar Comercial",
+          "valor": "R$ 5,77",
+          "variacao": "+1,47%",
+          "positivo": true
+        },
+        "sp500": {
+          "nome": "S&P 500 Futuro",
+          "valor": "7.256 pts",
+          "variacao": "+0,04%",
+          "positivo": true
+        },
+        "bitcoin": {
+          "nome": "Bitcoin (BTC)",
+          "valor": "US$ 47.452",
+          "variacao": "+0,11%",
+          "positivo": true
+        },
+        "brent": {
+          "nome": "Petróleo Brent",
+          "valor": "US$ 90,90",
+          "variacao": "+1,47%",
+          "positivo": true
+        }
+      },
+      "leitura_rapida": [
+        {
+          "texto": "Com o pregão regular aberto a partir das 10h00 nesta terça-feira, o Ibovespa marca 167.640 pts na primeira hora de negócios com foco no fluxo institucional.",
+          "fonte": "TradeMap",
+          "link": "https://trademap.com.br"
+        },
+        {
+          "texto": "Grandes bancos e Vale concentram o giro financeiro da abertura, enquanto petroleiras monitoram o barril de petróleo Brent em US$ 90,90.",
+          "fonte": "Visno Invest",
+          "link": "https://visnoinvest.com.br"
+        },
+        {
+          "texto": "No câmbio doméstico, o dólar comercial marca R$ 5,77 (+1,47%) nas primeiras cotações, acompanhando os juros futuros.",
+          "fonte": "ADVFN",
+          "link": "https://br.advfn.com/jornal"
+        },
+        {
+          "texto": "Nos contratos futuros de Wall Street, o S&P 500 Futuro marca 7.256 pts antes da abertura regular de Nova York, enquanto o Bitcoin é negociado a US$ 47.452.",
+          "fonte": "BB InvesTalk"
+        }
+      ],
+      "comparacao_anterior": [
+        {
+          "texto": "Primeira hora de negócios de terça-feira registra a formação de preços após a abertura da B3."
+        },
+        {
+          "texto": "Os alvos de curto prazo e posições ativas podem ser acompanhados na aba Swing Trade (+5%)."
+        }
+      ],
       "destaques": {
         "titulo": "Destaques entre as blue chips monitoradas",
-        "altas": [],
-        "quedas": []
+        "altas": [
+          {
+            "ticker": "BBAS3",
+            "variacao": "+0,99%"
+          },
+          {
+            "ticker": "VALE3",
+            "variacao": "+0,91%"
+          }
+        ],
+        "quedas": [
+          {
+            "ticker": "PETR4",
+            "variacao": "-4,04%"
+          },
+          {
+            "ticker": "B3SA3",
+            "variacao": "-1,16%"
+          }
+        ]
       },
-      "capturado_em": null,
-      "acoes_blue_chips": [],
+      "capturado_em": "2026-12-08T10:30:52.061805-03:00",
+      "acoes_blue_chips": [
+        {
+          "ticker": "PETR4",
+          "nome": "Petrobras PN",
+          "preco": "R$ 40,61",
+          "variacao_dia": "-4,04%",
+          "variacao_mes": "-7,46%",
+          "positivo": false
+        },
+        {
+          "ticker": "VALE3",
+          "nome": "Vale ON",
+          "preco": "R$ 58,65",
+          "variacao_dia": "+0,91%",
+          "variacao_mes": "-11,28%",
+          "positivo": true
+        },
+        {
+          "ticker": "ITUB4",
+          "nome": "Itaú Unibanco PN",
+          "preco": "R$ 39,52",
+          "variacao_dia": "-1,00%",
+          "variacao_mes": "-5,23%",
+          "positivo": false
+        },
+        {
+          "ticker": "WEGE3",
+          "nome": "WEG ON",
+          "preco": "R$ 49,07",
+          "variacao_dia": "+0,14%",
+          "variacao_mes": "-3,29%",
+          "positivo": true
+        },
+        {
+          "ticker": "BBAS3",
+          "nome": "Banco do Brasil ON",
+          "preco": "R$ 15,27",
+          "variacao_dia": "+0,99%",
+          "variacao_mes": "-10,28%",
+          "positivo": true
+        },
+        {
+          "ticker": "BBDC4",
+          "nome": "Bradesco PN",
+          "preco": "R$ 14,12",
+          "variacao_dia": "+0,86%",
+          "variacao_mes": "-3,76%",
+          "positivo": true
+        },
+        {
+          "ticker": "B3SA3",
+          "nome": "B3 ON",
+          "preco": "R$ 15,32",
+          "variacao_dia": "-1,16%",
+          "variacao_mes": "+3,10%",
+          "positivo": false
+        },
+        {
+          "ticker": "PRIO3",
+          "nome": "PRIO ON",
+          "preco": "R$ 58,47",
+          "variacao_dia": "+0,39%",
+          "variacao_mes": "-1,62%",
+          "positivo": true
+        }
+      ],
       "data_referencia": "2026-12-08",
       "data_formatada": "08/12/2026"
     }
