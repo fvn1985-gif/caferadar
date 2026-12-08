@@ -1,8 +1,8 @@
 {
-  "atualizado_em": "07/12/2026 às 18h30",
-  "data_referencia": "2026-12-07",
-  "data_execucao_scanner": "07/12/2026 às 18h30",
-  "data_exportacao": "07/12/2026 às 18h30",
+  "atualizado_em": "08/12/2026 às 18h30",
+  "data_referencia": "2026-12-08",
+  "data_execucao_scanner": "08/12/2026 às 18h30",
+  "data_exportacao": "08/12/2026 às 18h30",
   "status_frescor": "ATUALIZADO",
   "dias_uteis_defasagem": 0,
   "estrategia": {
@@ -15,14 +15,14 @@
     "operacoes_em_aberto": 19,
     "operacoes_abertas_vermelho": 18,
     "tempo_medio_posicao": "11 pregões (mediana)",
-    "status_scanner": "Scanner Atualizado (07/12/2026 às 18h30)",
+    "status_scanner": "Scanner Atualizado (08/12/2026 às 18h30)",
     "nota_metodologica": "Sem stop loss, toda operação encerrada fecha no alvo por construção; o risco está nas posições em aberto. Backtest de 23/10/2025 a 23/10/2026, não é histórico de operações reais."
   },
   "resumo_pregão_hoje": {
     "oportunidades": 0,
     "ressalvas": 1,
-    "aguardando": 2,
-    "desfavoravel": 56
+    "aguardando": 1,
+    "desfavoravel": 57
   },
   "posicoes_destaque": [
     {
@@ -37,17 +37,6 @@
       "status_badge": "Aguardando"
     },
     {
-      "ticker": "BMOB3",
-      "empresa": "Bemobi ON",
-      "categoria": "AGUARDAR",
-      "setup": "Monitorando Média",
-      "preco_entrada": "Monitorando",
-      "alvo_saida": "Alvo +5,0%",
-      "variacao_atual": "—",
-      "dias_aberto": 0,
-      "status_badge": "Aguardar Gatilho"
-    },
-    {
       "ticker": "CSMG3",
       "empresa": "Copasa ON",
       "categoria": "AGUARDAR",
@@ -57,6 +46,39 @@
       "variacao_atual": "—",
       "dias_aberto": 0,
       "status_badge": "Aguardar Gatilho"
+    },
+    {
+      "ticker": "SBSP3",
+      "empresa": "Sabesp ON",
+      "categoria": "DESFAVORAVEL",
+      "setup": "Monitorando Média",
+      "preco_entrada": "Monitorando",
+      "alvo_saida": "Alvo +5,0%",
+      "variacao_atual": "—",
+      "dias_aberto": 0,
+      "status_badge": "Desfavorável"
+    },
+    {
+      "ticker": "VIVT3",
+      "empresa": "Telefônica Brasil ON",
+      "categoria": "DESFAVORAVEL",
+      "setup": "Monitorando Média",
+      "preco_entrada": "Monitorando",
+      "alvo_saida": "Alvo +5,0%",
+      "variacao_atual": "—",
+      "dias_aberto": 0,
+      "status_badge": "Desfavorável"
+    },
+    {
+      "ticker": "BRAP4",
+      "empresa": "Bradespar PN",
+      "categoria": "DESFAVORAVEL",
+      "setup": "Monitorando Média",
+      "preco_entrada": "Monitorando",
+      "alvo_saida": "Alvo +5,0%",
+      "variacao_atual": "—",
+      "dias_aberto": 0,
+      "status_badge": "Desfavorável"
     },
     {
       "ticker": "LEVE3",
@@ -70,8 +92,8 @@
       "status_badge": "Desfavorável"
     },
     {
-      "ticker": "MBRF3",
-      "empresa": "Marfrig ON",
+      "ticker": "CPFE3",
+      "empresa": "CPFL Energia ON",
       "categoria": "DESFAVORAVEL",
       "setup": "Monitorando Média",
       "preco_entrada": "Monitorando",
@@ -81,8 +103,8 @@
       "status_badge": "Desfavorável"
     },
     {
-      "ticker": "ALOS3",
-      "empresa": "Allos ON",
+      "ticker": "DIRR3",
+      "empresa": "Direcional ON",
       "categoria": "DESFAVORAVEL",
       "setup": "Monitorando Média",
       "preco_entrada": "Monitorando",
@@ -92,8 +114,8 @@
       "status_badge": "Desfavorável"
     },
     {
-      "ticker": "LAVV3",
-      "empresa": "Lavvi ON",
+      "ticker": "EGIE3",
+      "empresa": "Engie Brasil ON",
       "categoria": "DESFAVORAVEL",
       "setup": "Monitorando Média",
       "preco_entrada": "Monitorando",
@@ -103,30 +125,8 @@
       "status_badge": "Desfavorável"
     },
     {
-      "ticker": "TIMS3",
-      "empresa": "TIM Brasil ON",
-      "categoria": "DESFAVORAVEL",
-      "setup": "Monitorando Média",
-      "preco_entrada": "Monitorando",
-      "alvo_saida": "Alvo +5,0%",
-      "variacao_atual": "—",
-      "dias_aberto": 0,
-      "status_badge": "Desfavorável"
-    },
-    {
-      "ticker": "ITSA4",
-      "empresa": "Itaúsa PN",
-      "categoria": "DESFAVORAVEL",
-      "setup": "Monitorando Média",
-      "preco_entrada": "Monitorando",
-      "alvo_saida": "Alvo +5,0%",
-      "variacao_atual": "—",
-      "dias_aberto": 0,
-      "status_badge": "Desfavorável"
-    },
-    {
-      "ticker": "BBDC3",
-      "empresa": "Bradesco ON",
+      "ticker": "ENGI11",
+      "empresa": "Energisa Unit",
       "categoria": "DESFAVORAVEL",
       "setup": "Monitorando Média",
       "preco_entrada": "Monitorando",
