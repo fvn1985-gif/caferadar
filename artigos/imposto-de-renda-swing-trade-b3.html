@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imposto de Renda no Swing Trade B3: Isenção, DARF e Prejuízos — CafeRadar</title>
+  <meta name="description" content="Guia prático sobre tributação no Swing Trade de ações na B3: regra de isenção de R$ 20 mil, alíquota de 15%, cálculo do DARF e compensação de prejuízos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="canonical" href="https://caferadar.com.br/artigos/imposto-de-renda-swing-trade-b3.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6721082194258309" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-50J887FJDV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-50J887FJDV');
+  </script>
+
+  <style>
+    .artigo-corpo {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-lg);
+      padding: 40px;
+      margin-bottom: 40px;
+      line-height: 1.8;
+      color: #334155;
+      font-size: 1.05rem;
+    }
+    .artigo-cabecalho { margin-bottom: 32px; border-bottom: 1px solid var(--borda); padding-bottom: 24px; }
+    .artigo-cabecalho h1 { font-size: 2.2rem; font-weight: 800; color: var(--primaria); line-height: 1.3; margin-bottom: 16px; }
+    .artigo-meta { display: flex; gap: 16px; color: var(--texto-secundario); font-size: 0.9rem; font-weight: 500; flex-wrap: wrap; }
+    .artigo-corpo h2 { font-size: 1.5rem; font-weight: 700; color: var(--primaria); margin: 36px 0 16px; border-left: 4px solid var(--destaque); padding-left: 12px; }
+    .artigo-corpo p { margin-bottom: 20px; }
+    .artigo-corpo ul, .artigo-corpo ol { margin: 0 0 24px 24px; }
+    .artigo-corpo li { margin-bottom: 8px; }
+    .caixa-destaque { background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 20px 24px; margin: 28px 0; font-size: 0.95rem; }
+    .tabela-didatica { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.95rem; }
+    .tabela-didatica th, .tabela-didatica td { border: 1px solid var(--borda); padding: 12px 16px; text-align: left; }
+    .tabela-didatica th { background: #f1f5f9; color: var(--primaria); font-weight: 700; }
+    .nav-voltar { display: inline-flex; align-items: center; gap: 8px; color: var(--destaque); text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <header class="cabecalho-portal">
+    <div class="container container-header">
+      <div class="marca-portal">
+        <a href="../" style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+          <div class="logo-icone">CR</div>
+          <div>
+            <div class="portal-titulo">CAFERADAR</div>
+            <p class="portal-slogan">Inteligência Financeira &amp; Análise Quantitativa</p>
+          </div>
+        </a>
+      </div>
+      <nav class="nav-links">
+        <a href="../" class="nav-link">Início</a>
+        <a href="./" class="nav-link ativa">Artigos &amp; Guias</a>
+        <a href="../edicoes/" class="nav-link">Edições</a>
+        <a href="../calculadora-rendimento.html" class="nav-link">Calculadora</a>
+        <a href="../sobre.html" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:900px; margin:32px auto 60px;">
+    <a href="./" class="nav-voltar">← Voltar para a Central de Artigos</a>
+
+    <article class="artigo-corpo">
+      <header class="artigo-cabecalho">
+        <span style="background:#dcfce7; color:#166534; font-size:0.8rem; font-weight:700; padding:4px 12px; border-radius:9999px; text-transform:uppercase; display:inline-block; margin-bottom:14px;">Tributação &amp; B3</span>
+        <h1>Imposto de Renda no Swing Trade B3: Isenção de R$ 20 mil, DARF e Prejuízos</h1>
+        <div class="artigo-meta">
+          <span>Por <strong>Fernando Vieira</strong></span>
+          <span>•</span>
+          <span>Publicado e atualizado em 09/12/2026</span>
+          <span>•</span>
+          <span>Tempo estimado: 7 min de leitura</span>
+        </div>
+      </header>
+
+      <p>Ao estruturar operações de Swing Trade na B3, muitos investidores concentram toda a atenção nos pontos de entrada e saída, mas negligenciam um componente decisivo da rentabilidade líquida: a <strong>eficiência tributária</strong>. Conhecer as regras da Receita Federal para operações normais (compra e venda em dias diferentes) evita multas, juros e pagamentos desnecessários de imposto.</p>
+
+      <h2>1. A Regra da Isenção de R$ 20.000 no Mês</h2>
+      <p>Para pessoas físicas operando ações no mercado à vista da B3 em operações de Swing Trade, existe um benefício fiscal relevante: se a <strong>soma total das vendas</strong> realizadas dentro de um mesmo mês-calendário for igual ou inferior a <strong>R$ 20.000,00</strong>, o lucro líquido obtido nessas vendas é <strong>isento de Imposto de Renda</strong>.</p>
+      <p>Vale observar que o limite considera o <em>volume financeiro vendido</em> (e não apenas o lucro), e se aplica exclusivamente a ações no mercado à vista em operações normais. ETFs, FIIs, BDRs e operações de Day Trade não contam com essa faixa de isenção.</p>
+
+      <table class="tabela-didatica">
+        <thead>
+          <tr>
+            <th>Modalidade</th>
+            <th>Alíquota de IR</th>
+            <th>Isenção Mensal de Vendas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Swing Trade (Ações à vista)</td>
+            <td>15% sobre o lucro líquido</td>
+            <td>Sim, até R$ 20.000/mês</td>
+          </tr>
+          <tr>
+            <td>Day Trade (Ações)</td>
+            <td>20% sobre o lucro líquido</td>
+            <td>Não possui isenção</td>
+          </tr>
+          <tr>
+            <td>ETFs de Renda Variável</td>
+            <td>15% (Swing) / 20% (Day)</td>
+            <td>Não possui isenção</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Como Calcular o Preço Médio e o DARF</h2>
+      <p>Quando as vendas mensais de ações superam R$ 20.000,00 e há lucro líquido apurado, a alíquota aplicável é de <strong>15%</strong>. O cálculo deve considerar o <strong>preço médio ponderado de aquisição</strong> (incluindo corretagem e emolumentos da B3) subtraído do valor líquido da venda.</p>
+      <p>O recolhimento é feito por meio do <strong>DARF (código 6015 para Pessoa Física)</strong> até o último dia útil do mês subsequente ao da apuração. Valores inferiores a R$ 10,00 acumulam para o mês seguinte.</p>
+
+      <h2>3. Compensação de Prejuízos Acumulados</h2>
+      <p>Prejuízos realizados em meses anteriores em operações normais de Swing Trade podem ser abatidos de lucros futuros na mesma modalidade, sem prazo de validade, desde que devidamente declarados na ficha de Renda Variável da Declaração Anual do IRPF. Prejuízos de Swing Trade só compensam lucros de Swing Trade (não se misturam com Day Trade).</p>
+
+      <div class="caixa-destaque">
+        <strong>Ferramenta Gratuita:</strong> Você pode simular e organizar seu preço médio e apuração mensal diretamente na aba <a href="../carteira-ir.html" style="color:var(--destaque); font-weight:700;">Carteira &amp; IR</a> aqui no CafeRadar.
+      </div>
+
+      <div class="caixa-destaque" style="margin-top:32px; border-left:4px solid var(--primaria);">
+        <strong>Fontes Primárias &amp; Referências Oficiais:</strong>
+        <ul style="margin:10px 0 0 20px;">
+          <li><a href="https://www.gov.br/receitafederal" target="_blank" rel="noopener noreferrer" style="color:var(--destaque);">Receita Federal do Brasil — Normas de Renda Variável</a></li>
+          <li><a href="https://www.b3.com.br" target="_blank" rel="noopener noreferrer" style="color:var(--destaque);">B3 — Brasil, Bolsa, Balcão (Custos e Emolumentos)</a></li>
+          <li><a href="https://www.gov.br/cvm" target="_blank" rel="noopener noreferrer" style="color:var(--destaque);">CVM — Comissão de Valores Mobiliários</a></li>
+        </ul>
+      </div>
+
+      <div style="display:flex; gap:16px; align-items:flex-start; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:20px; margin-top:28px;">
+        <div style="width:48px; height:48px; border-radius:50%; background:var(--primaria); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0;">FV</div>
+        <div>
+          <strong style="color:var(--primaria); font-size:1rem;">Sobre o Autor: Fernando Vieira</strong>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--texto-secundario); line-height:1.5;">Pesquisador e desenvolvedor de ferramentas quantitativas com mais de 10 anos de experiência no mercado financeiro brasileiro. Idealizador do CafeRadar, atua na modelagem estatística de ativos, gestão de risco e educação financeira independente.</p>
+        </div>
+      </div>
+    </article>
+
+    <div style="background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:20px; font-size:0.85rem; color:var(--texto-secundario); line-height:1.6;">
+      <strong>Aviso Legal:</strong> Conteúdo estritamente informativo e educacional, não substituindo orientação contábil ou tributária individualizada.
+    </div>
+  </main>
+
+  <footer class="rodape-portal">
+    <div class="container" style="text-align:center; padding:24px 0; font-size:0.85rem; color:var(--texto-secundario);">
+      <p>© 2026 CafeRadar. <a href="../" style="color:var(--destaque);">Início</a> · <a href="./" style="color:var(--destaque);">Artigos</a> · <a href="../sobre.html" style="color:var(--destaque);">Sobre</a> · <a href="../contato.html" style="color:var(--destaque);">Contato</a> · <a href="../termos.html" style="color:var(--destaque);">Termos</a></p>
+    </div>
+  </footer>
+</body>
+</html>
