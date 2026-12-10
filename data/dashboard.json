@@ -1,6 +1,6 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-09T18:20:38.928456-03:00",
+  "generated_at": "2026-12-09T22:14:20.814193-03:00",
   "reference_date": "2026-12-09",
   "status": "● MONITORAMENTO DIÁRIO ATIVO — 09/12/2026",
   "indicators": {
@@ -9,7 +9,7 @@
       "freshness_limit_calendar_days": 5,
       "last_close": {
         "date": "2026-12-09",
-        "value": 167990.66
+        "value": 168112.33
       },
       "last_close_age_calendar_days": 0,
       "sma200": {
