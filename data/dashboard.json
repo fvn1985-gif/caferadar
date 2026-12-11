@@ -1,8 +1,8 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-11T01:02:30.342204-03:00",
+  "generated_at": "2026-12-11T03:45:31.357996-03:00",
   "reference_date": "2026-12-10",
-  "status": "● PRÉ-MERCADO (11/12/2026 às 01h02) — Aguardando Abertura B3",
+  "status": "● PRÉ-MERCADO (11/12/2026 às 03h45) — Aguardando Abertura B3",
   "indicators": {
     "ibov": {
       "fallback_used": false,
@@ -62,7 +62,7 @@
       "drawdown_from_high_percent": -50.48,
       "last_close": {
         "date": "2026-12-11",
-        "value": 46634.27
+        "value": 46853.11
       },
       "positive_trend_confirmed": true,
       "valid": true
