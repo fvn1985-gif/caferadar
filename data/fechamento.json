@@ -10,7 +10,7 @@
       "disponivel": true,
       "status_publicacao": "Publicado",
       "titulo": "ESPECIAL DE FIM DE SEMANA: MAPA DA SEMANA — 12/12/2026",
-      "subtitulo": "Especial de Fim de Semana (neste sábado): panorama com Dólar em R$ 5,78, Brent a US$ 84,77 e Bitcoin 24h em US$ 47.477",
+      "subtitulo": "Especial de Fim de Semana (neste sábado): panorama com Dólar em R$ 5,78, Brent a US$ 84,77 e Bitcoin 24h em US$ 47.640",
       "mercado_geral": {
         "dolar": {
           "nome": "Dólar Comercial",
@@ -26,8 +26,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.477",
-          "variacao": "+1,16%",
+          "valor": "US$ 47.640",
+          "variacao": "+1,51%",
           "positivo": true
         },
         "brent": {
@@ -51,7 +51,7 @@
           "link": "https://www.bcb.gov.br/publicacoes/focus"
         },
         {
-          "texto": "No mercado cripto — único ativo de liquidez global contínua 24/7 — o Bitcoin opera neste sábado em US$ 47.477.",
+          "texto": "No mercado cripto — único ativo de liquidez global contínua 24/7 — o Bitcoin opera neste sábado em US$ 47.640.",
           "fonte": "Binance / CoinDesk"
         },
         {
@@ -96,14 +96,14 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
+      "capturado_em": "2026-12-12T08:01:25.094544-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
           "nome": "Petrobras PN",
           "preco": "R$ 39,79",
           "variacao_dia": "-4,07%",
-          "variacao_mes": "-2,08%",
+          "variacao_mes": "-5,93%",
           "positivo": false
         },
         {
@@ -111,7 +111,7 @@
           "nome": "Vale ON",
           "preco": "R$ 57,99",
           "variacao_dia": "+1,93%",
-          "variacao_mes": "-11,02%",
+          "variacao_mes": "-10,00%",
           "positivo": true
         },
         {
@@ -119,7 +119,7 @@
           "nome": "Itaú Unibanco PN",
           "preco": "R$ 38,80",
           "variacao_dia": "+0,75%",
-          "variacao_mes": "-7,49%",
+          "variacao_mes": "-6,96%",
           "positivo": true
         },
         {
@@ -127,7 +127,7 @@
           "nome": "WEG ON",
           "preco": "R$ 47,48",
           "variacao_dia": "-1,00%",
-          "variacao_mes": "-7,91%",
+          "variacao_mes": "-8,00%",
           "positivo": false
         },
         {
@@ -135,23 +135,23 @@
           "nome": "Banco do Brasil ON",
           "preco": "R$ 15,30",
           "variacao_dia": "-0,07%",
-          "variacao_mes": "-7,52%",
+          "variacao_mes": "-9,41%",
           "positivo": false
         },
         {
           "ticker": "BBDC4",
           "nome": "Bradesco PN",
           "preco": "R$ 13,77",
-          "variacao_dia": "-0,00%",
-          "variacao_mes": "-3,58%",
-          "positivo": false
+          "variacao_dia": "+0,00%",
+          "variacao_mes": "-3,79%",
+          "positivo": true
         },
         {
           "ticker": "B3SA3",
           "nome": "B3 ON",
           "preco": "R$ 14,96",
           "variacao_dia": "+0,13%",
-          "variacao_mes": "+1,01%",
+          "variacao_mes": "+1,08%",
           "positivo": true
         },
         {
@@ -159,7 +159,7 @@
           "nome": "PRIO ON",
           "preco": "R$ 55,07",
           "variacao_dia": "-7,07%",
-          "variacao_mes": "-4,18%",
+          "variacao_mes": "-10,41%",
           "positivo": false
         }
       ],
@@ -196,8 +196,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.477",
-          "variacao": "+1,16%",
+          "valor": "US$ 47.640",
+          "variacao": "+1,51%",
           "positivo": true
         },
         "brent": {
@@ -222,7 +222,7 @@
           "fonte": "Calculadora CafeRadar"
         },
         {
-          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.477) integram o painel de monitoramento internacional.",
+          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.640) integram o painel de monitoramento internacional.",
           "fonte": "ADVFN",
           "link": "https://br.advfn.com/jornal"
         }
@@ -258,14 +258,14 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
+      "capturado_em": "2026-12-12T08:01:25.094544-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
           "nome": "Petrobras PN",
           "preco": "R$ 39,79",
           "variacao_dia": "-4,07%",
-          "variacao_mes": "-2,08%",
+          "variacao_mes": "-5,93%",
           "positivo": false
         },
         {
@@ -273,7 +273,7 @@
           "nome": "Vale ON",
           "preco": "R$ 57,99",
           "variacao_dia": "+1,93%",
-          "variacao_mes": "-11,02%",
+          "variacao_mes": "-10,00%",
           "positivo": true
         },
         {
@@ -281,7 +281,7 @@
           "nome": "Itaú Unibanco PN",
           "preco": "R$ 38,80",
           "variacao_dia": "+0,75%",
-          "variacao_mes": "-7,49%",
+          "variacao_mes": "-6,96%",
           "positivo": true
         },
         {
@@ -289,7 +289,7 @@
           "nome": "WEG ON",
           "preco": "R$ 47,48",
           "variacao_dia": "-1,00%",
-          "variacao_mes": "-7,91%",
+          "variacao_mes": "-8,00%",
           "positivo": false
         },
         {
@@ -297,23 +297,23 @@
           "nome": "Banco do Brasil ON",
           "preco": "R$ 15,30",
           "variacao_dia": "-0,07%",
-          "variacao_mes": "-7,52%",
+          "variacao_mes": "-9,41%",
           "positivo": false
         },
         {
           "ticker": "BBDC4",
           "nome": "Bradesco PN",
           "preco": "R$ 13,77",
-          "variacao_dia": "-0,00%",
-          "variacao_mes": "-3,58%",
-          "positivo": false
+          "variacao_dia": "+0,00%",
+          "variacao_mes": "-3,79%",
+          "positivo": true
         },
         {
           "ticker": "B3SA3",
           "nome": "B3 ON",
           "preco": "R$ 14,96",
           "variacao_dia": "+0,13%",
-          "variacao_mes": "+1,01%",
+          "variacao_mes": "+1,08%",
           "positivo": true
         },
         {
@@ -321,7 +321,7 @@
           "nome": "PRIO ON",
           "preco": "R$ 55,07",
           "variacao_dia": "-7,07%",
-          "variacao_mes": "-4,18%",
+          "variacao_mes": "-10,41%",
           "positivo": false
         }
       ],
@@ -334,7 +334,7 @@
       "icone": "🏁",
       "horario": "18h15",
       "titulo": "ESPECIAL DE FIM DE SEMANA: BALANÇO DA SEMANA — 12/12/2026",
-      "subtitulo": "Balanço Consolidado B3 (neste sábado): Ibovespa em 165.174 pts, Dólar a R$ 5,78 e Bitcoin 24h em US$ 47.477",
+      "subtitulo": "Balanço Consolidado B3 (neste sábado): Ibovespa em 165.174 pts, Dólar a R$ 5,78 e Bitcoin 24h em US$ 47.640",
       "mercado_geral": {
         "ibov": {
           "nome": "Ibovespa",
@@ -357,8 +357,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.477",
-          "variacao": "+1,16%",
+          "valor": "US$ 47.640",
+          "variacao": "+1,51%",
           "positivo": true
         },
         "brent": {
@@ -374,7 +374,7 @@
           "nome": "Petrobras PN",
           "preco": "R$ 39,79",
           "variacao_dia": "-4,07%",
-          "variacao_mes": "-2,08%",
+          "variacao_mes": "-5,93%",
           "positivo": false
         },
         {
@@ -382,7 +382,7 @@
           "nome": "Vale ON",
           "preco": "R$ 57,99",
           "variacao_dia": "+1,93%",
-          "variacao_mes": "-11,02%",
+          "variacao_mes": "-10,00%",
           "positivo": true
         },
         {
@@ -390,7 +390,7 @@
           "nome": "Itaú Unibanco PN",
           "preco": "R$ 38,80",
           "variacao_dia": "+0,75%",
-          "variacao_mes": "-7,49%",
+          "variacao_mes": "-6,96%",
           "positivo": true
         },
         {
@@ -398,7 +398,7 @@
           "nome": "WEG ON",
           "preco": "R$ 47,48",
           "variacao_dia": "-1,00%",
-          "variacao_mes": "-7,91%",
+          "variacao_mes": "-8,00%",
           "positivo": false
         },
         {
@@ -406,23 +406,23 @@
           "nome": "Banco do Brasil ON",
           "preco": "R$ 15,30",
           "variacao_dia": "-0,07%",
-          "variacao_mes": "-7,52%",
+          "variacao_mes": "-9,41%",
           "positivo": false
         },
         {
           "ticker": "BBDC4",
           "nome": "Bradesco PN",
           "preco": "R$ 13,77",
-          "variacao_dia": "-0,00%",
-          "variacao_mes": "-3,58%",
-          "positivo": false
+          "variacao_dia": "+0,00%",
+          "variacao_mes": "-3,79%",
+          "positivo": true
         },
         {
           "ticker": "B3SA3",
           "nome": "B3 ON",
           "preco": "R$ 14,96",
           "variacao_dia": "+0,13%",
-          "variacao_mes": "+1,01%",
+          "variacao_mes": "+1,08%",
           "positivo": true
         },
         {
@@ -430,7 +430,7 @@
           "nome": "PRIO ON",
           "preco": "R$ 55,07",
           "variacao_dia": "-7,07%",
-          "variacao_mes": "-4,18%",
+          "variacao_mes": "-10,41%",
           "positivo": false
         }
       ],
@@ -474,7 +474,7 @@
           "link": "https://br.investing.com"
         },
         {
-          "texto": "Em negociação contínua 24h, o Bitcoin opera em US$ 47.477.",
+          "texto": "Em negociação contínua 24h, o Bitcoin opera em US$ 47.640.",
           "fonte": "Binance / CoinMarketCap"
         }
       ],
@@ -489,7 +489,7 @@
       "disponivel": true,
       "status_publicacao": "Publicado",
       "horario_exibicao": "Consolidado",
-      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
+      "capturado_em": "2026-12-12T08:01:25.094544-03:00",
       "data_referencia": "2026-12-12",
       "data_formatada": "12/12/2026"
     },
@@ -523,8 +523,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.477",
-          "variacao": "+1,16%",
+          "valor": "US$ 47.640",
+          "variacao": "+1,51%",
           "positivo": true
         },
         "brent": {
@@ -549,7 +549,7 @@
           "fonte": "Calculadora CafeRadar"
         },
         {
-          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.477) integram o painel de monitoramento internacional.",
+          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.640) integram o painel de monitoramento internacional.",
           "fonte": "ADVFN",
           "link": "https://br.advfn.com/jornal"
         }
@@ -585,14 +585,14 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
+      "capturado_em": "2026-12-12T08:01:25.094544-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
           "nome": "Petrobras PN",
           "preco": "R$ 39,79",
           "variacao_dia": "-4,07%",
-          "variacao_mes": "-2,08%",
+          "variacao_mes": "-5,93%",
           "positivo": false
         },
         {
@@ -600,7 +600,7 @@
           "nome": "Vale ON",
           "preco": "R$ 57,99",
           "variacao_dia": "+1,93%",
-          "variacao_mes": "-11,02%",
+          "variacao_mes": "-10,00%",
           "positivo": true
         },
         {
@@ -608,7 +608,7 @@
           "nome": "Itaú Unibanco PN",
           "preco": "R$ 38,80",
           "variacao_dia": "+0,75%",
-          "variacao_mes": "-7,49%",
+          "variacao_mes": "-6,96%",
           "positivo": true
         },
         {
@@ -616,7 +616,7 @@
           "nome": "WEG ON",
           "preco": "R$ 47,48",
           "variacao_dia": "-1,00%",
-          "variacao_mes": "-7,91%",
+          "variacao_mes": "-8,00%",
           "positivo": false
         },
         {
@@ -624,23 +624,23 @@
           "nome": "Banco do Brasil ON",
           "preco": "R$ 15,30",
           "variacao_dia": "-0,07%",
-          "variacao_mes": "-7,52%",
+          "variacao_mes": "-9,41%",
           "positivo": false
         },
         {
           "ticker": "BBDC4",
           "nome": "Bradesco PN",
           "preco": "R$ 13,77",
-          "variacao_dia": "-0,00%",
-          "variacao_mes": "-3,58%",
-          "positivo": false
+          "variacao_dia": "+0,00%",
+          "variacao_mes": "-3,79%",
+          "positivo": true
         },
         {
           "ticker": "B3SA3",
           "nome": "B3 ON",
           "preco": "R$ 14,96",
           "variacao_dia": "+0,13%",
-          "variacao_mes": "+1,01%",
+          "variacao_mes": "+1,08%",
           "positivo": true
         },
         {
@@ -648,7 +648,7 @@
           "nome": "PRIO ON",
           "preco": "R$ 55,07",
           "variacao_dia": "-7,07%",
-          "variacao_mes": "-4,18%",
+          "variacao_mes": "-10,41%",
           "positivo": false
         }
       ],
