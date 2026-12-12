@@ -10,7 +10,7 @@
       "disponivel": true,
       "status_publicacao": "Publicado",
       "titulo": "ESPECIAL DE FIM DE SEMANA: MAPA DA SEMANA — 12/12/2026",
-      "subtitulo": "Especial de Fim de Semana (neste sábado): panorama com Dólar em R$ 5,78, Brent a US$ 84,77 e Bitcoin 24h em US$ 47.528",
+      "subtitulo": "Especial de Fim de Semana (neste sábado): panorama com Dólar em R$ 5,78, Brent a US$ 84,77 e Bitcoin 24h em US$ 47.477",
       "mercado_geral": {
         "dolar": {
           "nome": "Dólar Comercial",
@@ -26,8 +26,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.528",
-          "variacao": "+1,27%",
+          "valor": "US$ 47.477",
+          "variacao": "+1,16%",
           "positivo": true
         },
         "brent": {
@@ -51,7 +51,7 @@
           "link": "https://www.bcb.gov.br/publicacoes/focus"
         },
         {
-          "texto": "No mercado cripto — único ativo de liquidez global contínua 24/7 — o Bitcoin opera neste sábado em US$ 47.528.",
+          "texto": "No mercado cripto — único ativo de liquidez global contínua 24/7 — o Bitcoin opera neste sábado em US$ 47.477.",
           "fonte": "Binance / CoinDesk"
         },
         {
@@ -96,7 +96,7 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
+      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
@@ -196,8 +196,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.528",
-          "variacao": "+1,27%",
+          "valor": "US$ 47.477",
+          "variacao": "+1,16%",
           "positivo": true
         },
         "brent": {
@@ -222,7 +222,7 @@
           "fonte": "Calculadora CafeRadar"
         },
         {
-          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.528) integram o painel de monitoramento internacional.",
+          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.477) integram o painel de monitoramento internacional.",
           "fonte": "ADVFN",
           "link": "https://br.advfn.com/jornal"
         }
@@ -258,7 +258,7 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
+      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
@@ -334,7 +334,7 @@
       "icone": "🏁",
       "horario": "18h15",
       "titulo": "ESPECIAL DE FIM DE SEMANA: BALANÇO DA SEMANA — 12/12/2026",
-      "subtitulo": "Balanço Consolidado B3 (neste sábado): Ibovespa em 165.174 pts, Dólar a R$ 5,78 e Bitcoin 24h em US$ 47.528",
+      "subtitulo": "Balanço Consolidado B3 (neste sábado): Ibovespa em 165.174 pts, Dólar a R$ 5,78 e Bitcoin 24h em US$ 47.477",
       "mercado_geral": {
         "ibov": {
           "nome": "Ibovespa",
@@ -357,8 +357,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.528",
-          "variacao": "+1,27%",
+          "valor": "US$ 47.477",
+          "variacao": "+1,16%",
           "positivo": true
         },
         "brent": {
@@ -474,7 +474,7 @@
           "link": "https://br.investing.com"
         },
         {
-          "texto": "Em negociação contínua 24h, o Bitcoin opera em US$ 47.528.",
+          "texto": "Em negociação contínua 24h, o Bitcoin opera em US$ 47.477.",
           "fonte": "Binance / CoinMarketCap"
         }
       ],
@@ -489,7 +489,7 @@
       "disponivel": true,
       "status_publicacao": "Publicado",
       "horario_exibicao": "Consolidado",
-      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
+      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
       "data_referencia": "2026-12-12",
       "data_formatada": "12/12/2026"
     },
@@ -523,8 +523,8 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.528",
-          "variacao": "+1,27%",
+          "valor": "US$ 47.477",
+          "variacao": "+1,16%",
           "positivo": true
         },
         "brent": {
@@ -549,7 +549,7 @@
           "fonte": "Calculadora CafeRadar"
         },
         {
-          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.528) integram o painel de monitoramento internacional.",
+          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.477) integram o painel de monitoramento internacional.",
           "fonte": "ADVFN",
           "link": "https://br.advfn.com/jornal"
         }
@@ -585,7 +585,7 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
+      "capturado_em": "2026-12-12T04:58:19.547072-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
