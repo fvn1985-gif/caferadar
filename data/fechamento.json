@@ -10,7 +10,7 @@
       "disponivel": true,
       "status_publicacao": "Publicado",
       "titulo": "ESPECIAL DE FIM DE SEMANA: MAPA DA SEMANA — 12/12/2026",
-      "subtitulo": "Especial de Fim de Semana (neste sábado): panorama com Dólar em R$ 5,78, Brent a US$ 82,74 e Bitcoin 24h em US$ 47.423",
+      "subtitulo": "Especial de Fim de Semana (neste sábado): panorama com Dólar em R$ 5,78, Brent a US$ 84,77 e Bitcoin 24h em US$ 47.528",
       "mercado_geral": {
         "dolar": {
           "nome": "Dólar Comercial",
@@ -26,14 +26,14 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.423",
-          "variacao": "+1,04%",
+          "valor": "US$ 47.528",
+          "variacao": "+1,27%",
           "positivo": true
         },
         "brent": {
           "nome": "Petróleo Brent",
-          "valor": "US$ 82,74",
-          "variacao": "-6,03%",
+          "valor": "US$ 84,77",
+          "variacao": "-3,73%",
           "positivo": false
         },
         "ibov": {
@@ -51,11 +51,11 @@
           "link": "https://www.bcb.gov.br/publicacoes/focus"
         },
         {
-          "texto": "No mercado cripto — único ativo de liquidez global contínua 24/7 — o Bitcoin opera neste sábado em US$ 47.423.",
+          "texto": "No mercado cripto — único ativo de liquidez global contínua 24/7 — o Bitcoin opera neste sábado em US$ 47.528.",
           "fonte": "Binance / CoinDesk"
         },
         {
-          "texto": "Referenciais externos no Radar: dólar comercial em R$ 5,78 (+0,21%), S&P 500 em 7.066 pts e barril de petróleo Brent a US$ 82,74.",
+          "texto": "Referenciais externos no Radar: dólar comercial em R$ 5,78 (+0,21%), S&P 500 em 7.066 pts e barril de petróleo Brent a US$ 84,77.",
           "fonte": "Investing",
           "link": "https://br.investing.com"
         },
@@ -96,7 +96,7 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T00:54:26.639030-03:00",
+      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
@@ -196,14 +196,14 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.423",
-          "variacao": "+1,04%",
+          "valor": "US$ 47.528",
+          "variacao": "+1,27%",
           "positivo": true
         },
         "brent": {
           "nome": "Petróleo Brent",
-          "valor": "US$ 82,74",
-          "variacao": "-6,03%",
+          "valor": "US$ 84,77",
+          "variacao": "-3,73%",
           "positivo": false
         }
       },
@@ -213,7 +213,7 @@
           "fonte": "Scanner B3 CafeRadar"
         },
         {
-          "texto": "No último fechamento disponível, o Ibovespa marcou 165.174 pts, enquanto o Brent seguiu em US$ 82,74 e o câmbio em R$ 5,78.",
+          "texto": "No último fechamento disponível, o Ibovespa marcou 165.174 pts, enquanto o Brent seguiu em US$ 84,77 e o câmbio em R$ 5,78.",
           "fonte": "B3 / TradeMap",
           "link": "https://trademap.com.br"
         },
@@ -222,7 +222,7 @@
           "fonte": "Calculadora CafeRadar"
         },
         {
-          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.423) integram o painel de monitoramento internacional.",
+          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.528) integram o painel de monitoramento internacional.",
           "fonte": "ADVFN",
           "link": "https://br.advfn.com/jornal"
         }
@@ -258,7 +258,7 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T00:54:26.639030-03:00",
+      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
@@ -334,7 +334,7 @@
       "icone": "🏁",
       "horario": "18h15",
       "titulo": "ESPECIAL DE FIM DE SEMANA: BALANÇO DA SEMANA — 12/12/2026",
-      "subtitulo": "Balanço Consolidado B3 (neste sábado): Ibovespa em 165.174 pts, Dólar a R$ 5,78 e Bitcoin 24h em US$ 47.423",
+      "subtitulo": "Balanço Consolidado B3 (neste sábado): Ibovespa em 165.174 pts, Dólar a R$ 5,78 e Bitcoin 24h em US$ 47.528",
       "mercado_geral": {
         "ibov": {
           "nome": "Ibovespa",
@@ -357,14 +357,14 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.423",
-          "variacao": "+1,04%",
+          "valor": "US$ 47.528",
+          "variacao": "+1,27%",
           "positivo": true
         },
         "brent": {
           "nome": "Petróleo Brent",
-          "valor": "US$ 82,74",
-          "variacao": "-6,03%",
+          "valor": "US$ 84,77",
+          "variacao": "-3,73%",
           "positivo": false
         }
       },
@@ -469,12 +469,12 @@
           "link": "https://br.advfn.com/jornal"
         },
         {
-          "texto": "Entre as referências globais, o petróleo Brent marca US$ 82,74 e o índice S&P 500 registra 7.066 pts.",
+          "texto": "Entre as referências globais, o petróleo Brent marca US$ 84,77 e o índice S&P 500 registra 7.066 pts.",
           "fonte": "Investing",
           "link": "https://br.investing.com"
         },
         {
-          "texto": "Em negociação contínua 24h, o Bitcoin opera em US$ 47.423.",
+          "texto": "Em negociação contínua 24h, o Bitcoin opera em US$ 47.528.",
           "fonte": "Binance / CoinMarketCap"
         }
       ],
@@ -489,7 +489,7 @@
       "disponivel": true,
       "status_publicacao": "Publicado",
       "horario_exibicao": "Consolidado",
-      "capturado_em": "2026-12-12T00:54:26.639030-03:00",
+      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
       "data_referencia": "2026-12-12",
       "data_formatada": "12/12/2026"
     },
@@ -523,14 +523,14 @@
         },
         "bitcoin": {
           "nome": "Bitcoin (BTC)",
-          "valor": "US$ 47.423",
-          "variacao": "+1,04%",
+          "valor": "US$ 47.528",
+          "variacao": "+1,27%",
           "positivo": true
         },
         "brent": {
           "nome": "Petróleo Brent",
-          "valor": "US$ 82,74",
-          "variacao": "-6,03%",
+          "valor": "US$ 84,77",
+          "variacao": "-3,73%",
           "positivo": false
         }
       },
@@ -540,7 +540,7 @@
           "fonte": "Scanner B3 CafeRadar"
         },
         {
-          "texto": "No último fechamento disponível, o Ibovespa marcou 165.174 pts, enquanto o Brent seguiu em US$ 82,74 e o câmbio em R$ 5,78.",
+          "texto": "No último fechamento disponível, o Ibovespa marcou 165.174 pts, enquanto o Brent seguiu em US$ 84,77 e o câmbio em R$ 5,78.",
           "fonte": "B3 / TradeMap",
           "link": "https://trademap.com.br"
         },
@@ -549,7 +549,7 @@
           "fonte": "Calculadora CafeRadar"
         },
         {
-          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.423) integram o painel de monitoramento internacional.",
+          "texto": "No exterior, S&P 500 (7.066 pts) e Bitcoin (US$ 47.528) integram o painel de monitoramento internacional.",
           "fonte": "ADVFN",
           "link": "https://br.advfn.com/jornal"
         }
@@ -585,7 +585,7 @@
           }
         ]
       },
-      "capturado_em": "2026-12-12T00:54:26.639030-03:00",
+      "capturado_em": "2026-12-12T03:42:26.470808-03:00",
       "acoes_blue_chips": [
         {
           "ticker": "PETR4",
