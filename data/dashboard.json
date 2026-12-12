@@ -1,8 +1,8 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-11T18:20:40.240970-03:00",
+  "generated_at": "2026-12-12T00:54:26.639030-03:00",
   "reference_date": "2026-12-11",
-  "status": "● MONITORAMENTO DIÁRIO ATIVO — 11/12/2026",
+  "status": "● MERCADO B3 FECHADO (12/12/2026) — Monitoramento 24h Ativo (00h54)",
   "indicators": {
     "ibov": {
       "fallback_used": false,
@@ -61,8 +61,8 @@
     "bitcoin": {
       "drawdown_from_high_percent": -50.48,
       "last_close": {
-        "date": "2026-12-11",
-        "value": 46706.66
+        "date": "2026-12-12",
+        "value": 47423.11
       },
       "positive_trend_confirmed": true,
       "valid": true
