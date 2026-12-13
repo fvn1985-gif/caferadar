@@ -885,6 +885,20 @@ def extrair_metadados_edicao_html(arq_path: Path) -> dict | None:
         "sort_key": (data_ref, ordem_ed, horario)
     }
 
+
+def edicao_tem_data_compativel(data_ref: str, ed_dados: dict) -> bool:
+    """Impede que uma captura muito antiga seja publicada com data nova."""
+    try:
+        referencia = datetime.strptime(data_ref, "%Y-%m-%d").date()
+        for valor in (ed_dados.get("data_referencia"), ed_dados.get("capturado_em")):
+            if valor:
+                captura = datetime.strptime(valor[:10], "%Y-%m-%d").date()
+                if abs((referencia - captura).days) > 7:
+                    return False
+    except (TypeError, ValueError):
+        return False
+    return True
+
 def atualizar_sitemap_edicoes(novas_edicoes_urls: list[dict], bases: list[Path] | None = None, data_hoje: str = ""):
     target_bases = bases if bases is not None else _detectar_bases_acervo()
     for base in target_bases:
@@ -1011,6 +1025,9 @@ def gerar_todas_edicoes(include_deploy: bool = False):
         edicoes_geradas_hoje = {}
         for k_json, ed_dados in edicoes_dict.items():
             if not ed_dados.get("disponivel", False):
+                continue
+            if not edicao_tem_data_compativel(data_ref, ed_dados):
+                print(f"[AVISO] Edição {k_json} ignorada: data da captura incompatível com {data_ref}.")
                 continue
             slug_canonico = mapa_chaves_json.get(k_json, k_json)
             # Evita duplicar se 'almoco' e 'negocios' ambos existirem

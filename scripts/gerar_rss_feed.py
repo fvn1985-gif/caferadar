@@ -47,6 +47,19 @@ def formatar_data_rfc822(data_iso: str, hora_str: str = "12h00") -> str:
     except Exception:
         return datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
 
+
+def edicao_tem_data_compativel(data_ref: str, ed: dict) -> bool:
+    try:
+        referencia = datetime.strptime(data_ref, "%Y-%m-%d").date()
+        for valor in (ed.get("data_referencia"), ed.get("capturado_em")):
+            if valor:
+                captura = datetime.strptime(valor[:10], "%Y-%m-%d").date()
+                if abs((referencia - captura).days) > 7:
+                    return False
+    except (TypeError, ValueError):
+        return False
+    return True
+
 def gerar_feed(include_deploy: bool = False):
     if not FECHAMENTO_JSON.exists():
         print(f"ERRO: {FECHAMENTO_JSON} não encontrado.")
@@ -76,6 +89,9 @@ def gerar_feed(include_deploy: bool = False):
             continue
         ed = edicoes[k]
         if not ed.get("disponivel", True) or ed.get("sem_captura_legitima", False):
+            continue
+        if not edicao_tem_data_compativel(data_ref, ed):
+            print(f"[AVISO] Edição {k} omitida do RSS: data da captura incompatível com {data_ref}.")
             continue
         
         cfg_ed = mapa_slug_rss.get(k, (k, k, k))

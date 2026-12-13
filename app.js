@@ -1068,7 +1068,7 @@
       } else if (idOuNome.includes('negocios') || idOuNome.includes('abertura b3') || idOuNome.includes('almoco')) {
         cardTipo = 'negocios';
       }
-      const ehCardFdsDivergente = Boolean(semPregaoAgora && ultimoPregaoIso && rawIsoEd && rawIsoEd !== ultimoPregaoIso);
+      const ehCardFdsDivergente = Boolean(semPregaoAgora || (ultimoPregaoIso && rawIsoEd && rawIsoEd !== ultimoPregaoIso));
       elHeroImg.onerror = function () {
         this.onerror = null;
         this.src = 'og-image.png';
