@@ -1256,9 +1256,19 @@ def gerar_todas_edicoes(include_deploy: bool = False):
             if item["arquivo"] == "2026-11-09-matinal.html" or "sem captura" in item["titulo"].lower():
                 continue
             url_item = f"https://caferadar.com.br/edicoes/{item['arquivo']}"
+            m_dt_arq = re.match(r"^(\d{4}-\d{2}-\d{2})-", item["arquivo"])
+            dt_arq_iso = m_dt_arq.group(1) if m_dt_arq else (item.get("data_iso") or data_ref)
             if url_item not in mapa_urls_sitemap:
-                mapa_urls_sitemap[url_item] = item.get("data_iso") or data_ref
-            nome_exib = "Balanço da Semana" if "balanço da semana" in item["titulo"].lower() else item["nome"]
+                mapa_urls_sitemap[url_item] = dt_arq_iso
+            eh_fds_arq = False
+            try:
+                eh_fds_arq = datetime.strptime(dt_arq_iso, "%Y-%m-%d").weekday() >= 5
+            except ValueError:
+                eh_fds_arq = False
+            if "balanço da semana" in item["titulo"].lower() or (eh_fds_arq and item["nome"].lower() == "fechamento"):
+                nome_exib = "Balanço da Semana"
+            else:
+                nome_exib = item["nome"]
             horario_str = f" às {item['horario']}" if item['horario'] else ""
             itens_acervo_html += f"""
             <a href="{_esc(item['arquivo'])}" style="display:block; text-decoration:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px; margin-bottom:14px; transition:all 0.15s ease;">

@@ -1068,12 +1068,19 @@
       } else if (idOuNome.includes('negocios') || idOuNome.includes('abertura b3') || idOuNome.includes('almoco')) {
         cardTipo = 'negocios';
       }
+      const dataCard = (semPregaoAgora && ultimoPregaoIso && rawIsoEd !== ultimoPregaoIso) ? ultimoPregaoIso : dataRef;
       elHeroImg.onerror = function () {
+        if (this.dataset.triedFallback !== '1' && dataCard !== dataRef) {
+          this.dataset.triedFallback = '1';
+          this.src = `marketing_output/${dataRef}_${cardTipo}_x.png`;
+          return;
+        }
         this.onerror = null;
         this.src = 'og-image.png';
       };
-      elHeroImg.src = `marketing_output/${dataRef}_${cardTipo}_x.png`;
-      elHeroImg.alt = `${dados.titulo || 'Síntese do Pregão B3'} — CafeRadar`;
+      elHeroImg.dataset.triedFallback = '0';
+      elHeroImg.src = `marketing_output/${dataCard}_${cardTipo}_x.png`;
+      elHeroImg.alt = `${sanitizarTextoFds(dados.titulo || 'Síntese do Pregão B3')} — CafeRadar B3`;
     }
 
     // 1. Tickers Rápidos
@@ -1115,7 +1122,7 @@
         }
         item.innerHTML = `
           <span class="bullet-ponto">•</span>
-          <div>${escaparHtml(b.texto)}${linkHtml}</div>
+          <div>${escaparHtml(sanitizarTextoFds(b.texto))}${linkHtml}</div>
         `;
         containerLeitura.appendChild(item);
       });
@@ -1180,7 +1187,7 @@
         }
         item.innerHTML = `
           <span class="bullet-ponto">•</span>
-          <div>${escaparHtml(c.texto)}${linkHtml}</div>
+          <div>${escaparHtml(sanitizarTextoFds(c.texto))}${linkHtml}</div>
         `;
         containerComp.appendChild(item);
       });
