@@ -271,6 +271,11 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 .conteudo-tab {
   display: none;
   animation: fadeIn 0.25s ease-in-out;
+  scroll-margin-top: 170px;
+}
+
+.conteudo-tab[hidden] {
+  display: none !important;
 }
 
 .conteudo-tab.ativa {
@@ -1592,28 +1597,31 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   will-change: transform;
 }
 
-.fita-cotacoes-trilho.pausada { animation-play-state: paused; }
+.fita-cotacoes-trilho.pausada { animation-play-state: paused !important; }
 
 .btn-pausar-fita {
   align-self: stretch;
   flex: 0 0 auto;
   border: 0;
   border-left: 1px solid #334155;
-  padding: 0 10px;
-  color: #e2e8f0;
-  background: #0f172a;
+  padding: 0 12px;
+  color: #f8fafc;
+  background: #1e293b;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  z-index: 2;
 }
-.btn-pausar-fita:hover { background: #1e293b; }
+.btn-pausar-fita:hover { background: #334155; }
 
 .fita-cotacoes-wrapper:hover .fita-cotacoes-trilho {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 .fita-cotacoes-wrapper:focus-within .fita-cotacoes-trilho {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

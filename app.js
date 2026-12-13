@@ -256,13 +256,24 @@
   async function inicializar() {
     atualizarBadgeStatusMercado();
     configurarNavegacaoAbas();
-    const btnPausarFita = document.getElementById('btn-pausar-fita');
+    const fitaWrapper = document.querySelector('.fita-cotacoes-wrapper');
     const trilhoFita = document.getElementById('fita-cotacoes-trilho');
+    let btnPausarFita = document.getElementById('btn-pausar-fita');
+    if (fitaWrapper && trilhoFita && !btnPausarFita) {
+      btnPausarFita = document.createElement('button');
+      btnPausarFita.type = 'button';
+      btnPausarFita.id = 'btn-pausar-fita';
+      btnPausarFita.className = 'btn-pausar-fita';
+      btnPausarFita.setAttribute('aria-pressed', 'false');
+      btnPausarFita.textContent = '⏸ Pausar';
+      fitaWrapper.appendChild(btnPausarFita);
+    }
     if (btnPausarFita && trilhoFita) {
+      btnPausarFita.textContent = trilhoFita.classList.contains('pausada') ? '▶ Retomar' : '⏸ Pausar';
       btnPausarFita.addEventListener('click', function () {
         const pausada = trilhoFita.classList.toggle('pausada');
         btnPausarFita.setAttribute('aria-pressed', pausada ? 'true' : 'false');
-        btnPausarFita.textContent = pausada ? 'Retomar' : 'Pausar';
+        btnPausarFita.textContent = pausada ? '▶ Retomar' : '⏸ Pausar';
       });
     }
     const btnFecharFaixa = document.getElementById('btn-fechar-faixa-carteira');
@@ -462,7 +473,11 @@
     if (secAlvo) {
       secAlvo.hidden = false;
       secAlvo.classList.add('ativa');
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const headerEl = document.querySelector('.cabecalho-portal');
+      const fitaEl = document.querySelector('.fita-cotacoes-wrapper');
+      const offsetTopo = (headerEl ? headerEl.offsetHeight : 0) + (fitaEl ? fitaEl.offsetHeight : 0) + 12;
+      const alvoY = Math.max(0, secAlvo.getBoundingClientRect().top + window.scrollY - offsetTopo);
+      window.scrollTo({ top: alvoY, behavior: 'auto' });
       setTimeout(function () { inicializarAnunciosAdSense(secAlvo); }, 100);
     }
 
@@ -1020,11 +1035,28 @@
       }
     }
 
+    const sanitizarTextoFds = function (txt) {
+      if (!semPregaoAgora) return String(txt || '');
+      let out = String(txt || '');
+      const diaHoje = obterAgoraSaoPaulo().dtUtc.getUTCDay();
+      if (diaHoje === 0) {
+        out = out.replace(/\bneste s[aá]bado\b/gi, 'no fechamento da semana');
+      }
+      if (rawIsoEd && ultimoPregaoIso && rawIsoEd !== ultimoPregaoIso) {
+        const dtRawBr = formatarData(rawIsoEd);
+        const dtRawCurta = dtRawBr.slice(0, 5);
+        out = out.replace(new RegExp(dtRawBr.replace(/\//g, '\\/'), 'g'), dataPregaoFmt);
+        out = out.replace(new RegExp('\\(' + dtRawCurta.replace(/\//g, '\\/') + '\\)', 'g'), '');
+        out = out.replace(/RADAR DE FECHAMENTO DO PREGÃO/gi, 'BALANÇO DA SEMANA (ÚLTIMO PREGÃO ÚTIL)');
+      }
+      return out.replace(/\s{2,}/g, ' ').trim();
+    };
+
     const elTitulo = document.getElementById('fechamento-titulo');
-    if (elTitulo && dados.titulo) elTitulo.textContent = dados.titulo;
+    if (elTitulo && dados.titulo) elTitulo.textContent = sanitizarTextoFds(dados.titulo);
 
     const elSubtitulo = document.getElementById('fechamento-subtitulo');
-    if (elSubtitulo && dados.subtitulo) elSubtitulo.textContent = dados.subtitulo;
+    if (elSubtitulo && dados.subtitulo) elSubtitulo.textContent = sanitizarTextoFds(dados.subtitulo);
 
     const elHeroImg = document.getElementById('fechamento-hero-img');
     if (elHeroImg && dadosFechamentoCache) {
@@ -1842,12 +1874,20 @@
 
     if (containerAvisos) {
       containerAvisos.innerHTML = '';
-      if (Array.isArray(warnings) && warnings.length > 0) {
+      if (bloqueado) {
+        const div = document.createElement('div');
+        div.className = 'aviso-dados';
+        div.innerHTML = `
+          <strong>Avisos e Notas de Governança do Motor (Suspenso):</strong>
+          <ul style="margin:8px 0 0 20px;padding:0;"><li>Notas operacionais da execução anterior suspensas pela política fail-closed até nova atualização válida dos indicadores.</li></ul>
+        `;
+        containerAvisos.appendChild(div);
+      } else if (Array.isArray(warnings) && warnings.length > 0) {
         const div = document.createElement('div');
         div.className = 'aviso-dados';
         let itens = '';
         warnings.forEach(function (w) {
-          itens += `<li>${escaparHtml(w)}</li>`;
+          itens += `<li>${escaparHtml(normalizarPercentuaisPtBr(w))}</li>`;
         });
         div.innerHTML = `
           <strong>Avisos e Notas de Governança do Motor:</strong>
