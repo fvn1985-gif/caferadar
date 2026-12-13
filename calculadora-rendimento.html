@@ -206,6 +206,7 @@
             <button class="btn-chip" data-val="50000">R$ 50.000</button>
             <button class="btn-chip" data-val="100000">R$ 100.000</button>
           </div>
+          <p id="aviso-valor-calc" role="alert" aria-live="polite" style="display:none; color:#b91c1c; font-size:0.85rem; margin:8px 0 0;"></p>
         </div>
 
         <div class="grupo-campo-calc">
@@ -222,6 +223,7 @@
           <div style="margin-top: 12px; font-size: 0.85rem; color: var(--texto-secundario);">
             Alíquota de IR aplicada: <strong id="aliquota-ir-exibida" style="color: var(--primaria);">17,5%</strong>
           </div>
+          <p style="margin:6px 0 0; font-size:0.78rem; color:var(--texto-secundario);">Prazos aproximados em dias corridos: 1 mês = 30, 6 meses = 180, 1 ano = 365, 2 anos = 730 e 3 anos = 1.095 dias.</p>
         </div>
       </div>
 
@@ -517,8 +519,16 @@
       }
 
       function calcular() {
-        const valor = parseFloat(inputValor.value) || 0;
-        if (valor <= 0) return;
+        const valor = Number(inputValor.value);
+        const aviso = document.getElementById('aviso-valor-calc');
+        if (!Number.isFinite(valor) || valor < 100) {
+          if (aviso) { aviso.textContent = 'Informe um valor igual ou superior a R$ 100 para atualizar a simulação.'; aviso.style.display = 'block'; }
+          ['res-total-poupanca','res-lucro-poupanca','res-total-cdi','res-lucro-cdi','res-total-selic','res-lucro-selic','diferenca-lucro-reais'].forEach(function(id) { const el = document.getElementById(id); if (el) el.textContent = '—'; });
+          const tabela = document.getElementById('corpo-tabela-detalhada');
+          if (tabela) tabela.innerHTML = '<tr><td colspan="6">Informe um valor válido para calcular.</td></tr>';
+          return;
+        }
+        if (aviso) { aviso.textContent = ''; aviso.style.display = 'none'; }
 
         const anos = meses / 12.0;
         const aliquotaIR = obterAliquotaIR(meses);

@@ -169,13 +169,13 @@ body {
 .barra-navegacao-tabs {
   background-color: #ffffff;
   border-top: 1px solid var(--borda);
-  overflow-x: auto;
-  white-space: nowrap;
+  overflow: visible;
 }
 
 .abas-container {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .btn-tab {
@@ -462,6 +462,56 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 .tabela-container-responsiva {
   width: 100%;
   overflow-x: auto;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.tabela-responsiva-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  box-shadow: inset -12px 0 10px -12px rgba(15, 23, 42, 0.55);
+}
+
+.scanner-filtros {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+}
+.scanner-filtros label { font-weight: 700; color: var(--texto-principal); }
+.scanner-filtros input,
+.scanner-filtros select {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  background: #fff;
+  color: var(--texto-principal);
+  font: inherit;
+}
+.scanner-filtros input { flex: 1 1 220px; }
+.scanner-filtros select { flex: 0 1 190px; }
+.scanner-filtros #scanner-contagem { color: var(--texto-secundario); margin-left: auto; }
+
+/* O log atual não contém valores calculados para Drawdown Máx. */
+.tabela-log th:nth-child(8),
+.tabela-log td:nth-child(8) { display: none; }
+
+@media (max-width: 640px) {
+  .tabela-responsiva-wrapper::before {
+    content: '↔ Deslize horizontalmente para ver todas as colunas';
+    display: block;
+    padding: 5px 8px;
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    background: #f8fafc;
+  }
 }
 
 .tabela-portal {
@@ -1226,8 +1276,15 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 }
 
 .badge-swing.desfavoravel {
-  background-color: #f8fafc;
-  color: #94a3b8;
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+@media (max-width: 900px) {
+  .barra-navegacao-tabs { overflow-x: auto; scrollbar-width: thin; }
+  .abas-container { flex-wrap: nowrap; width: max-content; min-width: 100%; }
+  .btn-tab { white-space: nowrap; }
 }
 
 /* ==================== BARRA E BADGE DE FRESCOR DO SWING TRADE ==================== */
@@ -1535,8 +1592,37 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   will-change: transform;
 }
 
+.fita-cotacoes-trilho.pausada { animation-play-state: paused; }
+
+.btn-pausar-fita {
+  align-self: stretch;
+  flex: 0 0 auto;
+  border: 0;
+  border-left: 1px solid #334155;
+  padding: 0 10px;
+  color: #e2e8f0;
+  background: #0f172a;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.btn-pausar-fita:hover { background: #1e293b; }
+
 .fita-cotacoes-wrapper:hover .fita-cotacoes-trilho {
   animation-play-state: paused;
+}
+
+.fita-cotacoes-wrapper:focus-within .fita-cotacoes-trilho {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fita-cotacoes-trilho {
+    animation: none !important;
+  }
+  .bolinha-pulso {
+    animation: none !important;
+  }
 }
 
 @keyframes fita-scroll {
@@ -1996,6 +2082,23 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   padding: 16px 20px;
   margin-bottom: 18px;
   box-shadow: var(--sombra-card);
+}
+
+.faixa-destaque-carteira[hidden] { display: none !important; }
+
+.btn-fechar-faixa {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.btn-fechar-faixa:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .faixa-carteira-texto {

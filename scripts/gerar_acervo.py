@@ -711,6 +711,30 @@ def gerar_pagina_edicao(
       }} catch (e) {{}}
     }})();
   </script>
+  <script>
+    (() => {{
+      const cards = [...document.querySelectorAll('.lista-edicoes-acervo > a')];
+      const busca = document.getElementById('filtro-edicoes');
+      const tipo = document.getElementById('categoria-edicoes');
+      const contagem = document.getElementById('contagem-edicoes');
+      if (!busca || !tipo) return;
+      [...new Set(cards.map(c => c.querySelector('span')?.textContent.trim()).filter(Boolean))].sort().forEach(nome => tipo.add(new Option(nome, nome)));
+      const filtrar = () => {{
+        const q = busca.value.trim().toLocaleLowerCase('pt-BR');
+        let visiveis = 0;
+        cards.forEach(card => {{
+          const cat = card.querySelector('span')?.textContent.trim() || '';
+          const ok = card.textContent.toLocaleLowerCase('pt-BR').includes(q) && (!tipo.value || tipo.value === cat);
+          card.hidden = !ok;
+          if (ok) visiveis++;
+        }});
+        if (contagem) contagem.textContent = `${{visiveis}} de ${{cards.length}} edições`;
+      }};
+      busca.addEventListener('input', filtrar);
+      tipo.addEventListener('change', filtrar);
+      filtrar();
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -1227,14 +1251,19 @@ def gerar_todas_edicoes(include_deploy: bool = False):
         arquivos_acervo.sort(key=lambda x: x["sort_key"], reverse=True)
 
         itens_acervo_html = ""
+        mapa_urls_sitemap = {it["url"]: it["lastmod"] for it in novas_urls_sitemap if isinstance(it, dict) and "url" in it}
         for item in arquivos_acervo:
             if item["arquivo"] == "2026-11-09-matinal.html" or "sem captura" in item["titulo"].lower():
                 continue
+            url_item = f"https://caferadar.com.br/edicoes/{item['arquivo']}"
+            if url_item not in mapa_urls_sitemap:
+                mapa_urls_sitemap[url_item] = item.get("data_iso") or data_ref
+            nome_exib = "Balanço da Semana" if "balanço da semana" in item["titulo"].lower() else item["nome"]
             horario_str = f" às {item['horario']}" if item['horario'] else ""
             itens_acervo_html += f"""
             <a href="{_esc(item['arquivo'])}" style="display:block; text-decoration:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px; margin-bottom:14px; transition:all 0.15s ease;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <span style="background:var(--destaque); color:#fff; font-size:0.75rem; font-weight:800; padding:2px 8px; border-radius:9999px;">{_esc(item['nome'])}</span>
+                <span style="background:var(--destaque); color:#fff; font-size:0.75rem; font-weight:800; padding:2px 8px; border-radius:9999px;">{_esc(nome_exib)}</span>
                 <span style="font-size:0.85rem; color:#64748b; font-weight:600;">{_esc(item['data_fmt'])}{_esc(horario_str)}</span>
               </div>
               <h2 style="font-size:1.15rem; color:#0f172a; font-weight:800; margin:0 0 6px;">{_esc(item['titulo'])}</h2>
@@ -1335,6 +1364,14 @@ def gerar_todas_edicoes(include_deploy: bool = False):
       </p>
     </section>
 
+    <div class="scanner-filtros" role="search" aria-label="Buscar edições">
+      <label for="filtro-edicoes">Buscar</label>
+      <input id="filtro-edicoes" type="search" placeholder="Data, título ou conteúdo" autocomplete="off">
+      <label for="categoria-edicoes">Tipo</label>
+      <select id="categoria-edicoes"><option value="">Todos</option></select>
+      <span id="contagem-edicoes" aria-live="polite" style="color:var(--texto-secundario); margin-left:auto;"></span>
+    </div>
+
     <div class="lista-edicoes-acervo">
       {itens_acervo_html}
     </div>
@@ -1405,8 +1442,9 @@ def gerar_todas_edicoes(include_deploy: bool = False):
             f_idx.write(index_acervo)
         print(f"[OK] Acervo index gerado: {edicoes_dir / 'index.html'}")
 
-    if novas_urls_sitemap:
-        atualizar_sitemap_edicoes(novas_urls_sitemap, bases=target_bases, data_hoje=data_ref)
+    if mapa_urls_sitemap:
+        lista_sitemap = [{"url": u, "lastmod": lm} for u, lm in sorted(mapa_urls_sitemap.items())]
+        atualizar_sitemap_edicoes(lista_sitemap, bases=target_bases, data_hoje=data_ref)
 
 if __name__ == "__main__":
     import sys

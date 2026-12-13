@@ -143,6 +143,14 @@
       <p>Compreenda a fundo os fundamentos matemáticos, estratégias de alocação estrutural, gestão de risco estatística e funcionamento dos mercados globais.</p>
     </div>
 
+    <div class="scanner-filtros" role="search" aria-label="Buscar e filtrar artigos">
+      <label for="buscar-artigo">Buscar artigos</label>
+      <input id="buscar-artigo" type="search" autocomplete="off" placeholder="Título, tema ou resumo">
+      <label for="categoria-artigo">Categoria</label>
+      <select id="categoria-artigo"><option value="">Todas as categorias</option></select>
+      <span id="contagem-artigos" aria-live="polite"></span>
+    </div>
+
     <div class="grid-artigos">
       <!-- Artigo 1: Longo Prazo e Tesouro IPCA+ 2038 -->
       <a href="alocacao-longo-prazo-tesouro-ipca-2038.html" class="card-artigo">
@@ -152,7 +160,7 @@
           <p>Entenda a metodologia do CafeRadar: como a marcação a mercado do título IPCA+ 2038 serve como referencial de custo de oportunidade e balizador de risco patrimonial.</p>
         </div>
         <div class="meta-artigo">
-          <span>Tempo de leitura: 7 min</span>
+          <span>Atualizado em 09/12/2026 · 7 min</span>
           <span class="leia-mais">Ler Guia Completo →</span>
         </div>
       </a>
@@ -165,7 +173,7 @@
           <p>Descubra a diferença prática entre operar setups mecânicos baseados em backtests comprovados na B3 e especular no ruído intradia sem vantagem probabilística.</p>
         </div>
         <div class="meta-artigo">
-          <span>Tempo de leitura: 6 min</span>
+          <span>Atualizado em 13/12/2026 · 6 min</span>
           <span class="leia-mais">Ler Guia Completo →</span>
         </div>
       </a>
@@ -178,7 +186,7 @@
           <p>Como a dinâmica cambial e a taxa PTAX oficial do Banco Central funcionam como amortecedores fundamentais contra choques fiscais e inflacionários domésticos.</p>
         </div>
         <div class="meta-artigo">
-          <span>Tempo de leitura: 8 min</span>
+          <span>Atualizado em 09/12/2026 · 8 min</span>
           <span class="leia-mais">Ler Guia Completo →</span>
         </div>
       </a>
@@ -191,7 +199,7 @@
           <p>Guia detalhado sobre o uso das médias simples de 21 e 200 períodos para filtrar tendências institucionais, evitar armadilhas e detectar exaustão de movimentos.</p>
         </div>
         <div class="meta-artigo">
-          <span>Tempo de leitura: 7 min</span>
+          <span>Atualizado em 09/12/2026 · 7 min</span>
           <span class="leia-mais">Ler Guia Completo →</span>
         </div>
       </a>
@@ -204,7 +212,7 @@
           <p>Por que a taxa de acerto por si só não garante rentabilidade sustentável. Como estruturar alvos de +5% com controle de rebaixamento de capital (drawdown).</p>
         </div>
         <div class="meta-artigo">
-          <span>Tempo de leitura: 6 min</span>
+          <span>Atualizado em 13/12/2026 · 6 min</span>
           <span class="leia-mais">Ler Guia Completo →</span>
         </div>
       </a>
@@ -217,7 +225,7 @@
           <p>Guia prático sobre a regra de isenção mensal, cálculo de preço médio, emissão do DARF 6015 e compensação de prejuízos acumulados.</p>
         </div>
         <div class="meta-artigo">
-          <span>Tempo de leitura: 7 min</span>
+          <span>Atualizado em 09/12/2026 · 7 min</span>
           <span class="leia-mais">Ler Guia Completo →</span>
         </div>
       </a>
@@ -235,5 +243,31 @@
       <p>© 2026 CafeRadar. Conteúdo informativo e educacional. <a href="../" style="color:var(--destaque);">Página Inicial</a> · <a href="../sobre.html" style="color:var(--destaque);">Sobre Nós</a> · <a href="../rules.html" style="color:var(--destaque);">Regras do Motor</a> · <a href="../privacy.html" style="color:var(--destaque);">Privacidade</a></p>
     </div>
   </footer>
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.card-artigo'));
+      const busca = document.getElementById('buscar-artigo');
+      const categoria = document.getElementById('categoria-artigo');
+      const contagem = document.getElementById('contagem-artigos');
+      if (!busca || !categoria || !contagem) return;
+      const categorias = Array.from(new Set(cards.map(card => card.querySelector('.tag-categoria')?.textContent.trim()).filter(Boolean)));
+      categorias.forEach(nome => categoria.add(new Option(nome, nome.toLocaleLowerCase('pt-BR'))));
+      function filtrar() {
+        const termo = busca.value.trim().toLocaleLowerCase('pt-BR');
+        const filtro = categoria.value;
+        let visiveis = 0;
+        cards.forEach(card => {
+          const tag = card.querySelector('.tag-categoria')?.textContent.trim().toLocaleLowerCase('pt-BR') || '';
+          const mostrar = card.textContent.toLocaleLowerCase('pt-BR').includes(termo) && (!filtro || tag === filtro);
+          card.hidden = !mostrar;
+          if (mostrar) visiveis += 1;
+        });
+        contagem.textContent = `${visiveis} de ${cards.length} artigos`;
+      }
+      busca.addEventListener('input', filtrar);
+      categoria.addEventListener('change', filtrar);
+      filtrar();
+    })();
+  </script>
 </body>
 </html>

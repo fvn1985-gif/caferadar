@@ -503,5 +503,29 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.lista-edicoes-acervo > a')];
+      const busca = document.getElementById('filtro-edicoes');
+      const tipo = document.getElementById('categoria-edicoes');
+      const contagem = document.getElementById('contagem-edicoes');
+      if (!busca || !tipo) return;
+      [...new Set(cards.map(c => c.querySelector('span')?.textContent.trim()).filter(Boolean))].sort().forEach(nome => tipo.add(new Option(nome, nome)));
+      const filtrar = () => {
+        const q = busca.value.trim().toLocaleLowerCase('pt-BR');
+        let visiveis = 0;
+        cards.forEach(card => {
+          const cat = card.querySelector('span')?.textContent.trim() || '';
+          const ok = card.textContent.toLocaleLowerCase('pt-BR').includes(q) && (!tipo.value || tipo.value === cat);
+          card.hidden = !ok;
+          if (ok) visiveis++;
+        });
+        if (contagem) contagem.textContent = `${visiveis} de ${cards.length} edições`;
+      };
+      busca.addEventListener('input', filtrar);
+      tipo.addEventListener('change', filtrar);
+      filtrar();
+    })();
+  </script>
 </body>
 </html>

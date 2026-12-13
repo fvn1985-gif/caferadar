@@ -168,7 +168,7 @@
   <div class="fita-cotacoes-wrapper" role="region" aria-label="Cotações da última edição publicada (não é tempo real)">
     <div class="fita-cotacoes-badge">
       <span class="bolinha-pulso" aria-hidden="true"></span>
-      <span class="fita-titulo">COTAÇÕES B3</span>
+      <span class="fita-titulo">ÚLTIMA EDIÇÃO</span>
       <span class="fita-delay-aviso" id="fita-referencia">(fechamento 12/12)</span>
     </div>
     <div class="fita-cotacoes-trilho-container">
@@ -184,161 +184,6 @@
         <span class="fita-item" aria-hidden="true"><span class="fita-ticker">BTC</span> <span class="fita-preco">US$ 47.640</span> <span class="fita-var positivo">▲ +1,51%</span></span>
         <span class="fita-item" aria-hidden="true"><span class="fita-ticker">BRENT</span> <span class="fita-preco">US$ 84,77</span> <span class="fita-var negativo">▼ -3,73%</span></span>
       </div>
-    </div>
-  </div>
-
-  <main class="container">
-    <!-- Destaque Carteira B3 & IRPF Local-First -->
-    <section class="faixa-destaque-carteira" aria-label="Aplicativo CafeRadar Carteira e IRPF">
-      <div class="faixa-carteira-texto">
-        <div class="faixa-carteira-badges">
-          <span class="faixa-pill-novo">FERRAMENTA GRATUITA (BETA)</span>
-          <span class="faixa-pill-priv">100% NO SEU NAVEGADOR &middot; ZERO SERVIDORES</span>
-        </div>
-        <h2>&#128188; Carteira B3 &amp; Apura&ccedil;&atilde;o de IR / DARF (Local-First)</h2>
-        <p>Importe as planilhas <code>.xlsx</code> da B3, calcule pre&ccedil;o m&eacute;dio, isen&ccedil;&atilde;o de R$ 20 mil, FIIs/ETFs e gere backup cifrado sem enviar dados financeiros a ninguém.</p>
-      </div>
-      <div class="faixa-carteira-acoes">
-        <a href="https://app.caferadar.com.br" class="btn-faixa-app" rel="noopener">Abrir App Agora &#8599;</a>
-        <a href="carteira-ir.html" class="btn-faixa-saiba">Como funciona</a>
-      </div>
-    </section>
-
-
-    <!-- ========================================================================= -->
-    <!-- ABA 1: RADAR DE MERCADO DIÁRIO (3 Edições: Abertura, Almoço, Fechamento)   -->
-    <!-- ========================================================================= -->
-    <section id="fechamento" class="conteudo-tab ativa" role="tabpanel" aria-labelledby="tab-btn-fechamento">
-
-      <!-- Seletor de Edições Diárias (Manhã / Almoço / Fechamento) -->
-      <div class="seletor-edicoes-dia">
-        <span class="rotulo-edicao" id="rotulo-seletor-edicoes">Edições de Hoje:</span>
-        <div class="grupo-botoes-edicao" id="grupo-botoes-edicao">
-          <button type="button" class="btn-edicao" data-edicao="abertura">
-            <span class="edicao-icone" aria-hidden="true">🌅</span>
-            <span class="edicao-nome">Café Matinal</span>
-            <span class="edicao-hora">08h00</span>
-          </button>
-          <button type="button" class="btn-edicao" data-edicao="negocios">
-            <span class="edicao-icone" aria-hidden="true">🔔</span>
-            <span class="edicao-nome">Abertura B3</span>
-            <span class="edicao-hora">10h30</span>
-          </button>
-          <button type="button" class="btn-edicao ativa" data-edicao="fechamento">
-            <span class="edicao-icone" aria-hidden="true">🏁</span>
-            <span class="edicao-nome">Fechamento</span>
-            <span class="edicao-hora">18h15</span>
-            <span class="ponto-ativo" aria-hidden="true">●</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Painel Especial de Fim de Semana & Planejamento do Investidor -->
-      <section id="painel-fim-de-semana" class="painel-fim-de-semana" style="display: none;" aria-label="Central de Planejamento e Estudos da Semana">
-        <div class="fds-cabecalho">
-          <div class="fds-cabecalho-texto">
-            <span class="fds-badge" id="fds-badge-status">☕ ESPECIAL DE FIM DE SEMANA &amp; ESTUDOS</span>
-            <h2 class="fds-titulo" id="fds-titulo-principal">Central de Planejamento para a Próxima Semana</h2>
-            <p class="fds-subtitulo" id="fds-subtitulo-principal">
-              Aproveite o mercado fechado para revisar o fechamento da semana, conferir as ações monitoradas pelo scanner quantitativo e planejar seus aportes sem o ruído do pregão.
-            </p>
-          </div>
-          <div class="fds-atalhos-topo">
-            <button type="button" class="btn-fds-acao primaria" onclick="trocarTab('swingtrade')">
-              ⚡ Ver Scanner (59 Ações)
-            </button>
-            <button type="button" class="btn-fds-acao secundaria" onclick="trocarTab('simulador')">
-              💰 Simular Renda Fixa
-            </button>
-          </div>
-        </div>
-
-        <div class="fds-grid-cards">
-          <!-- Card 1: Mapa de Segunda-feira & Agenda Macro -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">📅</span>
-              <div>
-                <span class="fds-card-tag">BÚSSOLA MACRO</span>
-                <h4>Mapa de Segunda-feira &amp; Horários B3</h4>
-              </div>
-            </div>
-            <ul class="fds-lista-agenda" id="fds-lista-agenda">
-              <li><strong>08h25 — Boletim Focus (BCB):</strong> Projeções atualizadas do mercado para IPCA, Selic, PIB e Câmbio.</li>
-              <li><strong>09h00 — Mercado Futuro (B3):</strong> Abertura dos contratos de mini-índice (WIN) e mini-dólar (WDO).</li>
-              <li><strong>10h00 — Pregão à Vista (B3):</strong> Abertura oficial das negociações das ações brasileiras.</li>
-              <li><strong>24h / 7 dias — Termômetro Cripto:</strong> <span id="fds-btc-status">Bitcoin operando continuamente no fim de semana.</span></li>
-            </ul>
-          </div>
-
-          <!-- Card 2: Ações no Radar Técnico (Swing Trade +5%) -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">🎯</span>
-              <div>
-                <span class="fds-card-tag">SCANNER QUANTITATIVO B3</span>
-                <h4>Ações no Radar Técnico para Segunda</h4>
-              </div>
-            </div>
-            <div id="fds-radar-swing-conteudo" class="fds-corpo-dinamico">
-              <p class="fds-texto-aux">Carregando leitura do scanner sobre as 59 ações da B3...</p>
-            </div>
-            <div class="fds-card-rodape">
-              <button type="button" class="link-fds-interno" onclick="trocarTab('swingtrade')">
-                Abrir tabela completa e backtest (173 trades) →
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 3: Duelo Renda Fixa & Planejamento de Aporte -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">🏦</span>
-              <div>
-                <span class="fds-card-tag">SIMULADOR DE APORTE</span>
-                <h4>Quanto R$ 5.000 rendem em 12 meses?</h4>
-              </div>
-            </div>
-            <div class="fds-comparativo-rf" id="fds-comparativo-rf">
-              <div class="fds-linha-rf destaque">
-                <span>🏆 Tesouro Selic (Líquido IR)</span>
-                <strong id="fds-rf-selic">R$ 5.464,20 (+R$ 464,20)</strong>
-              </div>
-              <div class="fds-linha-rf">
-                <span>📈 CDB 100% CDI (Líquido IR)</span>
-                <strong id="fds-rf-cdi">R$ 5.459,94 (+R$ 459,94)</strong>
-              </div>
-              <div class="fds-linha-rf alerta">
-                <span>⚠️ Poupança Antiga/Atual</span>
-                <strong id="fds-rf-poup">R$ 5.308,50 (+R$ 308,50)</strong>
-              </div>
-            </div>
-            <div class="fds-card-rodape">
-              <button type="button" class="link-fds-interno" onclick="trocarTab('simulador')">
-                Calcular com outro valor ou prazo →
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 4: Pílula Quantitativa & Alocação 2038 -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">🧭</span>
-              <div>
-                <span class="fds-card-tag">ESTUDO DE LONGO PRAZO</span>
-                <h4>Bússola de Alocação 2038 &amp; Juro Real</h4>
-              </div>
-            </div>
-            <div id="fds-resumo-alocacao" class="fds-corpo-dinamico">
-              <p class="fds-texto-aux">
-                Quando o <strong>Tesouro IPCA+ 2040</strong> supera o limiar de <strong>6,50% a.a. de juro real</strong>, o motor prioriza a proteção inflacionária soberana (60%), combinada a S&amp;P 500 via IVVB11 (30%) e Bitcoin (10%).
-              </p>
-            </div>
-            <div class="fds-card-rodape">
-              <button type="button" class="link-fds-interno" onclick="trocarTab('alocacao')">
-                Ver painel oficial de Alocação 2038 →
-              </button>
-            </div>
           </div>
         </div>
       </section>
@@ -656,6 +501,19 @@
           <span class="bloco-icone" aria-hidden="true">📋</span>
           <h3>Monitor de Sinais Técnicos &amp; Posições Simuladas</h3>
         </div>
+        <div class="scanner-filtros" role="search" aria-label="Buscar e filtrar ações do scanner">
+          <label for="scanner-busca">Buscar ticker, empresa ou setup</label>
+          <input id="scanner-busca" type="search" autocomplete="off" placeholder="Ex.: PETR4 ou reversão">
+          <label for="scanner-categoria">Situação</label>
+          <select id="scanner-categoria">
+            <option value="">Todas as situações</option>
+            <option value="OPORTUNIDADE">Oportunidades</option>
+            <option value="OBSERVAR">Em observação</option>
+            <option value="AGUARDAR">Aguardando gatilho</option>
+            <option value="DESFAVORAVEL">Desfavoráveis</option>
+          </select>
+          <span id="scanner-contagem" aria-live="polite">Carregando ações…</span>
+        </div>
         <div class="tabela-container-responsiva">
           <table class="tabela-portal">
             <thead>
@@ -686,7 +544,7 @@
           <a href="carteira-ir.html#kit-ferramentas-pro" data-monetizacao-key="kitPythonColabUrl" class="btn-produto-cta">Acessar Laboratório Backtest ↗</a>
         </div>
         <p class="nota-transparencia-afiliado" style="margin-top:0; padding-top:8px;">
-          Nota: Os botões <strong>📈 Gráfico ↗</strong> da tabela acima direcionam ao gráfico técnico no TradingView. Para planos e ferramentas avançadas de análise gráfica profissional, <a href="https://br.tradingview.com/black-friday/?aff_id=1175068" data-monetizacao-key="tradingviewUrl" target="_blank" rel="noopener sponsored" style="color:#38bdf8; font-weight:700;">acesse a plataforma TradingView ↗</a>. Ferramenta puramente educativa (CVM 19/2021 e 20/2021).
+          Nota: Os botões <strong>📈 Gráfico ↗</strong> da tabela acima direcionam ao gráfico técnico no parceiro <strong>TradingView</strong> (link de afiliado). Para planos e ferramentas avançadas de análise gráfica profissional, <a href="https://br.tradingview.com/black-friday/?aff_id=1175068" data-monetizacao-key="tradingviewUrl" target="_blank" rel="noopener sponsored" style="color:#38bdf8; font-weight:700;">acesse a plataforma TradingView (publicidade / afiliado) ↗</a>. Ferramenta puramente educativa (CVM 19/2021 e 20/2021).
         </p>
       </section>
 
@@ -775,7 +633,7 @@
           <div class="card-humano">
             <div class="card-humano-header" style="border-left-color: #1f77b4;">
               <span class="humano-icone" aria-hidden="true">🏛️</span>
-              <h4>Tesouro IPCA+ 2040 <span id="card-perc-ipca"></span> — Âncora de Juro Real</h4>
+              <h4>Tesouro IPCA+ <span id="card-ano-ipca">2040</span> <span id="card-perc-ipca"></span> — Âncora de Juro Real</h4>
             </div>
             <p id="card-desc-ipca">Quando a taxa real supera o limiar parametrizado (6,50% a.a. acima da inflação) sem alerta de estresse soberano ativo, o modelo prioriza títulos públicos indexados ao IPCA com risco soberano do Tesouro Nacional.</p>
           </div>
@@ -868,6 +726,9 @@
             <tbody id="tabela-indicadores"></tbody>
           </table>
         </div>
+        <p style="font-size:0.8rem; color:var(--texto-secundario); margin-top:10px; line-height:1.5;">
+          <strong>Nota sobre referenciais:</strong> O motor de Longo Prazo utiliza o <strong>Dólar PTAX Venda</strong> oficial do Banco Central (média de 4 janelas diárias) e o fechamento oficial do <strong>Ibovespa (Ipeadata/B3)</strong> — que podem diferir pontualmente do <em>Dólar Comercial à vista</em> e das cotações de fechamento da edição diária exibidos na fita superior.
+        </p>
       </section>
 
       <!-- Justificativas e Avisos do Motor -->
@@ -920,16 +781,16 @@
           <!-- Card Poupança -->
           <div class="card-resultado-calc" style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 20px; text-align: center;">
             <span style="font-size: 0.85rem; font-weight: 700; color: var(--texto-secundario); text-transform: uppercase;">Poupança Tradicional</span>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.308,50</div>
-            <div style="font-size: 0.88rem; color: #64748b;">Rendimento: <strong style="color: var(--primaria);">+R$ 308,50</strong></div>
+            <div id="sim-rf-poup-total" style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.308,50</div>
+            <div style="font-size: 0.88rem; color: #64748b;">Rendimento: <strong id="sim-rf-poup-lucro" style="color: var(--primaria);">+R$ 308,50</strong></div>
             <span style="display: inline-block; background: #e2e8f0; color: #475569; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Isento de IR</span>
           </div>
 
           <!-- Card CDB 100% CDI -->
           <div class="card-resultado-calc" style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 20px; text-align: center;">
             <span style="font-size: 0.85rem; font-weight: 700; color: var(--texto-secundario); text-transform: uppercase;">CDB 100% do CDI</span>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.558,94</div>
-            <div style="font-size: 0.88rem; color: #64748b;">Líquido após IR: <strong style="color: var(--verde);">+R$ 558,94</strong></div>
+            <div id="sim-rf-cdi-total" style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.558,94</div>
+            <div style="font-size: 0.88rem; color: #64748b;">Líquido após IR (17,5%): <strong id="sim-rf-cdi-lucro" style="color: var(--verde);">+R$ 558,94</strong></div>
             <span style="display: inline-block; background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Garantia FGC (até R$ 250 mil)</span>
           </div>
 
@@ -937,15 +798,15 @@
           <div class="card-resultado-calc destaque-vencedor" style="background: #eff6ff; border: 2px solid var(--destaque); border-radius: var(--raio-md); padding: 20px; text-align: center; position: relative;">
             <div style="position: absolute; top: -10px; right: 12px; background: var(--destaque); color: white; font-size: 0.72rem; font-weight: 800; padding: 2px 10px; border-radius: 9999px; text-transform: uppercase;">Risco Soberano</div>
             <span style="font-size: 0.85rem; font-weight: 700; color: var(--destaque); text-transform: uppercase;">Tesouro Selic Oficial</span>
-            <div style="font-size: 1.6rem; font-weight: 800; color: var(--destaque); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.565,12</div>
-            <div style="font-size: 0.88rem; color: #64748b;">Líquido após IR: <strong style="color: var(--destaque);">+R$ 565,12</strong></div>
+            <div id="sim-rf-selic-total" style="font-size: 1.6rem; font-weight: 800; color: var(--destaque); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.565,13</div>
+            <div style="font-size: 0.88rem; color: #64748b;">Líquido após IR (17,5%): <strong id="sim-rf-selic-lucro" style="color: var(--destaque);">+R$ 565,13</strong></div>
             <span style="display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Garantia do Tesouro Nacional</span>
           </div>
         </div>
 
         <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--raio-md); padding: 14px 18px; margin-bottom: 24px;">
           <p style="margin: 0; font-size: 0.95rem; color: #065f46; line-height: 1.5;">
-            💡 O <strong>Tesouro Selic</strong> entrega <strong>R$ 256,62 a mais de rendimento líquido</strong> que a poupança tradicional nesta simulação anual, contando com a máxima segurança jurídica do país.
+            💡 O <strong>Tesouro Selic</strong> entrega <strong id="sim-rf-diff">R$ 256,63 a mais de rendimento líquido</strong> que a poupança tradicional nesta simulação anual (prazo de 365 dias, alíquota de IR 17,5%; taxas de referência base nov/2026), contando com a máxima segurança jurídica do país.
           </p>
         </div>
 
@@ -1054,21 +915,21 @@
                 <h4>O Investidor Inteligente (Benjamin Graham)</h4>
               </div>
               <p style="margin-bottom:10px;">Referência clássica sobre margem de segurança, disciplina de longo prazo e separação entre preço e valor.</p>
-              <a href="https://www.amazon.com.br/s?k=o+investidor+inteligente+benjamin+graham" data-monetizacao-key="livroInvestidorInteligenteUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar edição (link de afiliado) ↗</a>
+              <a href="https://www.amazon.com.br/s?k=o+investidor+inteligente+benjamin+graham" data-monetizacao-key="livroInvestidorInteligenteUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar na Amazon (link de afiliado) ↗</a>
             </div>
             <div class="card-humano">
               <div class="card-humano-header" style="border-left-color: var(--destaque);">
                 <h4>Iludidos pelo Acaso (Nassim Taleb)</h4>
               </div>
               <p style="margin-bottom:10px;">Estudo essencial sobre aleatoriedade, viés de sobrevivência e erros estatísticos em séries financeiras.</p>
-              <a href="https://www.amazon.com.br/s?k=iludidos+pelo+acaso+nassim+taleb" data-monetizacao-key="livroIludidosPeloAcasoUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar edição (link de afiliado) ↗</a>
+              <a href="https://www.amazon.com.br/s?k=iludidos+pelo+acaso+nassim+taleb" data-monetizacao-key="livroIludidosPeloAcasoUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar na Amazon (link de afiliado) ↗</a>
             </div>
             <div class="card-humano">
               <div class="card-humano-header" style="border-left-color: var(--destaque);">
                 <h4>Python para Finanças</h4>
               </div>
               <p style="margin-bottom:10px;">Base técnica para análise de séries temporais, backtests reprodutíveis e automação de dados com pandas.</p>
-              <a href="https://www.amazon.com.br/s?k=python+para+financas" data-monetizacao-key="livroPythonFinancasUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar edição (link de afiliado) ↗</a>
+              <a href="https://www.amazon.com.br/s?k=python+para+financas" data-monetizacao-key="livroPythonFinancasUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar na Amazon (link de afiliado) ↗</a>
             </div>
           </div>
           <p class="nota-transparencia-afiliado claro">
@@ -1158,7 +1019,7 @@
         <button type="button" id="btn-cancelar-swing" class="btn-tab" style="padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600; border:1px solid var(--borda);">
           Voltar ao Fechamento
         </button>
-        <button type="button" id="btn-concordo-swing" class="btn-tab ativa" style="padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:700;">
+        <button type="button" id="btn-concordo-swing" class="btn-faixa-app" style="padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:700;">
           Compreendo e Desejo Acessar o Estudo
         </button>
       </div>
@@ -1184,7 +1045,7 @@
         <button type="button" id="btn-cancelar-alocacao" class="btn-tab" style="padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600; border:1px solid var(--borda);">
           Voltar ao Fechamento
         </button>
-        <button type="button" id="btn-concordo-alocacao" class="btn-tab ativa" style="padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:700;">
+        <button type="button" id="btn-concordo-alocacao" class="btn-faixa-app" style="padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:700;">
           Compreendo e Desejo Acessar o Modelo
         </button>
       </div>

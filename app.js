@@ -256,6 +256,30 @@
   async function inicializar() {
     atualizarBadgeStatusMercado();
     configurarNavegacaoAbas();
+    const btnPausarFita = document.getElementById('btn-pausar-fita');
+    const trilhoFita = document.getElementById('fita-cotacoes-trilho');
+    if (btnPausarFita && trilhoFita) {
+      btnPausarFita.addEventListener('click', function () {
+        const pausada = trilhoFita.classList.toggle('pausada');
+        btnPausarFita.setAttribute('aria-pressed', pausada ? 'true' : 'false');
+        btnPausarFita.textContent = pausada ? 'Retomar' : 'Pausar';
+      });
+    }
+    const btnFecharFaixa = document.getElementById('btn-fechar-faixa-carteira');
+    const faixaCarteiraInit = document.querySelector('.faixa-destaque-carteira');
+    if (faixaCarteiraInit) {
+      try {
+        if (sessionStorage.getItem('caferadar_faixa_carteira_fechada') === 'true') {
+          faixaCarteiraInit.hidden = true;
+        }
+      } catch (e) {}
+      if (btnFecharFaixa) {
+        btnFecharFaixa.addEventListener('click', function () {
+          try { sessionStorage.setItem('caferadar_faixa_carteira_fechada', 'true'); } catch (e) {}
+          faixaCarteiraInit.hidden = true;
+        });
+      }
+    }
     inicializarCalculadoraRendaFixa();
     inicializarBannerCookies();
     aplicarLinksMonetizacao();
@@ -335,8 +359,8 @@
     let consentimentoSwing = null;
     let consentimentoAlocacao = null;
     try {
-      consentimentoSwing = localStorage.getItem('caferadar_consent_swing');
-      consentimentoAlocacao = localStorage.getItem('caferadar_consent_alocacao');
+      consentimentoSwing = sessionStorage.getItem('caferadar_consent_swing');
+      consentimentoAlocacao = sessionStorage.getItem('caferadar_consent_alocacao');
     } catch (e) {}
 
     if (tabId === 'swingtrade' && !consentimentoSwing) {
@@ -348,7 +372,7 @@
         modalSwing.style.display = 'flex';
         btnConcordo.focus();
         btnConcordo.onclick = function() {
-          try { localStorage.setItem('caferadar_consent_swing', 'true'); } catch (e) {}
+          try { sessionStorage.setItem('caferadar_consent_swing', 'true'); } catch (e) {}
           modalSwing.style.display = 'none';
           callbackProsseguir();
         };
@@ -365,7 +389,7 @@
         modalAlocacao.style.display = 'flex';
         btnConcordoAloc.focus();
         btnConcordoAloc.onclick = function() {
-          try { localStorage.setItem('caferadar_consent_alocacao', 'true'); } catch (e) {}
+          try { sessionStorage.setItem('caferadar_consent_alocacao', 'true'); } catch (e) {}
           modalAlocacao.style.display = 'none';
           callbackProsseguir();
         };
@@ -411,6 +435,13 @@
     }
 
     abaAtual = idLimpo;
+
+    const faixaCarteira = document.querySelector('.faixa-destaque-carteira');
+    if (faixaCarteira) {
+      let fechadaSessao = false;
+      try { fechadaSessao = sessionStorage.getItem('caferadar_faixa_carteira_fechada') === 'true'; } catch (e) {}
+      faixaCarteira.hidden = fechadaSessao || idLimpo !== 'fechamento';
+    }
 
     // Atualiza botões e atributos ARIA
     document.querySelectorAll('.btn-tab[data-tab]').forEach(function (btn) {
@@ -505,7 +536,7 @@
       itens.push({ ticker: 'IBOV', preco: mg.ibov.pontos || mg.ibov.valor, variacao: mg.ibov.variacao, positivo: mg.ibov.positivo });
     }
     if (mg.dolar && mg.dolar.valor) {
-      itens.push({ ticker: 'DÓLAR', preco: mg.dolar.valor, variacao: mg.dolar.variacao, positivo: mg.dolar.positivo });
+      itens.push({ ticker: 'DÓLAR COMERCIAL', preco: mg.dolar.valor, variacao: mg.dolar.variacao, positivo: mg.dolar.positivo });
     }
     if (mg.sp500 && (mg.sp500.valor || mg.sp500.pontos)) {
       itens.push({ ticker: 'S&P 500', preco: mg.sp500.valor || mg.sp500.pontos, variacao: mg.sp500.variacao, positivo: mg.sp500.positivo });
@@ -606,14 +637,24 @@
     // Atualizar Card 4: Resumo Alocação 2038
     const elResumoAloc = document.getElementById('fds-resumo-alocacao');
     if (elResumoAloc && dadosRadarCache && dadosRadarCache.allocation) {
+      if (!dadosRadarFrescos(dadosRadarCache)) {
+        const dataAntiga = dadosRadarCache.reference_date ? formatarData(dadosRadarCache.reference_date) : 'data indisponível';
+        elResumoAloc.innerHTML = `<strong>Dados desatualizados (referência ${escaparHtml(dataAntiga)}).</strong> A composição está bloqueada até a próxima atualização válida.`;
+        return;
+      }
       const al = dadosRadarCache.allocation;
       const ind = dadosRadarCache.indicators || {};
-      const taxaIpca = (ind.tesouro_ipca2040 && ind.tesouro_ipca2040.last_buy_rate_percent) ? formatarNumero(ind.tesouro_ipca2040.last_buy_rate_percent, 2) + '% a.a.' : '6,55% a.a.';
+      const chaveTesouro = Object.keys(al).find(function (chave) { return /^Tesouro IPCA\+ \d{4}$/.test(chave); });
+      const anoTesouro = chaveTesouro ? chaveTesouro.match(/\d{4}$/)[0] : '';
+      const indicadorTesouro = anoTesouro ? (ind['tesouro_ipca' + anoTesouro] || ind.tesouro_ipca2040) : null;
+      const taxaIpca = (indicadorTesouro && indicadorTesouro.valid === true && indicadorTesouro.last_buy_rate_percent !== null && indicadorTesouro.last_buy_rate_percent !== undefined) ? formatarNumero(indicadorTesouro.last_buy_rate_percent, 2) + '% a.a.' : '—';
+      const pct = function (chave) { return al[chave] !== null && al[chave] !== undefined && Number.isFinite(Number(al[chave])) ? Number(al[chave]) + '%' : '—'; };
+      const dataReferencia = dadosRadarCache.reference_date ? formatarData(dadosRadarCache.reference_date) : 'data indisponível';
       elResumoAloc.innerHTML = `
-        <div style="margin-bottom:8px;font-size:0.8rem;color:#cbd5e1;">Taxa real do <strong>Tesouro IPCA+ 2040</strong> em <strong style="color:#38bdf8;">${escaparHtml(taxaIpca)}</strong> (acima da meta de 6,50% a.a.):</div>
-        <div class="fds-mini-item"><span>🇧🇷 Tesouro IPCA+ 2040</span><strong style="color:#38bdf8;font-family:var(--fonte-mono);">${Number(al['Tesouro IPCA+ 2040'] ?? 60)}%</strong></div>
-        <div class="fds-mini-item"><span>🌎 S&amp;P 500 (IVVB11)</span><strong style="color:#4ade80;font-family:var(--fonte-mono);">${Number(al['IVVB11'] ?? 30)}%</strong></div>
-        <div class="fds-mini-item"><span>₿ Bitcoin (Cripto)</span><strong style="color:#fbbf24;font-family:var(--fonte-mono);">${Number(al['Bitcoin'] ?? 10)}%</strong></div>
+        <div style="margin-bottom:8px;font-size:0.8rem;color:#cbd5e1;">Referência: <strong>${escaparHtml(dataReferencia)}</strong> · Taxa real Tesouro IPCA+ ${escaparHtml(anoTesouro || '—')}: <strong style="color:#38bdf8;">${escaparHtml(taxaIpca)}</strong></div>
+        <div class="fds-mini-item"><span>🇧🇷 ${escaparHtml(chaveTesouro || 'Tesouro IPCA+')}</span><strong style="color:#38bdf8;font-family:var(--fonte-mono);">${escaparHtml(chaveTesouro ? pct(chaveTesouro) : '—')}</strong></div>
+        <div class="fds-mini-item"><span>🌎 S&amp;P 500 (IVVB11)</span><strong style="color:#4ade80;font-family:var(--fonte-mono);">${escaparHtml(pct('IVVB11'))}</strong></div>
+        <div class="fds-mini-item"><span>₿ Bitcoin (Cripto)</span><strong style="color:#fbbf24;font-family:var(--fonte-mono);">${escaparHtml(pct('Bitcoin'))}</strong></div>
       `;
     }
   }
@@ -653,9 +694,8 @@
     }
 
     if (!refEd || itens.length === 0) {
-      if (elRefFita && !String(elRefFita.textContent || '').trim()) {
-        elRefFita.textContent = '(última edição)';
-      }
+      trilho.innerHTML = '<span class="fita-item"><span class="fita-preco">Sem cotação recente. Consulte a última edição publicada.</span></span>';
+      if (elRefFita) elRefFita.textContent = '(referência indisponível)';
       return;
     }
 
@@ -917,14 +957,20 @@
     if (!dados) return;
 
     const dataFinal = dataGeral || dados.data_formatada || '—';
+    const semPregaoAgora = ehModoSemPregao(dadosFechamentoCache);
     const elDataBadge = document.getElementById('badge-data-fechamento');
-    if (elDataBadge) elDataBadge.textContent = dataFinal;
+    if (elDataBadge) {
+      elDataBadge.textContent = semPregaoAgora && dataFinal !== '—'
+        ? `Últ. pregão ${dataFinal.slice(0, 5)}`
+        : dataFinal;
+    }
 
     const elAtualizacao = document.getElementById('fechamento-atualizacao');
     if (elAtualizacao) {
       const hora = dados.horario || dados.atualizado_as || '18h15';
       const nomeEd = dados.nome ? `(${dados.nome})` : '';
-      elAtualizacao.textContent = `Edição de ${dataFinal} às ${hora} ${nomeEd}`;
+      const prefixoData = semPregaoAgora ? 'Último pregão útil:' : 'Referência do pregão:';
+      elAtualizacao.textContent = `${prefixoData} ${dataFinal} às ${hora} ${nomeEd}`.trim();
     }
 
     const elTitulo = document.getElementById('fechamento-titulo');
@@ -1289,6 +1335,8 @@
         const corVar = varAtualStr.includes('-') ? 'var(--baixa)' : (varAtualStr === '—' ? 'inherit' : 'var(--alta)');
         const nomeEmpresa = (pos.empresa && pos.empresa !== pos.ticker) ? pos.empresa : (MAPA_EMPRESAS_B3[pos.ticker] || pos.empresa || pos.ticker);
         const nomeSetup = MAPA_SETUPS[pos.setup] || pos.setup || '—';
+        tr.dataset.busca = [pos.ticker, nomeEmpresa, nomeSetup].join(' ').toLocaleLowerCase('pt-BR');
+        tr.dataset.categoria = (pos.categoria === 'OPORTUNIDADE_COM_RESSALVA' ? 'OBSERVAR' : (pos.categoria || 'AGUARDAR'));
 
         tr.innerHTML = `
           <td>
@@ -1306,6 +1354,25 @@
         `;
         tbodyST.appendChild(tr);
       });
+      const aplicarFiltros = function () {
+        const termo = (document.getElementById('scanner-busca')?.value || '').trim().toLocaleLowerCase('pt-BR');
+        const categoria = document.getElementById('scanner-categoria')?.value || '';
+        const linhas = Array.from(tbodyST.querySelectorAll('tr'));
+        let visiveis = 0;
+        linhas.forEach(function (linha) {
+          const corresponde = (!termo || linha.dataset.busca.includes(termo)) && (!categoria || linha.dataset.categoria === categoria);
+          linha.hidden = !corresponde;
+          if (corresponde) visiveis += 1;
+        });
+        const contagem = document.getElementById('scanner-contagem');
+        if (contagem) contagem.textContent = `${visiveis} de ${linhas.length} ações exibidas`;
+      };
+      ['scanner-busca', 'scanner-categoria'].forEach(function (id) {
+        const controle = document.getElementById(id);
+        if (controle) controle.addEventListener('input', aplicarFiltros);
+        if (controle && id === 'scanner-categoria') controle.addEventListener('change', aplicarFiltros);
+      });
+      aplicarFiltros();
     }
 
     // 4. As 3 Regras de Ouro
@@ -1351,11 +1418,35 @@
     if (!dados) return;
 
     renderizarExecucao(dados, isDemo);
-    renderizarAlocacao(dados.allocation, dados.eligibility, dados.allocation_blocked);
-    renderizarIndicadoresOficiais(dados.indicators);
+    renderizarAlocacao(dados.allocation, dados.eligibility, dados.allocation_blocked || !dadosRadarFrescos(dados));
+    renderizarIndicadoresOficiais(dados.indicators, dados.reference_date);
     renderizarAlertasOficiais(dados.alerts);
     renderizarJustificativas(dados.allocation_rationale, dados.warnings);
     renderizarHistoricoOficial(dados);
+  }
+
+  function dadosRadarFrescos(dados) {
+    const dataRef = dados && (dados.reference_date || (dados.generated_at ? dados.generated_at.split('T')[0] : ''));
+    if (!dataRef) return false;
+    const hoje = obterAgoraSaoPaulo().dtUtc;
+    const estaDentroDoPrazo = function (iso, limite) {
+      if (!iso || typeof iso !== 'string') return false;
+      const data = new Date(iso + 'T00:00:00Z');
+      if (!Number.isFinite(data.getTime())) return false;
+      const idadeDias = Math.floor((hoje.getTime() - data.getTime()) / 86400000);
+      return idadeDias >= 0 && idadeDias <= limite;
+    };
+    if (!estaDentroDoPrazo(dataRef, 5)) return false;
+    const indicadores = dados.indicators || {};
+    const entradas = Object.entries(indicadores);
+    if (!entradas.length) return false;
+    return entradas.every(function ([nome, indicador]) {
+      if (!indicador || indicador.valid !== true) return false;
+      const dataIndicador = indicador.date ||
+        (indicador.last_close && indicador.last_close.date) ||
+        (indicador.last_sale && indicador.last_sale.date) || dataRef;
+      return estaDentroDoPrazo(dataIndicador, nome === 'bitcoin' ? 2 : 5);
+    });
   }
 
   function renderizarExecucao(dados, isDemo) {
@@ -1366,13 +1457,17 @@
     const elTxtMotor = document.getElementById('texto-status-motor');
 
     const dataRef = dados.reference_date || (dados.generated_at ? dados.generated_at.split('T')[0] : '—');
+    const dadosRecentes = dadosRadarFrescos(dados);
     if (elData) elData.textContent = formatarData(dataRef);
-    if (elEstado) elEstado.textContent = dados.status || 'CONCLUÍDO';
+    if (elEstado) elEstado.textContent = dadosRecentes ? (dados.status || 'CONCLUÍDO') : 'MONITORAMENTO DESATUALIZADO — CONCLUSÕES BLOQUEADAS';
     if (elTxtMotor && dataRef && dataRef !== '—') {
       elTxtMotor.textContent = 'Motor Quant (' + formatarData(dataRef).slice(0, 5) + ')';
     }
 
-    if (isDemo) {
+    if (!dadosRecentes) {
+      if (elAviso) elAviso.textContent = 'Dados de referência antigos ou indisponíveis. O painel suspende a composição até uma atualização válida.';
+      if (elBanner) elBanner.innerHTML = '<strong>DADOS DESATUALIZADOS — CONCLUSÕES BLOQUEADAS</strong>';
+    } else if (isDemo) {
       if (elAviso) elAviso.textContent = 'Modo de visualização local offline (dados demonstrativos).';
       if (elBanner) elBanner.innerHTML = '<strong>PROTÓTIPO — DADOS DEMONSTRATIVOS</strong>';
     } else {
@@ -1387,11 +1482,15 @@
 
   function atualizarCardsPapelAtivos(alocacao) {
     if (!alocacao) return;
+    const chaveTesouro = Object.keys(alocacao).find(function (chave) { return /^Tesouro IPCA\+ \d{4}$/.test(chave); });
+    const anoTesouro = chaveTesouro ? chaveTesouro.match(/\d{4}$/)[0] : '';
+    const elAnoTesouro = document.getElementById('card-ano-ipca');
+    if (elAnoTesouro && anoTesouro) elAnoTesouro.textContent = anoTesouro;
     const tatico = Number(alocacao['Caixa tático'] ?? alocacao['Caixa tatico'] ?? 0);
     const residual = Number(alocacao['Caixa residual'] ?? 0);
     const totalCaixa = Number(alocacao['Caixa'] ?? (tatico + residual));
     const mapaIds = {
-      'card-perc-ipca': alocacao['Tesouro IPCA+ 2040'],
+      'card-perc-ipca': chaveTesouro ? alocacao[chaveTesouro] : undefined,
       'card-perc-ivvb': alocacao['IVVB11'],
       'card-perc-bova': alocacao['BOVA11'],
       'card-perc-btc': alocacao['Bitcoin'],
@@ -1423,8 +1522,9 @@
     const residual = Number(alocacao['Caixa residual'] ?? 0);
     const totalCaixa = tatico + residual;
 
+    const chaveTesouro = Object.keys(alocacao).find(function (chave) { return /^Tesouro IPCA\+ \d{4}$/.test(chave); });
     const itens = [
-      { nome: 'Tesouro IPCA+ 2040', perc: alocacao['Tesouro IPCA+ 2040'], chaveEleg: 'Tesouro IPCA+ 2040' },
+      { nome: chaveTesouro || 'Tesouro IPCA+', perc: chaveTesouro ? alocacao[chaveTesouro] : null, chaveEleg: chaveTesouro || 'Tesouro IPCA+' },
       { nome: 'IVVB11', perc: alocacao['IVVB11'], chaveEleg: 'IVVB11' },
       { nome: 'BOVA11', perc: alocacao['BOVA11'], chaveEleg: 'BOVA11' },
       { nome: 'Bitcoin', perc: alocacao['Bitcoin'], chaveEleg: 'Bitcoin' },
@@ -1518,7 +1618,7 @@
     `;
   }
 
-  function renderizarIndicadoresOficiais(ind) {
+  function renderizarIndicadoresOficiais(ind, referenciaGeral) {
     const tbody = document.getElementById('tabela-indicadores');
     if (!tbody) return;
     tbody.innerHTML = '';
@@ -1529,59 +1629,73 @@
     }
 
     const lista = [];
+    const statusPorData = function (valido, dataIso, limiteDias) {
+      if (valido !== true) return null;
+      dataIso = dataIso || referenciaGeral;
+      if (!dataIso) return null;
+      const data = new Date(dataIso + 'T00:00:00Z');
+      if (!Number.isFinite(data.getTime())) return false;
+      const hoje = obterAgoraSaoPaulo().dtUtc;
+      const idadeDias = Math.floor((hoje.getTime() - data.getTime()) / 86400000);
+      return idadeDias >= 0 && idadeDias <= limiteDias;
+    };
 
     if (ind.ibov) {
       const v = ind.ibov.last_close ? formatarMoeda(ind.ibov.last_close.value, 2) : '—';
       const sma = ind.ibov.sma200 ? 'SMA200: ' + formatarNumero(ind.ibov.sma200.value, 0) : '—';
       const data = ind.ibov.last_close ? formatarData(ind.ibov.last_close.date) : '—';
       const idade = ind.ibov.last_close_age_calendar_days !== null ? ' (' + ind.ibov.last_close_age_calendar_days + 'd)' : '';
-      lista.push({ nome: 'Ibovespa', valor: v, var: sma, fonte: 'Ipeadata OData (B3)', atualizacao: data + idade, valido: ind.ibov.valid });
+      lista.push({ nome: 'Ibovespa', valor: v, var: sma, fonte: 'Ipeadata OData (B3)', atualizacao: data + idade, valido: statusPorData(ind.ibov.valid, ind.ibov.last_close && ind.ibov.last_close.date, ind.ibov.freshness_limit_calendar_days ?? 5) });
     }
 
     if (ind.ptax_venda) {
       const v = ind.ptax_venda.last_sale ? 'R$ ' + formatarNumero(ind.ptax_venda.last_sale.value, 4) : '—';
       const sma = ind.ptax_venda.sma200 ? 'SMA200: ' + formatarNumero(ind.ptax_venda.sma200.value, 4) : '—';
       const data = ind.ptax_venda.last_sale ? formatarData(ind.ptax_venda.last_sale.date) : '—';
-      lista.push({ nome: 'Dólar PTAX Venda', valor: v, var: sma, fonte: 'Banco Central (Olinda PTAX)', atualizacao: data, valido: ind.ptax_venda.valid });
+      lista.push({ nome: 'Dólar PTAX Venda', valor: v, var: sma, fonte: 'Banco Central (Olinda PTAX)', atualizacao: data, valido: statusPorData(ind.ptax_venda.valid, ind.ptax_venda.last_sale && ind.ptax_venda.last_sale.date, 5) });
     }
 
-    if (ind.tesouro_ipca2040) {
-      const taxa = ind.tesouro_ipca2040.last_buy_rate_percent !== null ? formatarNumero(ind.tesouro_ipca2040.last_buy_rate_percent, 2) + '% a.a.' : '—';
-      const data = ind.tesouro_ipca2040.date ? formatarData(ind.tesouro_ipca2040.date) : '—';
-      lista.push({ nome: 'Tesouro IPCA+ 2040', valor: taxa, var: 'Limiar: >= 6,50% a.a.', fonte: ind.tesouro_ipca2040.manual_entry ? 'Entrada manual declarada' : 'Tesouro Direto', atualizacao: data, valido: ind.tesouro_ipca2040.valid });
+    const chaveIndicadorTesouro = Object.keys(ind).find(function (chave) { return /^tesouro_ipca\d{4}$/.test(chave); });
+    const indicadorTesouro = chaveIndicadorTesouro ? ind[chaveIndicadorTesouro] : null;
+    if (indicadorTesouro) {
+      const anoTesouro = chaveIndicadorTesouro.match(/\d{4}$/)[0];
+      const taxa = indicadorTesouro.last_buy_rate_percent !== null && indicadorTesouro.last_buy_rate_percent !== undefined ? formatarNumero(indicadorTesouro.last_buy_rate_percent, 2) + '% a.a.' : '—';
+      const data = indicadorTesouro.date ? formatarData(indicadorTesouro.date) : '—';
+      lista.push({ nome: 'Tesouro IPCA+ ' + anoTesouro, valor: taxa, var: 'Limiar: >= 6,50% a.a.', fonte: indicadorTesouro.manual_entry ? 'Entrada manual declarada' : 'Tesouro Direto', atualizacao: data, valido: statusPorData(indicadorTesouro.valid, indicadorTesouro.date, 5) });
     }
 
     if (ind.di1_stress) {
       const ativo = ind.di1_stress.active;
       const statusTxt = ativo === true ? 'Estresse ATIVO' : (ativo === false ? 'Normal (Inativo)' : 'Indeterminado');
       const limiar = ind.di1_stress.threshold_bps !== null ? 'Limiar: ' + ind.di1_stress.threshold_bps + ' bps' : '—';
-      lista.push({ nome: 'DI1 (estresse soberano)', valor: statusTxt, var: limiar, fonte: 'PYield / B3', atualizacao: 'Data do pregão', valido: ind.di1_stress.valid });
+      lista.push({ nome: 'DI1 (estresse soberano)', valor: statusTxt, var: limiar, fonte: 'PYield / B3', atualizacao: formatarData(referenciaGeral || ''), valido: statusPorData(ind.di1_stress.valid, null, 5) });
     }
 
     if (ind.cds_brazil_5y) {
       const v = ind.cds_brazil_5y.value_bps !== null ? formatarNumero(ind.cds_brazil_5y.value_bps, 2) + ' bps' : '—';
       const limiar = ind.cds_brazil_5y.threshold_bps !== null ? 'Limiar: ' + ind.cds_brazil_5y.threshold_bps + ' bps' : '—';
-      lista.push({ nome: 'CDS Brasil 5Y', valor: v, var: limiar, fonte: 'Entrada manual autorizada', atualizacao: 'Data do pregão', valido: ind.cds_brazil_5y.valid });
+      lista.push({ nome: 'CDS Brasil 5Y', valor: v, var: limiar, fonte: 'Entrada manual autorizada', atualizacao: formatarData(referenciaGeral || ''), valido: statusPorData(ind.cds_brazil_5y.valid, null, 5) });
     }
 
     if (ind.bitcoin) {
       const v = ind.bitcoin.last_close ? formatarMoeda(ind.bitcoin.last_close.value, 2) + ' USD' : '—';
       const dd = ind.bitcoin.drawdown_from_high_percent !== null ? 'DD 365d: ' + formatarNumero(ind.bitcoin.drawdown_from_high_percent, 2) + '%' : '—';
       const data = ind.bitcoin.last_close ? formatarData(ind.bitcoin.last_close.date) : '—';
-      lista.push({ nome: 'Bitcoin (BTCUSDT)', valor: v, var: dd, fonte: 'Binance Spot API (UTC)', atualizacao: data, valido: ind.bitcoin.valid });
+      lista.push({ nome: 'Bitcoin (BTCUSDT)', valor: v, var: dd, fonte: 'Binance Spot API (UTC)', atualizacao: data, valido: statusPorData(ind.bitcoin.valid, ind.bitcoin.last_close && ind.bitcoin.last_close.date, 2) });
     }
 
     if (ind.erp_real_regra_radar) {
       const v = ind.erp_real_regra_radar.value_percent !== null ? formatarNumero(ind.erp_real_regra_radar.value_percent, 3) + '%' : '—';
       const data = ind.erp_real_regra_radar.date ? formatarData(ind.erp_real_regra_radar.date) : '—';
-      lista.push({ nome: 'ERP (regra do Radar)', valor: v, var: 'Earnings Yield - Tesouro', fonte: 'Cálculo homologado do Radar', atualizacao: data, valido: ind.erp_real_regra_radar.valid });
+      lista.push({ nome: 'ERP (regra do Radar)', valor: v, var: 'Earnings Yield - Tesouro', fonte: 'Cálculo homologado do Radar', atualizacao: data, valido: statusPorData(ind.erp_real_regra_radar.valid, ind.erp_real_regra_radar.date, 5) });
     }
 
     lista.forEach(function (item) {
       const tr = document.createElement('tr');
       let badgeHtml = '<span class="badge-status status-desatualizado">Pendente</span>';
       if (item.valido === true) badgeHtml = '<span class="badge-status status-valido">Válido</span>';
-      else if (item.valido === false) badgeHtml = '<span class="badge-status status-invalido">Inválido</span>';
+      else if (item.valido === false) badgeHtml = '<span class="badge-status status-desatualizado">Desatualizado</span>';
+      else if (item.valido === null) badgeHtml = '<span class="badge-status status-invalido">Inválido / sem dado</span>';
 
       tr.innerHTML = `
         <td><strong>${escaparHtml(item.nome)}</strong></td>
@@ -1811,69 +1925,105 @@
   // CALCULADORA DE RENDA FIXA INTERATIVA (SIMULADOR EDUCATIVO)
   // =========================================================================
 
+  function simularRendaFixaPadrao(valor, meses) {
+    // Fonte única de parâmetros (base nov/2026) — idêntica a calculadora-rendimento.html
+    const selicAnual = 0.1365;    // 13,65% a.a.
+    const cdiAnual = 0.1355;      // 13,55% a.a.
+    const poupancaAnual = 0.0617; // 6,17% a.a. (0,5% a.m. + TR)
+
+    let dias = meses * 30;
+    if (meses === 12) dias = 365;
+    else if (meses === 24) dias = 730;
+    else if (meses === 36) dias = 1095;
+
+    let aliquotaIR = 0.225;
+    if (dias > 180 && dias <= 360) aliquotaIR = 0.20;
+    else if (dias > 360 && dias <= 720) aliquotaIR = 0.175;
+    else if (dias > 720) aliquotaIR = 0.15;
+
+    const anos = meses / 12.0;
+
+    const totalPoupanca = valor * Math.pow(1 + poupancaAnual, anos);
+    const lucroPoupanca = totalPoupanca - valor;
+
+    const brutoCDI = valor * Math.pow(1 + cdiAnual, anos);
+    const lucroLiqCDI = (brutoCDI - valor) * (1 - aliquotaIR);
+    const totalCDI = valor + lucroLiqCDI;
+
+    const brutoSelic = valor * Math.pow(1 + selicAnual + 0.0005, anos);
+    const lucroLiqSelic = (brutoSelic - valor) * (1 - aliquotaIR);
+    const totalSelic = valor + lucroLiqSelic;
+
+    return {
+      dias,
+      aliquotaIR,
+      totalPoupanca,
+      lucroPoupanca,
+      totalCDI,
+      lucroLiqCDI,
+      totalSelic,
+      lucroLiqSelic,
+      diffSelicPoup: lucroLiqSelic - lucroPoupanca
+    };
+  }
+
   function inicializarCalculadoraRendaFixa() {
+    function fmt(val) {
+      return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // 1. Alimenta com a mesma fonte matemática os cards de referência (5.000 em 12 meses) na Home (FDS) e na aba Simulador
+    const ref = simularRendaFixaPadrao(5000, 12);
+    const elFdsSelic = document.getElementById('fds-rf-selic');
+    const elFdsCdi = document.getElementById('fds-rf-cdi');
+    const elFdsPoup = document.getElementById('fds-rf-poup');
+    if (elFdsSelic) elFdsSelic.textContent = `${fmt(ref.totalSelic)} (+${fmt(ref.lucroLiqSelic)})`;
+    if (elFdsCdi) elFdsCdi.textContent = `${fmt(ref.totalCDI)} (+${fmt(ref.lucroLiqCDI)})`;
+    if (elFdsPoup) elFdsPoup.textContent = `${fmt(ref.totalPoupanca)} (+${fmt(ref.lucroPoupanca)})`;
+
+    const mapaSim = {
+      'sim-rf-poup-total': fmt(ref.totalPoupanca),
+      'sim-rf-poup-lucro': '+' + fmt(ref.lucroPoupanca),
+      'sim-rf-cdi-total': fmt(ref.totalCDI),
+      'sim-rf-cdi-lucro': '+' + fmt(ref.lucroLiqCDI),
+      'sim-rf-selic-total': fmt(ref.totalSelic),
+      'sim-rf-selic-lucro': '+' + fmt(ref.lucroLiqSelic),
+      'sim-rf-diff': fmt(ref.diffSelicPoup) + ' a mais de rendimento líquido'
+    };
+    Object.keys(mapaSim).forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = mapaSim[id];
+    });
+
     const inputValor = document.getElementById('calc-valor');
     if (!inputValor) return;
 
     let mesesSelecionados = 12;
 
     function calcular() {
-      const valor = parseFloat(inputValor.value) || 0;
-      if (valor <= 0) return;
-
-      // Taxas de referência do simulador (base nov/2026)
-      const selicAnual = 0.1365; // 13,65% a.a.
-      const cdiAnual = 0.1355;   // 13,55% a.a.
-      const poupancaAnual = 0.0617; // 6,17% a.a. (0,5% a.m. + TR)
-
-      let dias = mesesSelecionados * 30;
-      if (mesesSelecionados === 12) dias = 365;
-      else if (mesesSelecionados === 24) dias = 730;
-      else if (mesesSelecionados === 36) dias = 1095;
-
-      let aliquotaIR = 0.225; // até 180 dias
-      if (dias > 180 && dias <= 360) aliquotaIR = 0.20;
-      else if (dias > 360 && dias <= 720) aliquotaIR = 0.175;
-      else if (dias > 720) aliquotaIR = 0.15;
-
-      const anos = mesesSelecionados / 12.0;
-
-      // 1. Poupança (Isenta de IR)
-      const totalPoupanca = valor * Math.pow(1 + poupancaAnual, anos);
-      const lucroPoupanca = totalPoupanca - valor;
-
-      // 2. CDB 100% do CDI (com desconto de IR)
-      const brutoCDI = valor * Math.pow(1 + cdiAnual, anos);
-      const lucroBrutoCDI = brutoCDI - valor;
-      const irCDI = lucroBrutoCDI * aliquotaIR;
-      const lucroLiqCDI = lucroBrutoCDI - irCDI;
-      const totalCDI = valor + lucroLiqCDI;
-
-      // 3. Tesouro Selic (Selic + 0,05% a.a., com IR)
-      const taxaSelicEfetiva = selicAnual + 0.0005;
-      const brutoSelic = valor * Math.pow(1 + taxaSelicEfetiva, anos);
-      const lucroBrutoSelic = brutoSelic - valor;
-      const irSelic = lucroBrutoSelic * aliquotaIR;
-      const lucroLiqSelic = lucroBrutoSelic - irSelic;
-      const totalSelic = valor + lucroLiqSelic;
-
-      function fmt(val) {
-        return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const valor = Number(inputValor.value);
+      if (!Number.isFinite(valor) || valor < 100) {
+        ['res-total-poupanca', 'res-lucro-poupanca', 'res-total-cdi', 'res-lucro-cdi', 'res-total-selic', 'res-lucro-selic', 'diferenca-lucro-reais'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '—';
+        });
+        return;
       }
 
-      document.getElementById('res-total-poupanca').textContent = fmt(totalPoupanca);
-      document.getElementById('res-lucro-poupanca').textContent = '+' + fmt(lucroPoupanca);
+      const r = simularRendaFixaPadrao(valor, mesesSelecionados);
 
-      document.getElementById('res-total-cdi').textContent = fmt(totalCDI);
-      document.getElementById('res-lucro-cdi').textContent = '+' + fmt(lucroLiqCDI);
+      document.getElementById('res-total-poupanca').textContent = fmt(r.totalPoupanca);
+      document.getElementById('res-lucro-poupanca').textContent = '+' + fmt(r.lucroPoupanca);
 
-      document.getElementById('res-total-selic').textContent = fmt(totalSelic);
-      document.getElementById('res-lucro-selic').textContent = '+' + fmt(lucroLiqSelic);
+      document.getElementById('res-total-cdi').textContent = fmt(r.totalCDI);
+      document.getElementById('res-lucro-cdi').textContent = '+' + fmt(r.lucroLiqCDI);
 
-      const diff = lucroLiqSelic - lucroPoupanca;
+      document.getElementById('res-total-selic').textContent = fmt(r.totalSelic);
+      document.getElementById('res-lucro-selic').textContent = '+' + fmt(r.lucroLiqSelic);
+
       const elDiff = document.getElementById('diferenca-lucro-reais');
       if (elDiff) {
-        elDiff.textContent = fmt(diff) + ' a MAIS';
+        elDiff.textContent = fmt(r.diffSelicPoup) + ' a MAIS';
       }
     }
 
