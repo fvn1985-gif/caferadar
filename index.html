@@ -512,9 +512,16 @@
             <option value="AGUARDAR">Aguardando gatilho</option>
             <option value="DESFAVORAVEL">Desfavoráveis</option>
           </select>
+          <label for="scanner-ordenar">Ordenar</label>
+          <select id="scanner-ordenar">
+            <option value="">Padrão</option>
+            <option value="ticker">Ativo (A-Z)</option>
+            <option value="var-desc">Maior variação</option>
+            <option value="var-asc">Menor variação</option>
+          </select>
           <span id="scanner-contagem" aria-live="polite">Carregando ações…</span>
         </div>
-        <div class="tabela-container-responsiva">
+        <div class="tabela-container-responsiva tabela-responsiva-wrapper">
           <table class="tabela-portal">
             <thead>
               <tr>
@@ -832,8 +839,8 @@
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
           <a href="artigos/alocacao-longo-prazo-tesouro-ipca-2038.html" style="text-decoration:none; color:inherit; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:16px; display:block;">
-            <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Alocação Longo Prazo &amp; IPCA+ 2038</strong>
-            <span style="font-size:0.85rem; color:var(--texto-secundario); line-height:1.5; display:block;">Como o juro real soberano baliza o custo de oportunidade e a proteção patrimonial.</span>
+            <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Alocação Longo Prazo &amp; Horizonte 2038 (IPCA+ 2040)</strong>
+            <span style="font-size:0.85rem; color:var(--texto-secundario); line-height:1.5; display:block;">Como o juro real soberano (benchmark vigente: Tesouro IPCA+ 2040) baliza o custo de oportunidade do horizonte 2038.</span>
           </a>
           <a href="artigos/swing-trade-quantitativo-vs-day-trade.html" style="text-decoration:none; color:inherit; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:16px; display:block;">
             <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Swing Trade Quantitativo vs Day Trade</strong>

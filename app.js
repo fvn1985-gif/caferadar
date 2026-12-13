@@ -455,12 +455,14 @@
     // Atualiza seções de conteúdo
     document.querySelectorAll('.conteudo-tab').forEach(function (sec) {
       sec.classList.remove('ativa');
+      sec.hidden = true;
     });
 
     const secAlvo = document.getElementById(idLimpo) || document.getElementById('tab-' + idLimpo);
     if (secAlvo) {
+      secAlvo.hidden = false;
       secAlvo.classList.add('ativa');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       setTimeout(function () { inicializarAnunciosAdSense(secAlvo); }, 100);
     }
 
@@ -513,6 +515,22 @@
     const dt = extrairDataIso(iso);
     if (!dt) return '';
     return dt.slice(8, 10) + '/' + dt.slice(5, 7);
+  }
+
+  function obterUltimoPregaoUtilIso(iso) {
+    const dtStr = extrairDataIso(iso);
+    if (!dtStr) return '';
+    const partes = dtStr.split('-').map(Number);
+    let dt = new Date(Date.UTC(partes[0], partes[1] - 1, partes[2]));
+    for (let i = 0; i < 10; i++) {
+      if (ehDiaPregaoB3(dt)) return fmtIsoUTC(dt);
+      dt = somarDiasUTC(dt, -1);
+    }
+    return dtStr;
+  }
+
+  function normalizarPercentuaisPtBr(texto) {
+    return String(texto || '').replace(/(\d+)\.(\d+)%/g, '$1,$2%');
   }
 
   function edicaoEhDeHoje(ed, dadosRaiz, spHojeIso) {
@@ -679,17 +697,30 @@
 
     let refEd = null;
     let itens = [];
-    for (let i = 0; i < candidatos.length; i++) {
-      const cand = candidatos[i];
-      if (!edicaoEhDeHoje(cand, dados, hojeIso)) continue;
-      const itensCand = montarItensMercadoEdicao(cand);
-      const temValorReal = itensCand.some(function (it) {
-        return it.preco && it.preco !== 'Indisponível' && it.preco !== 'indisponível';
-      });
-      if (itensCand.length > 0 && temValorReal) {
-        refEd = cand;
-        itens = itensCand;
-        break;
+    let usouUltimoPregao = false;
+
+    const selecionarCandidato = function (exigirHoje) {
+      for (let i = 0; i < candidatos.length; i++) {
+        const cand = candidatos[i];
+        if (!cand || typeof cand !== 'object') continue;
+        if (cand.disponivel === false || cand.sem_captura_legitima === true) continue;
+        if (exigirHoje && !edicaoEhDeHoje(cand, dados, hojeIso)) continue;
+        const itensCand = montarItensMercadoEdicao(cand);
+        const temValorReal = itensCand.some(function (it) {
+          return it.preco && it.preco !== 'Indisponível' && it.preco !== 'indisponível';
+        });
+        if (itensCand.length > 0 && temValorReal) {
+          refEd = cand;
+          itens = itensCand;
+          return true;
+        }
+      }
+      return false;
+    };
+
+    if (!selecionarCandidato(true)) {
+      if (selecionarCandidato(false)) {
+        usouUltimoPregao = true;
       }
     }
 
@@ -724,13 +755,18 @@
     trilho.innerHTML = htmlItens + htmlDuplicado;
 
     if (elRefFita) {
-      const dtTxt = formatarDdMmDeIso(refEd.capturado_em) ||
-        formatarDdMmDeIso(refEd.data_referencia) ||
-        formatarDdMmDeIso(dados && dados.data_referencia) ||
+      const rawIso = extrairDataIso(refEd.data_referencia) ||
+        extrairDataIso(dados && dados.data_referencia) ||
+        extrairDataIso(refEd.capturado_em);
+      const pregaoIso = rawIso ? obterUltimoPregaoUtilIso(rawIso) : '';
+      const dtTxt = formatarDdMmDeIso(pregaoIso) ||
         ((dados && dados.data_formatada) ? String(dados.data_formatada).slice(0, 5) : '');
-      const hrTxt = (refEd && (refEd.horario_exibicao || refEd.horario)) || ((dados && dados.atualizado_as) || '');
-      if (dtTxt || hrTxt) {
-        elRefFita.textContent = '(' + [dtTxt, hrTxt].filter(Boolean).join(' ') + ')';
+      const hrRaw = String((refEd && (refEd.horario_exibicao || refEd.horario)) || ((dados && dados.atualizado_as) || '')).trim();
+      const hrValido = /^\d{1,2}h/.test(hrRaw) ? hrRaw : '';
+      if (usouUltimoPregao || ehModoSemPregao(dados)) {
+        elRefFita.textContent = dtTxt ? `(últ. pregão ${dtTxt})` : '(último pregão útil)';
+      } else if (dtTxt || hrValido) {
+        elRefFita.textContent = '(' + [dtTxt, hrValido].filter(Boolean).join(' ') + ')';
       } else {
         elRefFita.textContent = '(última edição)';
       }
@@ -956,21 +992,32 @@
   function renderizarFechamento(dados, dataGeral) {
     if (!dados) return;
 
-    const dataFinal = dataGeral || dados.data_formatada || '—';
-    const semPregaoAgora = ehModoSemPregao(dadosFechamentoCache);
+    const dataFinalRaw = dataGeral || dados.data_formatada || '—';
+    const rawIsoEd = extrairDataIso(dados.data_referencia) ||
+      extrairDataIso(dadosFechamentoCache && dadosFechamentoCache.data_referencia) ||
+      (dataFinalRaw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/) ? dataFinalRaw.replace(/^(\d{2})\/(\d{2})\/(\d{4})$/, '$3-$2-$1') : '');
+    const ultimoPregaoIso = rawIsoEd ? obterUltimoPregaoUtilIso(rawIsoEd) : '';
+    const dataPregaoFmt = ultimoPregaoIso ? formatarData(ultimoPregaoIso) : dataFinalRaw;
+    const semPregaoAgora = ehModoSemPregao(dadosFechamentoCache) || (rawIsoEd && ultimoPregaoIso && rawIsoEd !== ultimoPregaoIso);
+
     const elDataBadge = document.getElementById('badge-data-fechamento');
     if (elDataBadge) {
-      elDataBadge.textContent = semPregaoAgora && dataFinal !== '—'
-        ? `Últ. pregão ${dataFinal.slice(0, 5)}`
-        : dataFinal;
+      elDataBadge.textContent = semPregaoAgora && dataPregaoFmt !== '—'
+        ? `Últ. pregão ${dataPregaoFmt.slice(0, 5)}`
+        : dataPregaoFmt;
     }
 
     const elAtualizacao = document.getElementById('fechamento-atualizacao');
     if (elAtualizacao) {
-      const hora = dados.horario || dados.atualizado_as || '18h15';
+      const hora = String(dados.horario || dados.atualizado_as || '18h15').trim();
       const nomeEd = dados.nome ? `(${dados.nome})` : '';
-      const prefixoData = semPregaoAgora ? 'Último pregão útil:' : 'Referência do pregão:';
-      elAtualizacao.textContent = `${prefixoData} ${dataFinal} às ${hora} ${nomeEd}`.trim();
+      const ehHoraRelogio = /^\d{1,2}h/.test(hora);
+      if (semPregaoAgora || !ehHoraRelogio) {
+        const complemento = ehHoraRelogio ? ` · Publicado às ${hora}` : (hora ? ` · ${hora}` : '');
+        elAtualizacao.textContent = `Último pregão útil: ${dataPregaoFmt}${complemento} ${nomeEd}`.trim();
+      } else {
+        elAtualizacao.textContent = `Referência do pregão: ${dataPregaoFmt} às ${hora} ${nomeEd}`.trim();
+      }
     }
 
     const elTitulo = document.getElementById('fechamento-titulo');
@@ -1337,6 +1384,9 @@
         const nomeSetup = MAPA_SETUPS[pos.setup] || pos.setup || '—';
         tr.dataset.busca = [pos.ticker, nomeEmpresa, nomeSetup].join(' ').toLocaleLowerCase('pt-BR');
         tr.dataset.categoria = (pos.categoria === 'OPORTUNIDADE_COM_RESSALVA' ? 'OBSERVAR' : (pos.categoria || 'AGUARDAR'));
+        tr.dataset.ticker = String(pos.ticker || '');
+        const varNum = parseFloat(varAtualStr.replace('%', '').replace(',', '.').replace('+', ''));
+        tr.dataset.variacao = Number.isFinite(varNum) ? String(varNum) : '-9999';
 
         tr.innerHTML = `
           <td>
@@ -1354,10 +1404,22 @@
         `;
         tbodyST.appendChild(tr);
       });
+      const universoTotal = (dados.estrategia && dados.estrategia.universo_total) || 59;
       const aplicarFiltros = function () {
         const termo = (document.getElementById('scanner-busca')?.value || '').trim().toLocaleLowerCase('pt-BR');
         const categoria = document.getElementById('scanner-categoria')?.value || '';
+        const ordem = document.getElementById('scanner-ordenar')?.value || '';
         const linhas = Array.from(tbodyST.querySelectorAll('tr'));
+        if (ordem === 'ticker') {
+          linhas.sort((a, b) => (a.dataset.ticker || '').localeCompare(b.dataset.ticker || ''));
+          linhas.forEach(l => tbodyST.appendChild(l));
+        } else if (ordem === 'var-desc') {
+          linhas.sort((a, b) => Number(b.dataset.variacao) - Number(a.dataset.variacao));
+          linhas.forEach(l => tbodyST.appendChild(l));
+        } else if (ordem === 'var-asc') {
+          linhas.sort((a, b) => Number(a.dataset.variacao) - Number(b.dataset.variacao));
+          linhas.forEach(l => tbodyST.appendChild(l));
+        }
         let visiveis = 0;
         linhas.forEach(function (linha) {
           const corresponde = (!termo || linha.dataset.busca.includes(termo)) && (!categoria || linha.dataset.categoria === categoria);
@@ -1365,12 +1427,16 @@
           if (corresponde) visiveis += 1;
         });
         const contagem = document.getElementById('scanner-contagem');
-        if (contagem) contagem.textContent = `${visiveis} de ${linhas.length} ações exibidas`;
+        if (contagem) {
+          contagem.textContent = linhas.length < universoTotal
+            ? `Exibindo ${visiveis} de ${linhas.length} destaques (universo monitorado: ${universoTotal} ações)`
+            : `${visiveis} de ${linhas.length} ações exibidas`;
+        }
       };
-      ['scanner-busca', 'scanner-categoria'].forEach(function (id) {
+      ['scanner-busca', 'scanner-categoria', 'scanner-ordenar'].forEach(function (id) {
         const controle = document.getElementById(id);
         if (controle) controle.addEventListener('input', aplicarFiltros);
-        if (controle && id === 'scanner-categoria') controle.addEventListener('change', aplicarFiltros);
+        if (controle && (id === 'scanner-categoria' || id === 'scanner-ordenar')) controle.addEventListener('change', aplicarFiltros);
       });
       aplicarFiltros();
     }
@@ -1417,11 +1483,12 @@
   function renderizarRadar(dados, isDemo) {
     if (!dados) return;
 
+    const bloqueado = Boolean(dados.allocation_blocked || !dadosRadarFrescos(dados));
     renderizarExecucao(dados, isDemo);
-    renderizarAlocacao(dados.allocation, dados.eligibility, dados.allocation_blocked || !dadosRadarFrescos(dados));
+    renderizarAlocacao(dados.allocation, dados.eligibility, bloqueado);
     renderizarIndicadoresOficiais(dados.indicators, dados.reference_date);
     renderizarAlertasOficiais(dados.alerts);
-    renderizarJustificativas(dados.allocation_rationale, dados.warnings);
+    renderizarJustificativas(dados.allocation_rationale, dados.warnings, bloqueado);
     renderizarHistoricoOficial(dados);
   }
 
@@ -1746,19 +1813,27 @@
     });
   }
 
-  function renderizarJustificativas(rationale, warnings) {
+  function renderizarJustificativas(rationale, warnings, bloqueado) {
     const containerJust = document.getElementById('lista-justificativas');
     const containerAvisos = document.getElementById('lista-avisos');
 
     if (containerJust) {
       containerJust.innerHTML = '';
-      if (rationale && typeof rationale === 'object') {
+      if (bloqueado) {
+        const card = document.createElement('div');
+        card.className = 'card-justificativa';
+        card.innerHTML = `
+          <strong>Racional suspenso (Fail-Closed)</strong>
+          <p style="margin:0;color:var(--texto-secundario);">A justificativa detalhada de alocação permanece oculta enquanto houver indicadores desatualizados ou bloqueio de governança.</p>
+        `;
+        containerJust.appendChild(card);
+      } else if (rationale && typeof rationale === 'object') {
         Object.entries(rationale).forEach(function ([ativo, texto]) {
           const card = document.createElement('div');
           card.className = 'card-justificativa';
           card.innerHTML = `
             <strong>${escaparHtml(ativo)}</strong>
-            <p style="margin:0;color:var(--texto-secundario);">${escaparHtml(texto)}</p>
+            <p style="margin:0;color:var(--texto-secundario);">${escaparHtml(normalizarPercentuaisPtBr(texto))}</p>
           `;
           containerJust.appendChild(card);
         });
