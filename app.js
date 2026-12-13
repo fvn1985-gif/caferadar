@@ -1068,18 +1068,12 @@
       } else if (idOuNome.includes('negocios') || idOuNome.includes('abertura b3') || idOuNome.includes('almoco')) {
         cardTipo = 'negocios';
       }
-      const dataCard = (semPregaoAgora && ultimoPregaoIso && rawIsoEd !== ultimoPregaoIso) ? ultimoPregaoIso : dataRef;
+      const ehCardFdsDivergente = Boolean(semPregaoAgora && ultimoPregaoIso && rawIsoEd && rawIsoEd !== ultimoPregaoIso);
       elHeroImg.onerror = function () {
-        if (this.dataset.triedFallback !== '1' && dataCard !== dataRef) {
-          this.dataset.triedFallback = '1';
-          this.src = `marketing_output/${dataRef}_${cardTipo}_x.png`;
-          return;
-        }
         this.onerror = null;
         this.src = 'og-image.png';
       };
-      elHeroImg.dataset.triedFallback = '0';
-      elHeroImg.src = `marketing_output/${dataCard}_${cardTipo}_x.png`;
+      elHeroImg.src = ehCardFdsDivergente ? 'og-image.png' : `marketing_output/${dataRef}_${cardTipo}_x.png`;
       elHeroImg.alt = `${sanitizarTextoFds(dados.titulo || 'Síntese do Pregão B3')} — CafeRadar B3`;
     }
 

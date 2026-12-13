@@ -10,6 +10,7 @@ Produz: web/feed.xml e web_deploy/feed.xml
 
 import json
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -85,6 +86,9 @@ def gerar_feed(include_deploy: bool = False):
         subtitulo = escape(ed.get("subtitulo", ""))
         hora = ed.get("horario", "12h00")
         pub_date = formatar_data_rfc822(data_ref, hora)
+        if parsedate_to_datetime(pub_date) > datetime.now(timezone.utc):
+            print(f"[INFO] Edição ainda não publicada no horário informado: {k} ({pub_date})")
+            continue
         link = f"https://caferadar.com.br/edicoes/{data_ref}-{slug_ed}.html"
         guid = f"https://caferadar.com.br/edicoes/{data_ref}-{slug_ed}.html"
 

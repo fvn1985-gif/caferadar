@@ -834,6 +834,9 @@ def extrair_metadados_edicao_html(arq_path: Path) -> dict | None:
     # Se for página de redirect prévia, pula para não duplicar no índice
     if "Redirecionando..." in html and 'http-equiv="refresh"' in html:
         return None
+    # Páginas retiradas por correção editorial não devem voltar ao acervo.
+    if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', html, re.IGNORECASE):
+        return None
 
     m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.DOTALL)
     all_h1 = re.findall(r"<h1[^>]*>(.*?)</h1>", html, flags=re.DOTALL)
@@ -918,6 +921,20 @@ def atualizar_sitemap_edicoes(novas_edicoes_urls: list[dict], bases: list[Path] 
             content
         )
 
+        def retirar_pagina_noindex(match):
+            url_match = re.search(r"<loc>https://caferadar\.com\.br/edicoes/([^<]+\.html)</loc>", match.group(0))
+            if url_match:
+                pagina = base / "edicoes" / url_match.group(1)
+                if pagina.is_file() and re.search(
+                    r'<meta\s+name="robots"\s+content="[^"]*noindex',
+                    pagina.read_text(encoding="utf-8", errors="replace"),
+                    re.IGNORECASE,
+                ):
+                    return ""
+            return match.group(0)
+
+        content = re.sub(r"\s*<url>[\s\S]*?</url>", retirar_pagina_noindex, content)
+
         # Inserção de novas URLs canônicas
         for item in novas_edicoes_urls:
             url = item["url"]
@@ -932,18 +949,20 @@ def atualizar_sitemap_edicoes(novas_edicoes_urls: list[dict], bases: list[Path] 
 </urlset>"""
                 content = content.replace("</urlset>", entry)
 
-        # Reajuste de prioridades nas edições: 0.7 para data_hoje, 0.5 para passadas
-        if data_hoje:
-            def ajustar_prioridade_url(m):
-                bloco = m.group(0)
-                if "/edicoes/" in bloco and "index.html" not in bloco and "<loc>https://caferadar.com.br/edicoes/</loc>" not in bloco:
-                    if f"<lastmod>{data_hoje}</lastmod>" in bloco:
-                        bloco = re.sub(r"<priority>[^<]+</priority>", "<priority>0.7</priority>", bloco)
-                    else:
-                        bloco = re.sub(r"<priority>[^<]+</priority>", "<priority>0.5</priority>", bloco)
-                return bloco
+        # Reajuste de lastmod e prioridades nas edições:
+        # cada /edicoes/YYYY-MM-DD-*.html usa sua própria data YYYY-MM-DD como lastmod real
+        def ajustar_bloco_url_edicao(m):
+            bloco = m.group(0)
+            m_ed = re.search(r"<loc>https://caferadar\.com\.br/edicoes/(\d{4}-\d{2}-\d{2})-[^<]+\.html</loc>", bloco)
+            if m_ed:
+                dt_real = m_ed.group(1)
+                bloco = re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{dt_real}</lastmod>", bloco)
+                if data_hoje:
+                    prio = "0.7" if dt_real == data_hoje else "0.5"
+                    bloco = re.sub(r"<priority>[^<]+</priority>", f"<priority>{prio}</priority>", bloco)
+            return bloco
 
-            content = re.sub(r"<url>[\s\S]*?</url>", ajustar_prioridade_url, content)
+        content = re.sub(r"<url>[\s\S]*?</url>", ajustar_bloco_url_edicao, content)
 
         with open(sm_file, "w", encoding="utf-8") as f:
             f.write(content)
