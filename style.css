@@ -2109,6 +2109,25 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   color: #ffffff;
 }
 
+/* ==================== IMAGEM HERO DA EDIÇÃO (TAMANHO COMPACTO EM DESKTOP) ==================== */
+.hero-imagem-portal {
+  max-width: 680px;
+  margin: 0 auto 20px !important;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  background: #0f172a;
+  box-shadow: var(--sombra-card);
+}
+
+.hero-imagem-portal img {
+  width: 100%;
+  height: auto;
+  max-height: 382px;
+  display: block;
+  object-fit: contain;
+}
+
 .faixa-carteira-texto {
   flex: 1 1 320px;
 }
