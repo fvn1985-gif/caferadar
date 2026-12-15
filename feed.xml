@@ -5,13 +5,21 @@
     <link>https://caferadar.com.br/</link>
     <description>Veículo independente de inteligência financeira, síntese de pregão diário da B3, cotações de referência e scanner quantitativo.</description>
     <language>pt-br</language>
-    <lastBuildDate>Tue, 15 Dec 2026 10:57:38 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 11:00:52 +0000</lastBuildDate>
     <atom:link href="https://caferadar.com.br/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://caferadar.com.br/google-news-square-1000.png</url>
       <title>CafeRadar</title>
       <link>https://caferadar.com.br/</link>
     </image>
-
+    <item>
+      <title>RADAR DE CAFÉ MATINAL — 15/12/2026</title>
+      <link>https://caferadar.com.br/edicoes/2026-12-15-matinal.html</link>
+      <guid isPermaLink="true">https://caferadar.com.br/edicoes/2026-12-15-matinal.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 -0300</pubDate>
+      <enclosure url="https://caferadar.com.br/marketing_output/2026-12-15_abertura_x.png" length="48721" type="image/png" />
+      <description><![CDATA[<p><img src='https://caferadar.com.br/marketing_output/2026-12-15_abertura_x.png' alt='RADAR DE CAFÉ MATINAL — 15/12/2026' width='1200' height='675' style='max-width:100%; height:auto;' /></p><p><strong>Pré-mercado nesta terça-feira: Dólar comercial em R$ 5,77, Brent a US$ 82,15 e atenção aos futuros internacionais antes da abertura da B3</strong></p><p>Nos EUA, os contratos futuros de S&amp;P 500 (ES=F) operam aos 7.078 pts no pré-mercado, enquanto investidores calibram expectativas de juros. <em>(Fonte: ADVFN)</em></p><p>No câmbio doméstico, o dólar comercial registra R$ 5,77 (-0,02%) antes da abertura do mercado à vista, refletindo ajustes na curva de juros. <em>(Fonte: TradeMap)</em></p><p>O petróleo Brent é negociado a US$ 82,15 o barril, servindo de referência inicial para o setor de energia nesta manhã de terça-feira. <em>(Fonte: Investing)</em></p><p>O Bitcoin (BTC) opera em US$ 45.305 no mercado global 24h. <em>(Fonte: Binance / CoinDesk)</em></p><p><a href='https://caferadar.com.br/'>Acesse o painel completo de cotações no CafeRadar</a>.</p>]]></description>
+      <category>Mercados Financeiros</category>
+    </item>
   </channel>
 </rss>
