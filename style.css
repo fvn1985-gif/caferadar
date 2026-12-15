@@ -2109,10 +2109,10 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   color: #ffffff;
 }
 
-/* ==================== IMAGEM HERO DA EDIÇÃO (TAMANHO COMPACTO EM DESKTOP) ==================== */
+/* ==================== IMAGEM HERO DA EDIÇÃO (TAMANHO EQUILIBRADO EM DESKTOP) ==================== */
 .hero-imagem-portal {
-  max-width: 680px;
-  margin: 0 auto 20px !important;
+  max-width: 900px;
+  margin: 0 auto 22px !important;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--borda);
@@ -2123,7 +2123,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 .hero-imagem-portal img {
   width: 100%;
   height: auto;
-  max-height: 382px;
+  max-height: 510px;
   display: block;
   object-fit: contain;
 }
