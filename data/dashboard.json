@@ -1,15 +1,15 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-17T08:00:56.501618-03:00",
-  "reference_date": "2026-12-16",
-  "status": "● PRÉ-MERCADO (17/12/2026 às 08h00) — Aguardando Abertura B3",
+  "generated_at": "2026-12-17T10:30:49.904635-03:00",
+  "reference_date": "2026-12-17",
+  "status": "● MONITORAMENTO DIÁRIO ATIVO — 17/12/2026",
   "indicators": {
     "ibov": {
       "fallback_used": false,
       "freshness_limit_calendar_days": 5,
       "last_close": {
-        "date": "2026-12-16",
-        "value": 163610.0
+        "date": "2026-12-17",
+        "value": 165342.52
       },
       "last_close_age_calendar_days": 0,
       "sma200": {
@@ -30,8 +30,8 @@
     "ptax_venda": {
       "filter_active": false,
       "last_sale": {
-        "date": "2026-12-16",
-        "value": 5.7623
+        "date": "2026-12-17",
+        "value": 5.719
       },
       "sma200": {
         "value": 5.1852,
@@ -62,7 +62,7 @@
       "drawdown_from_high_percent": -50.48,
       "last_close": {
         "date": "2026-12-17",
-        "value": 45549.12
+        "value": 45489.06
       },
       "positive_trend_confirmed": true,
       "valid": true
