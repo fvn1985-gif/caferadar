@@ -1,6 +1,6 @@
 {
   "app_version": "0.3.0",
-  "generated_at": "2026-12-18T10:30:44.086935-03:00",
+  "generated_at": "2026-12-18T13:34:43.986473-03:00",
   "reference_date": "2026-12-18",
   "status": "● MONITORAMENTO DIÁRIO ATIVO — 18/12/2026",
   "indicators": {
@@ -9,7 +9,7 @@
       "freshness_limit_calendar_days": 5,
       "last_close": {
         "date": "2026-12-18",
-        "value": 164315.8
+        "value": 165013.11
       },
       "last_close_age_calendar_days": 0,
       "sma200": {
@@ -31,7 +31,7 @@
       "filter_active": false,
       "last_sale": {
         "date": "2026-12-18",
-        "value": 5.6832
+        "value": 5.6692
       },
       "sma200": {
         "value": 5.1852,
@@ -62,7 +62,7 @@
       "drawdown_from_high_percent": -50.48,
       "last_close": {
         "date": "2026-12-18",
-        "value": 43931.92
+        "value": 45447.24
       },
       "positive_trend_confirmed": true,
       "valid": true
