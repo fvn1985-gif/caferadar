@@ -109,7 +109,7 @@
         <div class="logo-icone">CR</div>
         <div>
           <span class="portal-titulo" role="heading" aria-level="2">CAFERADAR</span>
-          <h1 class="portal-slogan">Fechamento Diário da B3, Scanner de Swing Trade &amp; Estudo de Alocação de Longo Prazo</h1>
+          <h1 class="portal-slogan">Fechamento B3, Swing Trade &amp; Longo Prazo</h1>
         </div>
       </div>
       <div class="status-topo">
@@ -188,19 +188,21 @@
 
       <!-- Container para Edicao Publicada -->
       <div id="conteudo-edicao-publicada">
-      <div class="cabecalho-noticia">
-        <div class="meta-noticia">
-          <span class="categoria-tag">MERCADOS &amp; ECONOMIA</span>
-          <span class="horario-tag" id="fechamento-atualizacao">Edição de 22/12/2026 às 08h00 (Café Matinal)</span>
+      <div class="hero-edicao-grid">
+        <div class="cabecalho-noticia">
+          <div class="meta-noticia">
+            <span class="categoria-tag">MERCADOS &amp; ECONOMIA</span>
+            <span class="horario-tag" id="fechamento-atualizacao">Edição de 22/12/2026 às 08h00 (Café Matinal)</span>
+          </div>
+          <h2 class="titulo-destaque-fechamento" id="fechamento-titulo">RADAR DE CAFÉ MATINAL — 22/12/2026</h2>
+          <p class="subtitulo-destaque-fechamento" id="fechamento-subtitulo">Pré-mercado nesta terça-feira: Dólar comercial em R$ 5,66, Brent a US$ 89,62 e atenção aos futuros internacionais antes da abertura da B3</p>
         </div>
-        <h2 class="titulo-destaque-fechamento" id="fechamento-titulo">RADAR DE CAFÉ MATINAL — 22/12/2026</h2>
-        <p class="subtitulo-destaque-fechamento" id="fechamento-subtitulo">Pré-mercado nesta terça-feira: Dólar comercial em R$ 5,66, Brent a US$ 89,62 e atenção aos futuros internacionais antes da abertura da B3</p>
-      </div>
 
-      <!-- Imagem Visual da Edição (Google Discover & CTR Social) -->
-      <figure class="hero-imagem-portal" style="margin: 0 0 24px; border-radius: 12px; overflow: hidden; border: 1px solid var(--borda); background: #0f172a;">
-        <img id="fechamento-hero-img" src="marketing_output/2026-12-22_abertura_x.png" alt="Síntese Diária do Mercado B3 — CafeRadar" width="1200" height="675" fetchpriority="high" loading="eager" style="width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:cover;">
-      </figure>
+        <!-- Imagem Visual da Edição (Google Discover & CTR Social) -->
+        <figure class="hero-imagem-portal">
+          <img id="fechamento-hero-img" src="marketing_output/2026-12-22_abertura_x.png" alt="Síntese Diária do Mercado B3 — CafeRadar" width="1200" height="675" fetchpriority="high" loading="eager">
+        </figure>
+      </div>
 
       <!-- Tickers Rápidos -->
       <div class="grid-tickers-fechamento" id="cards-mercado-fechamento">
@@ -958,7 +960,7 @@
             <li><a href="contato.html">Contato</a></li>
             <li><a href="termos.html">Termos de Uso</a></li>
             <li><a href="privacy.html">Política de Privacidade</a></li>
-            <li><a href="#" id="link-gerenciar-cookies" class="link-gerenciar-cookies">Gerenciar cookies</a></li>
+            <li><button type="button" id="link-gerenciar-cookies" class="link-gerenciar-cookies" style="background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;">Gerenciar cookies</button></li>
             <li><a href="rules.html" target="_blank" rel="noopener">Regras Oficiais do Motor</a></li>
           </ul>
         </div>
@@ -983,7 +985,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261213r6"></script>
+  <script src="app.js?v=20261222r1"></script>
 
   <!-- Modais de Governança & Ciência do Usuário (CVM 19 e 20) -->
   <div id="modal-governanca-swing" class="modal-governanca" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-swing" style="display:none;">

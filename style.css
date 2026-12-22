@@ -2403,4 +2403,340 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   margin-bottom: 6px;
 }
 
+/* ==================== UX-02: HIERARQUIA EDITORIAL E PRIMEIRA DOBRA ==================== */
+.container-header {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  gap: 10px;
+}
+
+.logo-icone {
+  font-size: 1rem;
+  padding: 6px 10px;
+}
+
+.portal-titulo {
+  font-size: 1.2rem;
+}
+
+.portal-slogan {
+  font-size: 0.78rem;
+  margin-top: 1px;
+}
+
+.badge-status-mercado,
+.badge-status-motor {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+}
+
+/* Navegação em fila única no desktop e com rolagem suave em telas menores */
+.barra-navegacao-tabs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.abas-container {
+  flex-wrap: nowrap;
+  gap: 2px;
+  align-items: stretch;
+  width: max-content;
+  min-width: 100%;
+}
+
+.btn-tab {
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-tab:focus-visible,
+.btn-edicao:focus-visible,
+.link-gerenciar-cookies:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1320px) {
+  .btn-tab .tab-tag-badge,
+  .btn-tab .tab-data-badge {
+    font-size: 0.65rem;
+    padding: 1px 5px;
+  }
+  .btn-tab {
+    padding: 10px 10px;
+    font-size: 0.83rem;
+  }
+}
+
+/* Seletor de edições compacto */
+.seletor-edicoes-dia {
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.btn-edicao {
+  min-height: 44px;
+  padding: 6px 12px;
+}
+
+/* Grid editorial: manchete à esquerda + gráfico 16:9 à direita em desktop */
+.hero-edicao-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.hero-edicao-grid .cabecalho-noticia {
+  margin-bottom: 0;
+}
+
+.titulo-destaque-fechamento {
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.subtitulo-destaque-fechamento {
+  font-size: 0.98rem;
+  line-height: 1.48;
+  margin-bottom: 0;
+}
+
+.hero-imagem-portal {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 !important;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  background: #0f172a;
+  box-shadow: var(--sombra-card);
+  aspect-ratio: 16 / 9;
+}
+
+.hero-imagem-portal img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  display: block;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+  .hero-edicao-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+}
+
+/* Alinhamento e proporção dos cards de cotações */
+.grid-tickers-fechamento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.card-ticker-mercado,
+.card-ticker {
+  background-color: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 82px;
+  box-shadow: none;
+}
+
+.card-ticker-mercado .ticker-valor,
+.card-ticker .ticker-valor,
+.cel-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faixa Carteira com respiro equilibrado abaixo dos tickers */
+.faixa-destaque-carteira {
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .container-header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  .status-topo {
+    gap: 6px;
+  }
+
+  .portal-titulo {
+    font-size: 1.05rem;
+  }
+
+  .portal-slogan {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .seletor-edicoes-dia {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .rotulo-edicao {
+    font-size: 0.75rem;
+  }
+
+  .grupo-botoes-edicao {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .btn-edicao {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  .btn-edicao .edicao-icone,
+  .btn-edicao .ponto-ativo {
+    display: none;
+  }
+
+  .btn-edicao .edicao-nome {
+    font-size: 0.76rem;
+    line-height: 1.15;
+  }
+
+  .btn-edicao .edicao-hora {
+    font-size: 0.68rem;
+    opacity: 0.85;
+  }
+
+  .titulo-destaque-fechamento {
+    font-size: 1.28rem;
+  }
+
+  .subtitulo-destaque-fechamento {
+    font-size: 0.9rem;
+  }
+
+  .grid-tickers-fechamento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #fechamento .card-bloco-noticia {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #fechamento .tabela-container-responsiva {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .container-header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 6px;
+  }
+
+  .logo-icone {
+    padding: 4px 7px;
+    font-size: 0.85rem;
+  }
+
+  .portal-titulo {
+    font-size: 0.98rem;
+  }
+
+  .portal-slogan {
+    display: none;
+  }
+
+  .badge-status-mercado,
+  .badge-status-motor {
+    font-size: 0.64rem;
+    padding: 2px 6px;
+  }
+
+  .btn-tab {
+    padding: 7px 9px;
+    font-size: 0.78rem;
+  }
+
+  .seletor-edicoes-dia {
+    padding: 4px 6px;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .rotulo-edicao {
+    display: none;
+  }
+
+  .btn-edicao {
+    min-height: 44px;
+    padding: 4px 2px;
+  }
+
+  .hero-edicao-grid {
+    gap: 10px;
+  }
+
+  .meta-noticia {
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .horario-tag {
+    font-size: 0.72rem;
+  }
+
+  .titulo-destaque-fechamento {
+    font-size: 1.12rem;
+    line-height: 1.18;
+    margin-bottom: 6px;
+  }
+
+  #banner-cookies-lgpd {
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .grid-tickers-fechamento {
+    grid-template-columns: 1fr;
+  }
+}
+
 

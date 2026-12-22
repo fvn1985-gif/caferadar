@@ -1060,7 +1060,8 @@
 
     const elHeroImg = document.getElementById('fechamento-hero-img');
     if (elHeroImg && dadosFechamentoCache) {
-      const dataRef = dados.data_referencia || dadosFechamentoCache.data_referencia || '2026-11-09';
+      const dataRefCand = dados.data_referencia || dadosFechamentoCache.data_referencia || '';
+      const dataRefValida = /^\d{4}-\d{2}-\d{2}$/.test(dataRefCand) ? dataRefCand : '';
       let cardTipo = 'fechamento';
       const idOuNome = (dados.id || dados.nome || '').toLowerCase();
       if (idOuNome.includes('matinal') || idOuNome.includes('mapa') || idOuNome === 'abertura') {
@@ -1069,11 +1070,16 @@
         cardTipo = 'negocios';
       }
       const ehCardFdsDivergente = Boolean(semPregaoAgora || (ultimoPregaoIso && rawIsoEd && rawIsoEd !== ultimoPregaoIso));
-      elHeroImg.onerror = function () {
-        this.onerror = null;
-        this.src = 'og-image.png';
-      };
-      elHeroImg.src = ehCardFdsDivergente ? 'og-image.png' : `marketing_output/${dataRef}_${cardTipo}_x.png`;
+      const novoSrc = (ehCardFdsDivergente || !dataRefValida)
+        ? 'og-image.png'
+        : `marketing_output/${dataRefValida}_${cardTipo}_x.png`;
+      if (elHeroImg.getAttribute('src') !== novoSrc) {
+        elHeroImg.onerror = function () {
+          this.onerror = null;
+          this.src = 'og-image.png';
+        };
+        elHeroImg.src = novoSrc;
+      }
       elHeroImg.alt = `${sanitizarTextoFds(dados.titulo || 'Síntese do Pregão B3')} — CafeRadar B3`;
     }
 
@@ -1129,15 +1135,15 @@
       dados.acoes_blue_chips.forEach(function (ac) {
         const tr = document.createElement('tr');
         const pos = ac.positivo;
-        const cor = pos === true ? 'var(--alta)' : 'var(--baixa)';
+        const cor = pos === true ? 'var(--alta)' : (pos === false ? 'var(--baixa)' : 'var(--texto-secundario)');
         tr.innerHTML = `
           <td>
             <span class="ticker-tag">${escaparHtml(ac.ticker)}</span>
-            <span class="sub-empresa">${escaparHtml(ac.nome)}</span>
+            <span class="sub-empresa">${escaparHtml(ac.nome || '')}</span>
           </td>
           <td class="cel-num">${escaparHtml(ac.preco)}</td>
           <td class="cel-num" style="color:${cor};font-weight:700;">${escaparHtml(ac.variacao_dia)}</td>
-          <td class="cel-num" style="color:${cor};">${escaparHtml(ac.variacao_mes)}</td>
+          <td class="cel-num" style="color:${cor};">${escaparHtml(ac.variacao_mes || '—')}</td>
         `;
         tbodyBlue.appendChild(tr);
       });
@@ -1146,24 +1152,27 @@
     // 4. Altas e Baixas
     const containerAltasBaixas = document.getElementById('destaques-altas-quedas');
     if (containerAltasBaixas && dados.destaques) {
+      const altas = Array.isArray(dados.destaques.altas) ? dados.destaques.altas : [];
+      const quedas = Array.isArray(dados.destaques.quedas) ? dados.destaques.quedas : [];
+      const vazioHtml = '<div class="item-destaque-ranking"><span style="color:var(--texto-secundario);font-size:0.85rem;">Sem amostra disponível</span></div>';
       containerAltasBaixas.innerHTML = `
         <div class="coluna-altas">
           <div class="titulo-coluna-destaque alta"><span>▲</span> Maiores Altas</div>
-          ${dados.destaques.altas.map(a => `
+          ${altas.length ? altas.map(a => `
             <div class="item-destaque-ranking">
               <span class="ticker-tag">${escaparHtml(a.ticker)}</span>
               <span class="cel-num" style="color:var(--alta);font-weight:700;">${escaparHtml(a.variacao)}</span>
             </div>
-          `).join('')}
+          `).join('') : vazioHtml}
         </div>
         <div class="coluna-baixas">
           <div class="titulo-coluna-destaque baixa"><span>▼</span> Maiores Quedas</div>
-          ${dados.destaques.quedas.map(q => `
+          ${quedas.length ? quedas.map(q => `
             <div class="item-destaque-ranking">
               <span class="ticker-tag">${escaparHtml(q.ticker)}</span>
               <span class="cel-num" style="color:var(--baixa);font-weight:700;">${escaparHtml(q.variacao)}</span>
             </div>
-          `).join('')}
+          `).join('') : vazioHtml}
         </div>
       `;
     }
@@ -1233,10 +1242,18 @@
       const partesHoje = dataSpStr.split('-').map(Number);
 
       const dRef = new Date(Date.UTC(partesRef[0], partesRef[1] - 1, partesRef[2]));
+      if (
+        dRef.getUTCFullYear() !== partesRef[0] ||
+        dRef.getUTCMonth() !== partesRef[1] - 1 ||
+        dRef.getUTCDate() !== partesRef[2]
+      ) {
+        return { status: 'DATA_INVALIDA', defasagem: 999, fallback: 'data_invalida' };
+      }
+
       const dHoje = new Date(Date.UTC(partesHoje[0], partesHoje[1] - 1, partesHoje[2]));
 
       if (dRef > dHoje) {
-        return { status: 'ATUALIZADO', defasagem: 0, fallback: 'data_futura' };
+        return { status: 'DATA_INVALIDA', defasagem: 999, fallback: 'data_futura' };
       }
 
       // Contagem de pregões B3 (exclui sábados, domingos e feriados oficiais da B3)
@@ -1291,12 +1308,39 @@
         }
       }
 
-      containerFrescor.classList.remove('alerta-desatualizado');
+      const dataRefValida = Boolean(dataRef && /^\d{4}-\d{2}-\d{2}$/.test(dataRef));
+      const frescor = dataRefValida ? calcularFrescorDinamico(dataRef) : { status: 'SEM_DATA', defasagem: 999 };
+
       containerFrescor.style.borderLeft = '';
       containerFrescor.style.background = '';
-      elBadgeFrescor.className = 'badge-frescor atualizado';
-      elBadgeFrescor.textContent = dataExecFmt !== '—' ? `Último scanner: ${dataExecFmt}` : 'Scanner B3';
-      elFrescorTexto.innerHTML = `<strong>Dados de ${escaparHtml(dataRefFmt)}</strong> — último scanner executado em ${escaparHtml(dataExecFmt)}`;
+
+      if (!dataRefValida) {
+        containerFrescor.classList.add('alerta-desatualizado');
+        elBadgeFrescor.className = 'badge-frescor desatualizado';
+        elBadgeFrescor.textContent = 'Sem data de referência';
+        elFrescorTexto.innerHTML = dataExecFmt !== '—'
+          ? `<strong>Data de referência indisponível</strong> — último scanner executado em ${escaparHtml(dataExecFmt)}`
+          : '<strong>Data de referência indisponível</strong> — aguardando próxima execução do scanner';
+      } else if (frescor.status === 'DATA_INVALIDA') {
+        containerFrescor.classList.add('alerta-desatualizado');
+        elBadgeFrescor.className = 'badge-frescor desatualizado';
+        elBadgeFrescor.textContent = 'Data de referência inválida';
+        elFrescorTexto.innerHTML = dataExecFmt !== '—'
+          ? `<strong>Data de referência inválida (${escaparHtml(dataRefFmt)})</strong> — último scanner executado em ${escaparHtml(dataExecFmt)}`
+          : `<strong>Data de referência inválida (${escaparHtml(dataRefFmt)})</strong> — aguardando próxima execução do scanner`;
+      } else if (frescor.status === 'DESATUALIZADO') {
+        containerFrescor.classList.add('alerta-desatualizado');
+        elBadgeFrescor.className = 'badge-frescor desatualizado';
+        elBadgeFrescor.textContent = `Desatualizado (${frescor.defasagem} pregões)`;
+        elFrescorTexto.innerHTML = dataExecFmt !== '—'
+          ? `<strong>Dados de ${escaparHtml(dataRefFmt)}</strong> (defasado) — último scanner em ${escaparHtml(dataExecFmt)}`
+          : `<strong>Dados de ${escaparHtml(dataRefFmt)}</strong> (defasado) — aguardando atualização do scanner`;
+      } else {
+        containerFrescor.classList.remove('alerta-desatualizado');
+        elBadgeFrescor.className = 'badge-frescor atualizado';
+        elBadgeFrescor.textContent = dataExecFmt !== '—' ? `Último scanner: ${dataExecFmt}` : 'Scanner B3';
+        elFrescorTexto.innerHTML = `<strong>Dados de ${escaparHtml(dataRefFmt)}</strong> — último scanner executado em ${escaparHtml(dataExecFmt)}`;
+      }
     }
 
     // 1. Painel de Métricas do Motor
