@@ -471,19 +471,32 @@ def sincronizar_index_html_estatico(dados: dict, base_dir: Path):
         linhas_fita.extend(_render_item_fita_estatica(it, True) for it in itens_fita)
         bloco_fita = "\n".join(linhas_fita)
 
+        ref_pat = r'<span class="fita-delay-aviso" id="fita-referencia">[^<]*</span>'
+        if len(re.findall(ref_pat, html)) != 1:
+            raise ValueError("Marcador #fita-referencia ausente ou duplicado; abortando gravação.")
         html = re.sub(
-            r'<span class="fita-delay-aviso" id="fita-referencia">[^<]*</span>',
+            ref_pat,
             lambda _: f'<span class="fita-delay-aviso" id="fita-referencia">{escape(rotulo_fita)}</span>',
             html,
             count=1,
         )
-        html = re.sub(
-            r'(<div class="fita-cotacoes-trilho" id="fita-cotacoes-trilho">)(.*?)(</div>\s*</div>\s*</div>)',
-            lambda m: f"{m.group(1)}\n{bloco_fita}\n      {m.group(3)}",
-            html,
-            count=1,
-            flags=re.DOTALL,
-        )
+        trilho_matches = list(re.finditer(r'<div\b[^>]*\bid="fita-cotacoes-trilho"[^>]*>', html))
+        if len(trilho_matches) != 1:
+            raise ValueError("Marcador #fita-cotacoes-trilho ausente ou duplicado; abortando gravação.")
+        start_inner = trilho_matches[0].end()
+        depth = 1
+        end_inner = None
+        for tag in re.finditer(r'</?div\b[^>]*>', html[start_inner:], flags=re.IGNORECASE):
+            if tag.group(0).startswith("</"):
+                depth -= 1
+                if depth == 0:
+                    end_inner = start_inner + tag.start()
+                    break
+            else:
+                depth += 1
+        if end_inner is None:
+            raise ValueError("Fechamento </div> de #fita-cotacoes-trilho não encontrado; abortando gravação.")
+        html = f"{html[:start_inner]}\n{bloco_fita}\n      {html[end_inner:]}"
         print(f"[OK] Fita estática sincronizada ({fita_ed_k}): {rotulo_fita}")
 
     if not sel_fita and not ed:
