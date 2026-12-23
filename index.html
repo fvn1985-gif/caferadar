@@ -186,9 +186,42 @@
       color: #ffffff;
       transform: translateY(-1px);
     }
-    .hero-cta-nota {
-      font-size: 0.88rem;
-      color: #94a3b8;
+    .hero-cta-secundario {
+      color: #dbeafe;
+      font-weight: 700;
+      padding: 8px 0;
+      text-underline-offset: 0.2em;
+    }
+    .passos-ir {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 14px;
+      list-style-position: inside;
+      margin: 16px 0 0;
+      padding: 0;
+    }
+    .passos-ir li {
+      padding: 16px;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      background: var(--bg-card);
+    }
+    .passos-ir p, .perguntas-ir p {
+      margin: 6px 0 0;
+      color: var(--texto-secundario);
+      line-height: 1.55;
+    }
+    .perguntas-ir details {
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      background: var(--bg-card);
+    }
+    .perguntas-ir summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primaria);
     }
     .secao-home {
       margin-bottom: 36px;
@@ -389,7 +422,7 @@
         <a href="./" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
           <div class="logo-icone">CR</div>
           <div>
-            <span class="portal-titulo" role="heading" aria-level="2">CAFERADAR</span>
+            <span class="portal-titulo" role="heading" aria-level="2">CafeRadar</span>
             <p class="portal-slogan">Carteira IR &amp; Ferramentas para o Investidor B3</p>
           </div>
         </a>
@@ -414,14 +447,23 @@
       </div>
       <h1 id="titulo-principal">Carteira IR — calcule preço médio, DARF e IR da B3 grátis</h1>
       <p>
-        Feita para o investidor pessoa física que opera ações, FIIs e ETFs na B3 e quer organizar a apuração mensal sem depender de planilhas soltas nem enviar suas notas para servidores de terceiros. Importe os arquivos <code>.xlsx</code> oficiais de Negociação e Movimentação da B3 direto no navegador e acompanhe tudo com privacidade total.
+        Organize suas operações na B3, acompanhe o preço médio e confira a apuração mensal de IR. A versão beta cobre ações, FIIs e ETFs de renda variável. As planilhas são processadas no seu navegador, sem cadastro.
       </p>
       <div class="hero-cta-wrap">
-        <a href="carteira-ir.html" class="btn-hero-ir">
-          <span>Abrir Carteira IR Grátis →</span>
+        <a href="https://app.caferadar.com.br/" class="btn-hero-ir">
+          <span>Abrir a Carteira IR grátis →</span>
         </a>
-        <span class="hero-cta-nota">Sem cadastro · Sem senha · Funciona no PC e celular</span>
+        <a href="/carteira-ir.html" class="hero-cta-secundario">Como funciona</a>
       </div>
+    </section>
+
+    <section class="secao-home" aria-labelledby="titulo-como-funciona">
+      <h2 id="titulo-como-funciona" class="secao-home-titulo">Como funciona</h2>
+      <ol class="passos-ir">
+        <li><strong>Importe as planilhas da B3.</strong><p>Selecione os arquivos que você baixou na Área do Investidor ou cadastre as operações manualmente.</p></li>
+        <li><strong>Confira a carteira.</strong><p>Revise as operações, os custos e os proventos que entram no cálculo.</p></li>
+        <li><strong>Consulte a apuração.</strong><p>Confira a estimativa do DARF, reúna os dados para o IRPF e salve um backup.</p></li>
+      </ol>
     </section>
 
     <!-- ==================== RECURSOS ==================== -->
@@ -457,11 +499,31 @@
           <p>Organização da posição consolidada em 31/12 e apoio aos códigos e campos da ficha de Bens e Direitos para a declaração anual.</p>
         </article>
         <article class="card-recurso">
-          <span class="card-recurso-tag">Privacidade Total</span>
+          <span class="card-recurso-tag">Armazenamento local</span>
           <h3>Local-first, sem cadastro</h3>
-          <p>Seus dados ficam salvos localmente no seu próprio navegador (IndexedDB), sem envio a servidores e com opção de backup criptografado (AES-256-GCM).</p>
+          <p>Operações, saldos e relatórios ficam no navegador. Você pode exportar um backup criptografado para guardar uma cópia fora do aparelho.</p>
         </article>
       </div>
+    </section>
+
+    <section class="secao-home perguntas-ir" aria-labelledby="titulo-perguntas">
+      <h2 id="titulo-perguntas" class="secao-home-titulo">Perguntas frequentes</h2>
+      <details>
+        <summary>É grátis mesmo?</summary>
+        <p>Sim. A Carteira IR está disponível gratuitamente na versão beta, sem cadastro. Os materiais pagos do CafeRadar são opcionais.</p>
+      </details>
+      <details>
+        <summary>Onde ficam meus dados?</summary>
+        <p>As planilhas são lidas no aparelho. Operações, saldos e relatórios ficam no navegador em que você usou o app. Exporte um backup antes de limpar os dados do navegador. Consulte a <a href="/privacy.html">Política de Privacidade</a> para saber como funciona a consulta de cotações.</p>
+      </details>
+      <details>
+        <summary>Cobre day trade e FIIs?</summary>
+        <p>Sim. O beta separa a apuração de operações comuns, day trade e FIIs. Também apoia o controle de ETFs de renda variável e de proventos.</p>
+      </details>
+      <details>
+        <summary>Substitui contador?</summary>
+        <p>A Carteira IR ajuda a organizar informações e estimar o imposto. Confira os valores com os documentos oficiais e procure um contador para orientar sua declaração.</p>
+      </details>
     </section>
 
     <!-- ==================== ARTIGOS E CALCULADORA ==================== -->
@@ -538,7 +600,7 @@
     <div class="container container-rodape">
       <div class="rodape-colunas">
         <div class="col-institucional">
-          <div class="logo-rodape">CAFERADAR</div>
+          <div class="logo-rodape">CafeRadar</div>
           <p class="desc-rodape">
             Ferramenta gratuita e local-first de apoio ao controle de carteira, preço médio e apuração de Imposto de Renda na B3, além de guias e simuladores educativos.
           </p>

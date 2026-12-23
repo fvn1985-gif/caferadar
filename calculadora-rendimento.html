@@ -23,14 +23,14 @@
   <meta property="og:description" content="Descubra quanto sobra líquido no seu bolso comparando Poupança, CDB 100% CDI e Tesouro Selic com desconto oficial de IR. Grátis.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://caferadar.com.br/calculadora-rendimento.html">
-  <meta property="og:image" content="https://caferadar.com.br/marketing_output/calculadora_radar_x.png">
+  <meta property="og:image" content="https://caferadar.com.br/og-image.png">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Calculadora de Rendimento: Poupança vs CDB vs Tesouro Selic — CafeRadar">
   <meta name="twitter:description" content="Descubra quanto sobra líquido no seu bolso comparando Poupança, CDB 100% CDI e Tesouro Selic com desconto oficial de IR. Grátis.">
-  <meta name="twitter:image" content="https://caferadar.com.br/marketing_output/calculadora_radar_x.png">
+  <meta name="twitter:image" content="https://caferadar.com.br/og-image.png">
 
           <!-- Google Consent Mode v2 (Conformidade com LGPD & DMA) -->
   <script>
@@ -70,7 +70,7 @@
     "url": "https://caferadar.com.br/calculadora-rendimento.html",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
-    "description": "Ferramenta gratuita para comparar o rendimento líquido real da Poupança, CDB 100% CDI e Tesouro Selic com base na tabela regressiva de IR e taxas do Banco Central.",
+    "description": "Simulação gratuita de Poupança, CDB 100% CDI e Tesouro Selic com taxas de referência do Banco Central e desconto estimado de IR.",
     "publisher": {
       "@type": "Organization",
       "name": "CafeRadar",
@@ -154,7 +154,7 @@
         <a href="./" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
           <div class="logo-icone">CR</div>
           <div>
-            <div class="portal-titulo">CAFERADAR</div>
+            <div class="portal-titulo">CafeRadar</div>
             <p class="portal-slogan">Inteligência de Mercado B3, Swing Trade & Simuladores</p>
           </div>
         </a>
@@ -179,16 +179,17 @@
             Poupança, CDB ou Tesouro Selic: Quanto Sobra no Bolso?
           </h1>
           <p style="font-size: 0.95rem; color: var(--texto-secundario); margin: 0; line-height: 1.6;">
-            Simule o rendimento líquido real do seu dinheiro com a alíquota regressiva oficial de Imposto de Renda (IR) e as taxas vigentes do Banco Central. Gratuito, sem cadastro e sem viés de corretora.
+            Compare o rendimento de Poupança, CDB e Tesouro Selic depois do IR, usando as taxas de referência abaixo. A calculadora é gratuita e funciona sem cadastro.
           </p>
         </div>
       </div>
 
-      <!-- Imagem Hero Visual da Calculadora (Google Discover & Redes) -->
-      <figure style="margin: 0 0 24px; border-radius: 12px; overflow: hidden; border: 1px solid var(--borda); background: #0f172a;">
-        <img src="marketing_output/calculadora_radar_x.png" alt="Calculadora de Rendimento Renda Fixa — CafeRadar" width="1200" height="675" fetchpriority="high" loading="eager" style="width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:cover;">
-      </figure>
-
+      <p class="card-documento" id="taxas-referencia-calc" style="margin-bottom:24px; color:var(--texto-secundario); line-height:1.6;">
+        <strong>Taxas de referência de 12/2026</strong> (Banco Central, 22/12/2026):
+        <a href="https://www3.bcb.gov.br/sgspub/detalhes?ids=432">Selic de 13,75% a.a.</a> e
+        <a href="https://www3.bcb.gov.br/sgspub/detalhes?ids=4389">CDI de 13,65% a.a.</a>.
+        A poupança usa cerca de 6,17% a.a., sem TR. A simulação desconta apenas o IR quando aplicável e mantém as taxas constantes no prazo escolhido.
+      </p>
 
       <!-- Controles da Calculadora -->
       <div class="grid-calc-controles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 28px;">
@@ -239,16 +240,16 @@
 
         <div class="card-resultado-calc" style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 20px; text-align: center;">
           <span style="font-size: 0.82rem; font-weight: 700; color: var(--texto-secundario); text-transform: uppercase;">CDB 100% do CDI</span>
-          <div id="res-total-cdi" style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.558,94</div>
-          <div style="font-size: 0.85rem; color: #64748b;">Rendimento Líquido: <strong id="res-lucro-cdi" style="color: var(--verde);">+R$ 558,94</strong></div>
+          <div id="res-total-cdi" style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.563,06</div>
+          <div style="font-size: 0.85rem; color: #64748b;">Rendimento Líquido: <strong id="res-lucro-cdi" style="color: var(--verde);">+R$ 563,06</strong></div>
           <span style="display: inline-block; background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Garantia FGC</span>
         </div>
 
         <div class="card-resultado-calc destaque-vencedor" style="background: #eff6ff; border: 2px solid var(--destaque); border-radius: var(--raio-md); padding: 20px; text-align: center; position: relative;">
           <div style="position: absolute; top: -10px; right: 12px; background: var(--destaque); color: white; font-size: 0.72rem; font-weight: 800; padding: 2px 10px; border-radius: 9999px; text-transform: uppercase;">Risco Soberano</div>
-          <span style="font-size: 0.82rem; font-weight: 700; color: var(--destaque); text-transform: uppercase;">Tesouro Selic Oficial</span>
-          <div id="res-total-selic" style="font-size: 1.6rem; font-weight: 800; color: var(--destaque); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.565,12</div>
-          <div style="font-size: 0.85rem; color: #64748b;">Rendimento Líquido: <strong id="res-lucro-selic" style="color: var(--destaque);">+R$ 565,12</strong></div>
+          <span style="font-size: 0.82rem; font-weight: 700; color: var(--destaque); text-transform: uppercase;">Tesouro Selic (estimativa)</span>
+          <div id="res-total-selic" style="font-size: 1.6rem; font-weight: 800; color: var(--destaque); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.567,19</div>
+          <div style="font-size: 0.85rem; color: #64748b;">Rendimento Líquido: <strong id="res-lucro-selic" style="color: var(--destaque);">+R$ 567,19</strong></div>
           <span style="display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Garantia do Tesouro Nacional</span>
         </div>
       </div>
@@ -257,7 +258,7 @@
       <div id="aviso-lucro-extra" style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--raio-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
         <span style="font-size: 1.6rem;">💡</span>
         <p style="margin: 0; font-size: 0.95rem; color: #065f46; line-height: 1.5;">
-          Na simulação matemática acima, o rendimento líquido estimado do <strong>Tesouro Selic</strong> supera o da Poupança em <strong id="diferenca-lucro-reais">R$ 256,62 a MAIS</strong> no período selecionado (título público federal emitido pelo Tesouro Nacional).
+          Na simulação matemática acima, o rendimento líquido estimado do <strong>Tesouro Selic</strong> supera o da Poupança em <strong id="diferenca-lucro-reais">R$ 258,69 a MAIS</strong> no período selecionado (título público federal emitido pelo Tesouro Nacional).
         </p>
       </div>
 
@@ -286,24 +287,29 @@
             </tr>
             <tr>
               <td>CDB 100% do CDI <span class="badge-fgc">FGC</span></td>
-              <td>R$ 5.677,50</td>
+              <td>R$ 5.682,50</td>
               <td>17,5%</td>
-              <td style="color:var(--baixa);">R$ 118,56</td>
-              <td><strong>R$ 5.558,94</strong></td>
-              <td style="color:var(--verde); font-weight:700;">+R$ 558,94</td>
+              <td style="color:var(--baixa);">R$ 119,44</td>
+              <td><strong>R$ 5.563,06</strong></td>
+              <td style="color:var(--verde); font-weight:700;">+R$ 563,06</td>
             </tr>
             <tr class="linha-destaque-selic">
-              <td><strong style="color:var(--destaque);">Tesouro Selic Oficial</strong> <span class="badge-fgc" style="background:#dbeafe; color:#1e40af;">Soberano</span></td>
-              <td>R$ 5.685,00</td>
+              <td><strong style="color:var(--destaque);">Tesouro Selic (estimativa)</strong> <span class="badge-fgc" style="background:#dbeafe; color:#1e40af;">Soberano</span></td>
+              <td>R$ 5.687,50</td>
               <td>17,5%</td>
-              <td style="color:var(--baixa);">R$ 119,88</td>
-              <td><strong style="color:var(--destaque); font-size:1.05rem;">R$ 5.565,12</strong></td>
-              <td style="color:var(--destaque); font-weight:800;">+R$ 565,12</td>
+              <td style="color:var(--baixa);">R$ 120,31</td>
+              <td><strong style="color:var(--destaque); font-size:1.05rem;">R$ 5.567,19</strong></td>
+              <td style="color:var(--destaque); font-weight:800;">+R$ 567,19</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+
+    <aside class="card-bloco-noticia" style="padding:20px; margin-bottom:24px;">
+      <h2 style="font-size:1.12rem; margin-bottom:8px;">Quer acompanhar sua carteira na B3?</h2>
+      <p>A <a href="/carteira-ir.html">Carteira IR</a> ajuda a organizar operações, calcular o preço médio e conferir a apuração mensal. É gratuita e funciona no navegador.</p>
+    </aside>
 
     <!-- Ferramentas Práticas de Planejamento & Carteira B3 -->
     <section id="ferramentas-patrimonio" class="secao-vitrine-monetizacao" aria-label="Ferramentas práticas de planejamento patrimonial">
@@ -342,28 +348,28 @@
       <h3 style="font-size: 1.25rem; color: var(--primaria); font-weight: 800; margin-bottom: 14px;">📘 Como Funciona o Cálculo dos Investimentos</h3>
       
       <p style="font-size: 0.92rem; color: var(--texto-secundario); line-height: 1.6; margin-bottom: 14px;">
-        Para manter máxima transparência e rigor com as normas do Banco Central do Brasil (BCB) e Receita Federal, nossa calculadora utiliza as fórmulas oficiais de matemática financeira:
+        A comparação usa juros compostos e mantém o rendimento de referência fixo ao longo do prazo:
       </p>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px;">
         <div style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 18px;">
           <h4 style="font-size: 1rem; color: var(--primaria); margin-bottom: 6px; font-weight: 700;">1. Poupança Nova</h4>
           <p style="font-size: 0.88rem; color: var(--texto-secundario); line-height: 1.5; margin: 0;">
-            Com a Selic acima de 8,5% a.a., a poupança rende fixos <strong>0,5% ao mês + Taxa Referencial (TR)</strong> (~6,17% a.a.). É isenta de Imposto de Renda para pessoas físicas.
+            A <a href="https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca">regra da poupança</a> inclui TR. A simulação usa apenas 0,5% ao mês, equivalente a cerca de 6,17% ao ano, no cenário de Selic acima de 8,5% a.a. Para pessoas físicas, o resultado é isento de IR.
           </p>
         </div>
 
         <div style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 18px;">
           <h4 style="font-size: 1rem; color: var(--primaria); margin-bottom: 6px; font-weight: 700;">2. CDB 100% do CDI</h4>
           <p style="font-size: 0.88rem; color: var(--texto-secundario); line-height: 1.5; margin: 0;">
-            O CDI acompanha a taxa Selic com um spread de ~0,10% (atualmente em ~13,55% a.a.). O lucro bruto sofre retenção de IR na fonte conforme o prazo da aplicação.
+            A simulação usa 100% do CDI de referência. O IR sobre o rendimento é estimado conforme o prazo da aplicação.
           </p>
         </div>
 
         <div style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 18px;">
           <h4 style="font-size: 1rem; color: var(--primaria); margin-bottom: 6px; font-weight: 700;">3. Tesouro Selic</h4>
           <p style="font-size: 0.88rem; color: var(--texto-secundario); line-height: 1.5; margin: 0;">
-            Título público federal emitido pelo Tesouro Nacional (risco soberano da União). Rende a taxa Selic diária acrescida de um pequeno ágio (~0,05% a.a.), com liquidez diária e incidência regressiva de IR. Há isenção da taxa de custódia da B3 (0,20% a.a.) para saldos de até R$ 10.000 no Tesouro Selic (incidindo apenas sobre o valor excedente). Para resgates antes de 30 dias corridos, incide IOF regressivo sobre o rendimento no CDB e no Tesouro.
+            A estimativa usa a meta Selic como aproximação. O rendimento efetivo de um título depende das taxas ao longo do tempo e das condições da compra e do resgate.
           </p>
         </div>
       </div>
@@ -427,10 +433,6 @@
         Embora CDBs de liquidez diária e o Tesouro Selic possuam indexação próxima, eles diferem quanto ao emissor. O <strong>Tesouro Selic</strong> é um título público federal garantido pelo Tesouro Nacional (risco soberano da União, considerada a menor probabilidade de inadimplência em moeda local). Já o <strong>CDB</strong> é um título de dívida privada emitido por uma instituição financeira, contando com a proteção adicional do <strong>Fundo Garantidor de Créditos (FGC)</strong> até o teto vigente de <strong>R$ 250.000,00 por CPF e por conglomerado financeiro</strong>, observado o limite global de R$ 1.000.000,00 a cada período de 4 anos.
       </p>
 
-      <h3 style="font-size: 1.05rem; color: var(--primaria); font-weight: 700; margin: 18px 0 8px;">4. Taxa de Custódia da B3 e Liquidação em D+0 ou D+1</h3>
-      <p style="font-size: 0.92rem; color: var(--texto-secundario); line-height: 1.65; margin: 0;">
-        No programa Tesouro Direto, a B3 cobra taxa semestral de custódia de 0,20% ao ano sobre o estoque total de títulos, porém há <strong>isenção integral dessa taxa para saldos de até R$ 10.000,00 por CPF no Tesouro Selic</strong> — cobrando-se os 0,20% a.a. apenas sobre a parcela que exceder esse patamar. Quanto à liquidez, pedidos de resgate antecipado no Tesouro Direto efetuados em dias úteis até as 13h costumam ser liquidados no mesmo dia (D+0), enquanto solicitações após esse horário liquidam no dia útil seguinte (D+1). A comparação entre as modalidades deve sempre considerar o horizonte temporal, a necessidade de liquidez imediata e o perfil individual de risco de cada investidor.
-      </p>
     </article>
 
     <!-- Aviso Legal CVM -->
@@ -448,7 +450,7 @@
       <div class="coluna-sobre">
         <div class="marca-rodape">
           <div class="logo-icone mini">CR</div>
-          <span class="nome-portal">CAFERADAR</span>
+          <span class="nome-portal">CafeRadar</span>
         </div>
         <p class="desc-rodape">
           Plataforma independente de inteligência de mercado B3, síntese de pregão diário em 3 edições, scanner tático de Swing Trade e modelagem quantitativa de alocação de ativos.
@@ -489,7 +491,7 @@
     </div>
 
     <div class="container copy-rodape">
-      <p>© 2026 CafeRadar. Todos os direitos reservados. Informação independente e matemática financeira sem viés comercial.</p>
+      <p>© 2026 CafeRadar. Todos os direitos reservados. Calculadora gratuita. Os materiais educativos pagos são opcionais.</p>
     </div>
   </footer>
 
@@ -499,8 +501,8 @@
       const inputValor = document.getElementById('calc-valor');
       let meses = 12;
 
-      const selicAnual = 0.1365; // 13,65% a.a.
-      const cdiAnual = 0.1355;   // 13,55% a.a.
+      const selicAnual = 0.1375; // BCB SGS 432, 22/12/2026
+      const cdiAnual = 0.1365;   // BCB SGS 4389, 22/12/2026
       const poupancaAnual = 0.0617; // 6,17% a.a.
 
       function obterAliquotaIR(m) {
@@ -550,8 +552,7 @@
         const lucroLiqCDI = liqCDI - valor;
 
         // 3. Tesouro Selic
-        const taxaSelicEfetiva = selicAnual + 0.0005;
-        const brutoSelic = valor * Math.pow(1 + taxaSelicEfetiva, anos);
+        const brutoSelic = valor * Math.pow(1 + selicAnual, anos);
         const lucroBrutoSelic = brutoSelic - valor;
         const irSelic = lucroBrutoSelic * aliquotaIR;
         const liqSelic = brutoSelic - irSelic;
@@ -590,7 +591,7 @@
             <td style="color:var(--verde); font-weight:700;">+${fmt(lucroLiqCDI)}</td>
           </tr>
           <tr class="linha-destaque-selic">
-            <td><strong style="color:var(--destaque);">Tesouro Selic Oficial</strong> <span class="badge-fgc" style="background:#dbeafe; color:#1e40af;">Soberano</span></td>
+            <td><strong style="color:var(--destaque);">Tesouro Selic (estimativa)</strong> <span class="badge-fgc" style="background:#dbeafe; color:#1e40af;">Soberano</span></td>
             <td>${fmt(brutoSelic)}</td>
             <td>${(aliquotaIR*100).toFixed(1).replace('.', ',')}%</td>
             <td style="color:var(--baixa);">${fmt(irSelic)}</td>
