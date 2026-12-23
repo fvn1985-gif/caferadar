@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>CafeRadar — Notícias e Síntese Diária do Mercado B3</title>
+    <title>CafeRadar — Acervo de edições da B3</title>
     <link>https://caferadar.com.br/</link>
-    <description>Veículo independente de inteligência financeira, síntese de pregão diário da B3, cotações de referência e scanner quantitativo.</description>
+    <description>Feed preservado das edições da B3 encerradas em dezembro de 2026. O CafeRadar agora oferece a Carteira IR, ferramenta gratuita de controle de carteira e apoio à apuração de Imposto de Renda.</description>
     <language>pt-br</language>
     <lastBuildDate>Wed, 23 Dec 2026 17:41:23 +0000</lastBuildDate>
     <atom:link href="https://caferadar.com.br/feed.xml" rel="self" type="application/rss+xml" />

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Regras Técnicas, Metodologia & Governança — CafeRadar</title>
-  <meta name="description" content="Documentação das regras algorítmicas, fontes oficiais, governança de falha fechada e diretrizes de conformidade regulatória do CafeRadar.">
+  <title>Como calculamos na Carteira IR — CafeRadar</title>
+  <meta name="description" content="Entenda o cálculo do preço médio, a apuração mensal de renda variável, a isenção em ações, a compensação e o DARF na Carteira IR.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="style.css" as="style">
@@ -15,14 +15,14 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230f172a%22/><circle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%226%22/><text x=%2250%22 y=%2264%22 font-size=%2240%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22system-ui,sans-serif%22>CR</text></svg>">
   <meta property="og:site_name" content="CafeRadar">
-  <meta property="og:title" content="Regras Técnicas, Metodologia & Governança — CafeRadar">
-  <meta property="og:description" content="Documentação das regras algorítmicas, fontes oficiais, governança de falha fechada e diretrizes de conformidade regulatória do CafeRadar.">
+  <meta property="og:title" content="Como calculamos na Carteira IR — CafeRadar">
+  <meta property="og:description" content="Entenda o cálculo do preço médio, a apuração mensal de renda variável, a isenção em ações, a compensação e o DARF na Carteira IR.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://caferadar.com.br/rules.html">
   <meta property="og:image" content="https://caferadar.com.br/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Regras Técnicas, Metodologia & Governança — CafeRadar">
-  <meta name="twitter:description" content="Documentação das regras algorítmicas, fontes oficiais, governança de falha fechada e diretrizes de conformidade regulatória do CafeRadar.">
+  <meta name="twitter:title" content="Como calculamos na Carteira IR — CafeRadar">
+  <meta name="twitter:description" content="Entenda o cálculo do preço médio, a apuração mensal de renda variável, a isenção em ações, a compensação e o DARF na Carteira IR.">
   <meta name="twitter:image" content="https://caferadar.com.br/og-image.png">
   <style>
     .regras-container {
@@ -117,7 +117,7 @@
           <div class="logo-icone">CR</div>
           <div>
             <div class="portal-titulo">CAFERADAR</div>
-            <p class="portal-slogan">Regras Algorítmicas, Metodologia Quantitativa & Governança</p>
+            <p class="portal-slogan">Carteira IR e guias da B3</p>
           </div>
         </a>
       </div>
@@ -132,82 +132,91 @@
   </header>
 
   <main class="container regras-container">
-    <a href="./" class="btn-voltar">← Voltar à página inicial</a>
-    <h1 style="font-size: 1.55rem; font-weight: 800; color: var(--primaria); margin-bottom: 18px;">Regras Técnicas, Metodologia & Governança do Motor</h1>
+    <a href="carteira-ir.html" class="btn-voltar">← Carteira IR</a>
+    <h1 style="font-size: 1.55rem; margin-bottom: 18px;">Como calculamos na Carteira IR</h1>
 
-    <!-- Bloco 1 -->
-    <div class="regras-card">
-      <h2><span>⚙️</span> Natureza dos Modelos e Filtros Algorítmicos</h2>
-      <p>
-        O <strong>CafeRadar</strong> é uma plataforma independente de pesquisa quantitativa, inteligência de dados e jornalismo de mercado. Suas ferramentas têm caráter estritamente analítico e didático:
-      </p>
+    <section class="regras-card">
+      <h2>Preço médio e apuração por mês</h2>
+      <p>As compras e os custos de aquisição informados compõem o custo médio da posição. Em cada venda, a ferramenta baixa a parte do custo correspondente à quantidade vendida e deduz as taxas da venda. O ganho ou a perda vai para o mês da operação.</p>
+      <p><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/">Receita Federal — ganhos e despesas em bolsa</a></p>
+    </section>
+
+    <section class="regras-card">
+      <h2>Isenção e alíquotas</h2>
+      <p>O app separa o ganho líquido isento de ações em operações comuns quando o total bruto vendido em ações no mês é de até R$ 20 mil. Esse limite se refere ao valor das vendas. A isenção não é aplicada a day trade, FIIs ou ETFs.</p>
+      <p>Na apuração do beta, as alíquotas sobre o ganho líquido tributável são de 15% para operações comuns de ações e ETFs de renda variável, 20% para day trade e 20% para FIIs.</p>
+      <p><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/isencoes">Receita Federal — isenções</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/calculo-e-pagamento-do-imposto">Cálculo do imposto</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/fundos-de-investimento-no-brasil">Fundos de investimento</a></p>
+    </section>
+
+    <section class="regras-card">
+      <h2>Compensação e DARF</h2>
+      <p>A Carteira IR mantém saldos de prejuízo separados para operações comuns, day trade e FIIs. O app usa os prejuízos acumulados para compensar ganhos tributáveis da mesma categoria e considera o imposto retido na fonte na apuração mensal.</p>
+      <p>O resumo indica o valor estimado do DARF de código <strong>6015</strong>. O vencimento é o último dia útil do mês seguinte ao do ganho. A ferramenta acumula valores abaixo de R$ 10 até que o total alcance o mínimo para recolhimento.</p>
+      <p><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/compensacoes">Receita Federal — compensação de perdas</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/retencoes">Retenção na fonte</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/renda-variavel/bolsa-de-valores-1/calculo-e-pagamento-do-imposto">Cálculo e pagamento do DARF</a></p>
+    </section>
+
+    <section class="regras-card">
+      <h2>Dados para conferência no IRPF</h2>
+      <p>O relatório anual sugere a discriminação e os códigos dos ativos em Bens e Direitos pelo custo registrado na carteira.</p>
       <ul>
-        <li><strong>Fórmulas Matemáticas de Domínio Público:</strong> Os modelos fundamentam-se em séries temporais, médias móveis (SMA50, SMA200), osciladores de volatilidade e diferenciais de juros reais;</li>
-        <li><strong>Processamento 100% Determinístico:</strong> Os resultados não contêm palpites, intuições subjetivas ou interferência comercial de mesas de negociação;</li>
-        <li><strong>Simulação Retrospectiva vs Operação Real:</strong> Os registros históricos do Swing Trade e do Radar derivam de backtests e filtros automatizados em Python. Não devem ser interpretados como relatório de execução de ordens pelo autor nem como garantia de rentabilidade futura.</li>
+        <li>Ações: grupo 03, código 01.</li>
+        <li>FIIs: grupo 07, código 03.</li>
+        <li>ETFs de renda variável: grupo 07, código 09.</li>
       </ul>
-    </div>
-
-    <!-- Bloco 2 -->
-    <div class="regras-card">
-      <h2><span>📐</span> Parâmetros do Radar de Longo Prazo</h2>
-      <p>
-        O modelo teórico de alocação patrimonial macroeconômica processa dados das seguintes fontes públicas:
-      </p>
-      <ul>
-        <li><strong>Ibovespa (SMA200 / SMA50):</strong> Filtro de esticamento técnico sobre a média móvel longa;</li>
-        <li><strong>Dólar PTAX (Banco Central do Brasil):</strong> Monitoramento cambial para análise de exposição em moeda forte (IVVB11);</li>
-        <li><strong>Tesouro IPCA+ (Taxa Real / Tesouro Direto):</strong> Monitoramento do nível de juro real da economia para ponderação teórica da renda fixa pública;</li>
-        <li><strong>DI1 & Risco Soberano:</strong> Indicadores de estresse na curva futura de juros e percepção de crédito da República;</li>
-        <li><strong>Bitcoin:</strong> Parâmetro de assimetria tecnológica global limitado ao teto prudencial de 10%, condicionado a tendência técnica positiva.</li>
-      </ul>
-    </div>
-
-    <!-- Bloco 3 -->
-    <div class="regras-card">
-      <h2><span>🛡️</span> Princípio de Falha Fechada & Integridade dos Dados</h2>
-      <p>
-        O pipeline opera sob o princípio de <strong>segurança por padrão (fail-closed)</strong>. Caso um dado oficial esteja ausente, corrompido ou fora do limite de tolerância temporal, o sistema não inventa números nem mascara a defasagem:
-      </p>
-      <ul>
-        <li><strong>Válido / Atualizado:</strong> Dados auditados das fontes oficiais dentro do limite de defasagem de pregão;</li>
-        <li><strong>Desatualizado:</strong> Alerta visual explícito indicando que o mercado operou e novas cotações ainda não foram processadas;</li>
-        <li><strong>Falha Crítica:</strong> Caso arquivos essenciais estejam corrompidos ou inconsistentes, o pipeline aborta preventivamente para impedir a publicação de informações enganosas.</li>
-      </ul>
-    </div>
-
-    <!-- Bloco 4 -->
-    <div class="regras-card">
-      <h2><span>⚡</span> Metodologia do Filtro de Swing Trade (Alvo +5%)</h2>
-      <p>
-        O scanner varre o universo das <strong>59 ações de maior liquidez da B3</strong> com base em critérios matemáticos:
-      </p>
-      <ul>
-        <li><strong>Universo de Governança:</strong> Exclusão estrita de empresas em recuperação judicial, ativos ilíquidos ou companhias sem histórico consistente;</li>
-        <li><strong>Alvo Técnico Fixo (+5%):</strong> Estratégia de reversão com saída modelada em +5,0% sem stop loss clássico;</li>
-        <li><strong>Transparência sobre Rebaixamento:</strong> Como opera sem stop loss, as posições que não atingem o alvo permanecem em aberto. O risco reside nas operações não encerradas, todas expostas na auditoria pública do backtest.</li>
-      </ul>
-    </div>
-
-    <!-- Bloco 5: CVM Compliance -->
-    <div class="card-cvm-aba" style="background-color: #fff; padding: 20px; border: 1px solid var(--borda);">
-      <span class="cvm-icone">⚖️</span>
-      <div>
-        <strong style="display:block; margin-bottom:6px;">AVISO LEGAL & GOVERNANÇA (RESOLUÇÕES CVM Nº 19/2021 E Nº 20/2021):</strong>
-        <p style="margin:0; font-size:0.85rem; color:var(--texto-secundario); line-height:1.5;">
-          O CafeRadar é uma plataforma de tecnologia, pesquisa quantitativa e jornalismo financeiro. Seus modelos estatísticos, filtros e fechamentos têm propósito estritamente informativo e educativo, não constituindo recomendação de investimento, consultoria financeira individualizada, relatório de análise nem oferta pública de valores mobiliários. Cada investidor é responsável por suas próprias decisões e gerenciamento de risco.
-        </p>
-      </div>
-    </div>
-
+      <p>O app também consolida o ganho isento em ações de até R$ 20 mil em vendas mensais para o código 20 dos rendimentos isentos. Confira os códigos e os valores no programa oficial do exercício correspondente.</p>
+      <p><a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/manual-mir/patrimonio/patrimonio">Receita Federal — patrimônio</a> · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/manual-mir/rendimentos/rendimentos-do-capital">Rendimentos do capital</a></p>
+    </section>
   </main>
 
-  <footer class="rodape-portal" style="margin-top:0;">
-    <div class="container" style="text-align:center;">
-      <p class="copy-texto">© 2026 CafeRadar. Regras Técnicas, Metodologia & Governança.</p>
+  <footer class="rodape-portal">
+    <div class="container container-rodape">
+      <div class="rodape-colunas">
+        <div class="col-institucional">
+          <div class="logo-rodape">CAFERADAR</div>
+          <p class="desc-rodape">
+            Ferramenta gratuita e local-first de apoio ao controle de carteira, preço médio e apuração de Imposto de Renda na B3, além de guias e simuladores educativos.
+          </p>
+        </div>
+        <div class="col-links">
+          <h4>Ferramentas &amp; Guias</h4>
+          <ul>
+            <li><a href="carteira-ir.html">Carteira IR (Grátis)</a></li>
+            <li><a href="calculadora-rendimento.html">Calculadora de Rendimento</a></li>
+            <li><a href="artigos/">Artigos &amp; Guias</a></li>
+            <li><a href="artigos/imposto-de-renda-swing-trade-b3.html">Guia de IR no Swing Trade</a></li>
+          </ul>
+        </div>
+        <div class="col-links">
+          <h4>Institucional &amp; Legal</h4>
+          <ul>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="termos.html">Termos de Uso</a></li>
+            <li><a href="privacy.html">Política de Privacidade</a></li>
+            <li><button type="button" id="link-gerenciar-cookies" class="link-gerenciar-cookies" style="background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;">Gerenciar cookies</button></li>
+            <li><a href="rules.html">Como calculamos</a></li>
+          </ul>
+        </div>
+        <div class="col-links">
+          <h4>Fontes Oficiais</h4>
+          <ul>
+            <li><a href="https://www.gov.br/receitafederal" target="_blank" rel="noopener">Receita Federal</a></li>
+            <li><a href="https://www.b3.com.br" target="_blank" rel="noopener">B3 Oficial</a></li>
+            <li><a href="https://www.bcb.gov.br" target="_blank" rel="noopener">Banco Central (PTAX)</a></li>
+            <li><a href="https://www.tesourodireto.com.br" target="_blank" rel="noopener">Tesouro Nacional</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-cvm">
+        <strong>AVISO LEGAL &amp; GOVERNANÇA REGULATÓRIA (RESOLUÇÕES CVM Nº 19/2021 E Nº 20/2021):</strong>
+        <p>
+          O CafeRadar é uma plataforma independente de informação financeira, pesquisa quantitativa e estudos de mercado. As ferramentas e conteúdos disponibilizados têm finalidade estritamente informativa, tecnológica e educacional, e não substituem a conferência por um contador habilitado nem a validação nos programas oficiais da Receita Federal do Brasil. Não constituem oferta pública, consultoria de investimentos individualizada (Resolução CVM nº 19/2021), gestão de carteira nem recomendação de compra ou venda de valores mobiliários (Resolução CVM nº 20/2021). O CafeRadar não custodia valores, não recebe corretagem e não executa ordens.
+        </p>
+        <p class="copy-texto">© 2026 CafeRadar. Todos os direitos reservados.</p>
+      </div>
     </div>
-  <div style="text-align:center; padding:6px 0; font-size:0.82rem;"><a href="#" id="link-gerenciar-cookies" class="link-gerenciar-cookies">Gerenciar cookies</a></div>
-</footer>
+  </footer>
 
       <!-- Banner informativo de Cookies & Privacidade (LGPD) -->
   <div id="banner-cookies-lgpd" class="banner-cookies-lgpd" role="region" aria-label="Aviso de privacidade e cookies" style="display:none;">

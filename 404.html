@@ -7,9 +7,9 @@
   <meta name="robots" content="noindex, follow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="style.css" as="style">
+  <link rel="preload" href="/style.css" as="style">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230f172a%22/><circle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%226%22/><text x=%2250%22 y=%2264%22 font-size=%2240%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22system-ui,sans-serif%22>CR</text></svg>">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -63,8 +63,8 @@
         <a href="/" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
           <div class="logo-icone">CR</div>
           <div>
-            <div class="portal-titulo">CAFERADAR</div>
-            <p class="portal-slogan">Inteligência de Mercado B3 & Swing Trade</p>
+            <div class="portal-titulo">CafeRadar</div>
+            <p class="portal-slogan">Carteira IR e guias da B3</p>
           </div>
         </a>
       </div>
@@ -77,23 +77,15 @@
   </header>
 
   <main class="container container-404">
-    <div class="num-404">404</div>
-    <h1 style="font-size: 1.6rem; color: var(--primaria); font-weight: 800; margin-bottom: 12px;">Página Não Encontrada</h1>
-    <p style="font-size: 1.05rem; color: var(--texto-secundario); margin-bottom: 28px; line-height: 1.6;">
-      O endereço que você tentou acessar não existe ou foi atualizado. Utilize os atalhos abaixo para navegar pelo portal:
+    <div class="num-404" aria-hidden="true">404</div>
+    <h1 style="font-size: 1.6rem; color: var(--primaria); font-weight: 800; margin-bottom: 12px;">Página não encontrada</h1>
+    <p style="color: var(--texto-secundario); margin-bottom: 24px; line-height: 1.6;">
+      Confira o endereço ou use um dos links abaixo para continuar no CafeRadar.
     </p>
-
-    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-      <a href="/" class="btn-tab ativa" style="padding: 10px 20px; text-decoration: none; border-radius: var(--raio-md);">
-        📰 Página Inicial & Fechamento
-      </a>
-      <a href="/historico-swing.html" class="btn-tab" style="padding: 10px 20px; text-decoration: none; border-radius: var(--raio-md); border: 1px solid var(--borda);">
-        ⚡ Histórico Swing Trade
-      </a>
-      <a href="/calculadora-rendimento.html" class="btn-tab" style="padding: 10px 20px; text-decoration: none; border-radius: var(--raio-md); border: 1px solid var(--borda);">
-        🧮 Calculadora de Renda
-      </a>
-    </div>
+    <nav class="nav-links" aria-label="Próximos passos" style="justify-content:center; flex-wrap:wrap;">
+      <a href="/carteira-ir.html" class="nav-link ativa">Conhecer a Carteira IR</a>
+      <a href="/artigos/" class="nav-link">Ver artigos e guias</a>
+    </nav>
   </main>
       <!-- Banner informativo de Cookies & Privacidade (LGPD) -->
   <div id="banner-cookies-lgpd" class="banner-cookies-lgpd" role="region" aria-label="Aviso de privacidade e cookies" style="display:none;">
