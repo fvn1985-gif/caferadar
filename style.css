@@ -2727,4 +2727,50 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   }
 }
 
+/* ==================== MENU PRINCIPAL ENXUTO (CARTEIRA IR) ==================== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--texto-secundario, #475569);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: #f1f5f9;
+  color: var(--primaria, #0f172a);
+}
+
+.nav-link.ativa {
+  background-color: #eff6ff;
+  color: var(--destaque, #2563eb);
+  border-color: #bfdbfe;
+}
+
+@media (max-width: 720px) {
+  .container-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    width: 100%;
+    gap: 4px;
+  }
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+}

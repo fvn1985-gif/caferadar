@@ -320,6 +320,10 @@ def sincronizar_index_html_estatico(dados: dict, base_dir: Path):
     newline = "\r\n" if b"\r\n" in raw_bytes else "\n"
     html = raw_bytes.decode("utf-8").replace("\r\n", "\n")
 
+    # Apenas o modelo antigo do portal tem estes blocos de edição.
+    if 'id="fita-cotacoes-trilho"' not in html or 'id="fechamento-titulo"' not in html:
+        return
+
     sel_fita = _selecionar_edicao_fita_estatica(dados)
     edicoes = dados.get("edicoes", {}) if isinstance(dados, dict) else {}
     candidatos_ed_k = []

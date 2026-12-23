@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fechamento Diário da B3, Swing Trade e Alocação | CafeRadar</title>
-  <meta name="description" content="Síntese diária do pregão da B3 com dados oficiais, scanner tático de swing trade sobre 59 blue chips e modelo quantitativo de alocação de longo prazo. Gratuito e sem recomendação personalizada.">
+  <title>Carteira IR — calcule preço médio, DARF e IR da B3 grátis | CafeRadar</title>
+  <meta name="description" content="Carteira IR grátis: calcule preço médio, DARF 6015 e IR em swing trade, day trade e FIIs. Local-first: seus dados ficam no navegador, sem cadastro.">
   <meta name="author" content="Fernando Rossi">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://caferadar.com.br/">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="style.css?v=20261215hero" as="style">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215hero">
+  <link rel="preload" href="style.css?v=20261223ir" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261223ir">
 
   <!-- Favicon & Icons -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230f172a%22/><circle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%226%22/><text x=%2250%22 y=%2264%22 font-size=%2240%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22system-ui,sans-serif%22>CR</text></svg>">
@@ -22,8 +22,8 @@
 
   <!-- OpenGraph / Social Cards -->
   <meta property="og:site_name" content="CafeRadar">
-  <meta property="og:title" content="Fechamento Diário da B3, Swing Trade e Alocação | CafeRadar">
-  <meta property="og:description" content="Dados oficiais do pregão em 2 minutos (3 edições diárias), scanner de swing trade sobre 59 blue chips e bússola quantitativa de aporte mensal.">
+  <meta property="og:title" content="Carteira IR — calcule preço médio, DARF e IR da B3 grátis | CafeRadar">
+  <meta property="og:description" content="Carteira IR grátis: calcule preço médio, DARF 6015 e IR em swing trade, day trade e FIIs. Local-first: seus dados ficam no navegador, sem cadastro.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://caferadar.com.br/">
   <meta property="og:image" content="https://caferadar.com.br/og-image.png">
@@ -31,11 +31,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fechamento Diário da B3, Swing Trade e Alocação | CafeRadar">
-  <meta name="twitter:description" content="Dados oficiais do pregão em 2 minutos (3 edições diárias), scanner de swing trade sobre 59 blue chips e estudo quantitativo de alocação de longo prazo.">
+  <meta name="twitter:title" content="Carteira IR — calcule preço médio, DARF e IR da B3 grátis | CafeRadar">
+  <meta name="twitter:description" content="Carteira IR grátis: calcule preço médio, DARF 6015 e IR em swing trade, day trade e FIIs. Local-first: seus dados ficam no navegador, sem cadastro.">
   <meta name="twitter:image" content="https://caferadar.com.br/og-image.png">
 
-      <!-- Google Consent Mode v2 (Conformidade com LGPD & DMA) -->
+  <!-- Google Consent Mode v2 (Conformidade com LGPD & DMA) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -75,9 +75,9 @@
         "name": "CafeRadar",
         "url": "https://caferadar.com.br/",
         "logo": "https://caferadar.com.br/apple-touch-icon.png",
-        "description": "Veículo independente de dados de mercado financeiro, síntese do pregão B3 e modelagem quantitativa de alocação.",
+        "description": "Ferramenta gratuita local-first para controle de carteira B3, cálculo de preço médio, apuração mensal de DARF e apoio ao IRPF.",
         "email": "contato@caferadar.com.br",
-        "knowsAbout": ["mercado de capitais", "B3", "renda fixa", "alocação de ativos", "swing trade"]
+        "knowsAbout": ["imposto de renda bolsa", "DARF 6015", "preço médio", "B3", "FIIs", "ETFs"]
       },
       {
         "@type": "WebSite",
@@ -88,1047 +88,488 @@
       },
       {
         "@type": "WebApplication",
-        "@id": "https://caferadar.com.br/calculadora-rendimento.html",
-        "name": "Calculadora: Poupança vs CDB vs Tesouro Selic",
-        "url": "https://caferadar.com.br/calculadora-rendimento.html",
+        "@id": "https://caferadar.com.br/carteira-ir.html",
+        "name": "Carteira IR B3 — CafeRadar",
+        "url": "https://caferadar.com.br/carteira-ir.html",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "All",
-        "description": "Simule o rendimento líquido real da Poupança, CDB 100% CDI e Tesouro Selic com alíquota regressiva oficial de IR."
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "description": "Carteira IR grátis: calcule preço médio, DARF 6015 e IR em swing trade, day trade e FIIs. Local-first: seus dados ficam no navegador, sem cadastro."
       }
     ]
   }
   </script>
-  <link rel="alternate" type="application/rss+xml" title="Café Radar — Feed RSS de Notícias B3" href="https://caferadar.com.br/feed.xml">
+
+  <style>
+    .home-main {
+      max-width: 1120px;
+      margin: 28px auto 60px;
+    }
+    .hero-ir {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--raio-lg);
+      padding: 44px 36px;
+      margin-bottom: 32px;
+      border: 1px solid #334155;
+      box-shadow: var(--sombra-card);
+    }
+    .hero-ir-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+    .hero-pill-verde {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+    .hero-pill-azul {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .hero-ir h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin: 0 0 16px;
+      max-width: 820px;
+    }
+    .hero-ir p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      max-width: 760px;
+      margin: 0 0 26px;
+    }
+    .hero-cta-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-hero-ir {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 1.06rem;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: var(--raio-md);
+      text-decoration: none;
+      border: 1px solid #60a5fa;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-hero-ir:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .hero-cta-nota {
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+    .secao-home {
+      margin-bottom: 36px;
+    }
+    .secao-home-titulo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primaria);
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .secao-home-sub {
+      font-size: 0.96rem;
+      color: var(--texto-secundario);
+      margin: 0 0 20px;
+      line-height: 1.55;
+    }
+    .grid-recursos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card-recurso {
+      background: #ffffff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      padding: 22px;
+      box-shadow: var(--sombra-leve);
+    }
+    .card-recurso-tag {
+      font-family: var(--fonte-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--destaque);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .card-recurso h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primaria);
+      margin: 0 0 8px;
+    }
+    .card-recurso p {
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .artigo-destaque-ir {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: var(--raio-md);
+      padding: 24px;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .artigo-destaque-ir:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+    .artigo-destaque-ir .destaque-badge {
+      display: inline-block;
+      background: var(--destaque);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+    .artigo-destaque-ir h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primaria);
+      margin: 0 0 6px;
+    }
+    .artigo-destaque-ir p {
+      font-size: 0.92rem;
+      color: #334155;
+      margin: 0;
+      line-height: 1.55;
+      max-width: 720px;
+    }
+    .artigo-destaque-cta {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--destaque);
+      white-space: nowrap;
+    }
+    .grid-artigos-home {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .card-artigo-home {
+      background: #ffffff;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card-artigo-home:hover {
+      transform: translateY(-2px);
+      border-color: var(--destaque);
+    }
+    .card-artigo-home h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primaria);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .card-artigo-home p {
+      font-size: 0.87rem;
+      color: var(--texto-secundario);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .card-artigo-home .ler-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--destaque);
+    }
+    .banner-calculadora {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--borda);
+      border-radius: var(--raio-md);
+      padding: 22px 24px;
+    }
+    .banner-calculadora h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primaria);
+      margin: 0 0 4px;
+    }
+    .banner-calculadora p {
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+      margin: 0;
+    }
+    .btn-calc-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: var(--raio-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-calc-home:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    @media (max-width: 640px) {
+      .hero-ir {
+        padding: 28px 20px;
+      }
+      .btn-hero-ir {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ==================== TOPO DO PORTAL ==================== -->
+  <!-- ==================== TOPO ==================== -->
   <header class="cabecalho-portal">
     <div class="container container-header">
       <div class="marca-portal">
-        <div class="logo-icone">CR</div>
-        <div>
-          <span class="portal-titulo" role="heading" aria-level="2">CAFERADAR</span>
-          <h1 class="portal-slogan">Fechamento B3, Swing Trade &amp; Longo Prazo</h1>
-        </div>
+        <a href="./" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+          <div class="logo-icone">CR</div>
+          <div>
+            <span class="portal-titulo" role="heading" aria-level="2">CAFERADAR</span>
+            <p class="portal-slogan">Carteira IR &amp; Ferramentas para o Investidor B3</p>
+          </div>
+        </a>
       </div>
-      <div class="status-topo">
-        <span class="badge-status-mercado fechado" id="badge-status-mercado"><span class="bolinha-pulso" aria-hidden="true"></span> <span id="texto-status-mercado">Pregão B3</span></span>
-        <span class="badge-status-motor" id="badge-status-motor"><span class="bolinha-pulso ativa" aria-hidden="true"></span> <span id="texto-status-motor">Dados quantitativos</span></span>
-        <a href="carteira-ir.html" class="badge-cta-carteira"><span>&#128188; Carteira &amp; IR</span><span class="badge-cta-pill">GR&Aacute;TIS</span></a>
-      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="carteira-ir.html" class="nav-link ativa" aria-current="page">Carteira IR</a>
+        <a href="calculadora-rendimento.html" class="nav-link">Calculadora</a>
+        <a href="artigos/" class="nav-link">Artigos</a>
+        <a href="sobre.html" class="nav-link">Sobre</a>
+        <a href="contato.html" class="nav-link">Contato</a>
+      </nav>
     </div>
-
-    <!-- Navegação de Abas -->
-    <nav class="barra-navegacao-tabs" aria-label="Seções do portal">
-      <div class="container abas-container" role="tablist">
-        <button class="btn-tab ativa" data-tab="fechamento" role="tab" id="tab-btn-fechamento" aria-controls="fechamento" aria-selected="true">
-          <span class="tab-icone" aria-hidden="true">📰</span>
-          <span>Radar do Pregão</span>
-          <span class="tab-data-badge" id="badge-data-fechamento">Hoje</span>
-        </button>
-        <button class="btn-tab" data-tab="swingtrade" role="tab" id="tab-btn-swingtrade" aria-controls="swingtrade" aria-selected="false" tabindex="-1">
-          <span class="tab-icone" aria-hidden="true">⚡</span>
-          <span>Swing Trade B3</span>
-          <span class="tab-tag-badge verde">Alvo +5%</span>
-        </button>
-        <button class="btn-tab" data-tab="simulador" role="tab" id="tab-btn-simulador" aria-controls="simulador" aria-selected="false" tabindex="-1">
-          <span class="tab-icone" aria-hidden="true">🧮</span>
-          <span>Simulador de Renda</span>
-          <span class="tab-tag-badge verde">Novo</span>
-        </button>
-        <a href="carteira-ir.html" class="btn-tab">
-          <span class="tab-icone" aria-hidden="true">&#128188;</span>
-          <span>Carteira &amp; IR</span>
-          <span class="tab-tag-badge verde">Beta</span>
-        </a>
-        <a href="artigos/" class="btn-tab">
-          <span class="tab-icone" aria-hidden="true">&#128218;</span>
-          <span>Artigos &amp; Guias</span>
-          <span class="tab-tag-badge">Novo</span>
-        </a>
-        <button class="btn-tab" data-tab="alocacao" role="tab" id="tab-btn-alocacao" aria-controls="alocacao" aria-selected="false" tabindex="-1">
-          <span class="tab-icone" aria-hidden="true">🏛️</span>
-          <span>Radar Longo Prazo</span>
-          <span class="tab-tag-badge">Bússola Mensal</span>
-        </button>
-        <button class="btn-tab" data-tab="metodologia" role="tab" id="tab-btn-metodologia" aria-controls="metodologia" aria-selected="false" tabindex="-1">
-          <span class="tab-icone" aria-hidden="true">💡</span>
-          <span>Como Usar</span>
-        </button>
-        <a href="rules.html" class="btn-tab link-regras" target="_blank" rel="noopener">
-          <span class="tab-icone" aria-hidden="true">📜</span>
-          <span>Regras do Motor ↗</span>
-        </a>
-      </div>
-    </nav>
   </header>
 
-  <!-- ==================== FITA DE COTAÇÕES (DADOS DA ÚLTIMA EDIÇÃO PUBLICADA — NÃO É TEMPO REAL) ==================== -->
-  <div class="fita-cotacoes-wrapper" role="region" aria-label="Cotações da última edição publicada (não é tempo real)">
-    <div class="fita-cotacoes-badge">
-      <span class="bolinha-pulso" aria-hidden="true"></span>
-      <span class="fita-titulo">ÚLTIMA EDIÇÃO</span>
-      <span class="fita-delay-aviso" id="fita-referencia">(abertura B3 23/12)</span>
-    </div>
-    <div class="fita-cotacoes-trilho-container">
-      <div class="fita-cotacoes-trilho" id="fita-cotacoes-trilho">
-        <span class="fita-item"><span class="fita-ticker">IBOV</span> <span class="fita-preco">165.612 pts</span> <span class="fita-var negativo">▼ -0,11%</span></span>
-        <span class="fita-item"><span class="fita-ticker">DÓLAR</span> <span class="fita-preco">R$ 5,65</span> <span class="fita-var negativo">▼ -0,10%</span></span>
-        <span class="fita-item"><span class="fita-ticker">S&amp;P 500</span> <span class="fita-preco">7.394 pts</span> <span class="fita-var positivo">▲ +0,30%</span></span>
-        <span class="fita-item"><span class="fita-ticker">BTC</span> <span class="fita-preco">US$ 47.177</span> <span class="fita-var negativo">▼ -1,64%</span></span>
-        <span class="fita-item"><span class="fita-ticker">BRENT</span> <span class="fita-preco">US$ 89,07</span> <span class="fita-var negativo">▼ -1,75%</span></span>
-        <span class="fita-item" aria-hidden="true"><span class="fita-ticker">IBOV</span> <span class="fita-preco">165.612 pts</span> <span class="fita-var negativo">▼ -0,11%</span></span>
-        <span class="fita-item" aria-hidden="true"><span class="fita-ticker">DÓLAR</span> <span class="fita-preco">R$ 5,65</span> <span class="fita-var negativo">▼ -0,10%</span></span>
-        <span class="fita-item" aria-hidden="true"><span class="fita-ticker">S&amp;P 500</span> <span class="fita-preco">7.394 pts</span> <span class="fita-var positivo">▲ +0,30%</span></span>
-        <span class="fita-item" aria-hidden="true"><span class="fita-ticker">BTC</span> <span class="fita-preco">US$ 47.177</span> <span class="fita-var negativo">▼ -1,64%</span></span>
-        <span class="fita-item" aria-hidden="true"><span class="fita-ticker">BRENT</span> <span class="fita-preco">US$ 89,07</span> <span class="fita-var negativo">▼ -1,75%</span></span>
+  <main class="container home-main">
+
+    <!-- ==================== HERO CARTEIRA IR ==================== -->
+    <section class="hero-ir" aria-labelledby="titulo-principal">
+      <div class="hero-ir-badges">
+        <span class="hero-pill hero-pill-verde">GRÁTIS · VERSÃO BETA</span>
+        <span class="hero-pill hero-pill-azul">LOCAL-FIRST · DADOS FICAM NO SEU NAVEGADOR</span>
       </div>
-    </div>
-    <button type="button" id="btn-pausar-fita" class="btn-pausar-fita" aria-pressed="false">Pausar</button>
-  </div>
-
-  <main class="container">
-    <!-- ========================================================================= -->
-    <!-- ABA 1: RADAR DE MERCADO DIÁRIO (3 Edições: Abertura, Almoço, Fechamento)   -->
-    <!-- ========================================================================= -->
-    <section id="fechamento" class="conteudo-tab ativa" role="tabpanel" aria-labelledby="tab-btn-fechamento">
-
-      <!-- Seletor de Edições Diárias (Manhã / Almoço / Fechamento) -->
-      <div class="seletor-edicoes-dia">
-        <span class="rotulo-edicao" id="rotulo-seletor-edicoes">Edições de Hoje:</span>
-        <div class="grupo-botoes-edicao" id="grupo-botoes-edicao">
-          <button type="button" class="btn-edicao" data-edicao="abertura">
-            <span class="edicao-icone" aria-hidden="true">🌅</span>
-            <span class="edicao-nome">Café Matinal</span>
-            <span class="edicao-hora">08h00</span>
-          </button>
-          <button type="button" class="btn-edicao" data-edicao="negocios">
-            <span class="edicao-icone" aria-hidden="true">🔔</span>
-            <span class="edicao-nome">Abertura B3</span>
-            <span class="edicao-hora">10h30</span>
-          </button>
-          <button type="button" class="btn-edicao ativa" data-edicao="fechamento">
-            <span class="edicao-icone" aria-hidden="true">🏁</span>
-            <span class="edicao-nome">Fechamento</span>
-            <span class="edicao-hora">18h15</span>
-            <span class="ponto-ativo" aria-hidden="true">●</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Painel Especial de Fim de Semana & Planejamento do Investidor -->
-      <section id="painel-fim-de-semana" class="painel-fim-de-semana" style="display: none;" aria-label="Central de Planejamento e Estudos da Semana">
-        <div class="fds-cabecalho">
-          <div class="fds-cabecalho-texto">
-            <span class="fds-badge" id="fds-badge-status">☕ ESPECIAL DE FIM DE SEMANA &amp; ESTUDOS</span>
-            <h2 class="fds-titulo" id="fds-titulo-principal">Central de Planejamento para a Próxima Semana</h2>
-            <p class="fds-subtitulo" id="fds-subtitulo-principal">
-              Aproveite o mercado fechado para revisar o fechamento da semana, conferir as ações monitoradas pelo scanner quantitativo e planejar seus aportes sem o ruído do pregão.
-            </p>
-          </div>
-          <div class="fds-atalhos-topo">
-            <button type="button" class="btn-fds-acao primaria" onclick="trocarTab('swingtrade')">
-              ⚡ Ver Scanner (59 Ações)
-            </button>
-            <button type="button" class="btn-fds-acao secundaria" onclick="trocarTab('simulador')">
-              💰 Simular Renda Fixa
-            </button>
-          </div>
-        </div>
-
-        <div class="fds-grid-cards">
-          <!-- Card 1: Mapa de Segunda-feira & Agenda Macro -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">📅</span>
-              <div>
-                <span class="fds-card-tag">BÚSSOLA MACRO</span>
-                <h4>Mapa de Segunda-feira &amp; Horários B3</h4>
-              </div>
-            </div>
-            <ul class="fds-lista-agenda" id="fds-lista-agenda">
-              <li><strong>08h25 — Boletim Focus (BCB):</strong> Projeções atualizadas do mercado para IPCA, Selic, PIB e Câmbio.</li>
-              <li><strong>09h00 — Mercado Futuro (B3):</strong> Abertura dos contratos de mini-índice (WIN) e mini-dólar (WDO).</li>
-              <li><strong>10h00 — Pregão à Vista (B3):</strong> Abertura oficial das negociações das ações brasileiras.</li>
-              <li><strong>24h / 7 dias — Termômetro Cripto:</strong> <span id="fds-btc-status">Bitcoin operando continuamente no fim de semana.</span></li>
-            </ul>
-          </div>
-
-          <!-- Card 2: Ações no Radar Técnico (Swing Trade +5%) -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">🎯</span>
-              <div>
-                <span class="fds-card-tag">SCANNER QUANTITATIVO B3</span>
-                <h4>Ações no Radar Técnico para Segunda</h4>
-              </div>
-            </div>
-            <div id="fds-radar-swing-conteudo" class="fds-corpo-dinamico">
-              <p class="fds-texto-aux">Carregando leitura do scanner sobre as 59 ações da B3...</p>
-            </div>
-            <div class="fds-card-rodape">
-              <button type="button" class="link-fds-interno" onclick="trocarTab('swingtrade')">
-                Abrir tabela completa e backtest (173 trades) →
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 3: Duelo Renda Fixa & Planejamento de Aporte -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">🏦</span>
-              <div>
-                <span class="fds-card-tag">SIMULADOR DE APORTE</span>
-                <h4>Quanto R$ 5.000 rendem em 12 meses?</h4>
-              </div>
-            </div>
-            <div class="fds-comparativo-rf" id="fds-comparativo-rf">
-              <div class="fds-linha-rf destaque">
-                <span>🏆 Tesouro Selic (Líquido IR)</span>
-                <strong id="fds-rf-selic">Consulte a simulação atualizada</strong>
-              </div>
-              <div class="fds-linha-rf">
-                <span>📈 CDB 100% CDI (Líquido IR)</span>
-                <strong id="fds-rf-cdi">Consulte a simulação atualizada</strong>
-              </div>
-              <div class="fds-linha-rf alerta">
-                <span>⚠️ Poupança Antiga/Atual</span>
-                <strong id="fds-rf-poup">Consulte a simulação atualizada</strong>
-              </div>
-            </div>
-            <div class="fds-card-rodape">
-              <button type="button" class="link-fds-interno" onclick="trocarTab('simulador')">
-                Calcular com outro valor ou prazo →
-              </button>
-            </div>
-          </div>
-
-          <!-- Card 4: Pílula Quantitativa & Alocação 2038 -->
-          <div class="fds-card">
-            <div class="fds-card-topo">
-              <span class="fds-card-icone" aria-hidden="true">🧭</span>
-              <div>
-                <span class="fds-card-tag">ESTUDO DE LONGO PRAZO</span>
-                <h4>Bússola de Alocação 2038 &amp; Juro Real</h4>
-              </div>
-            </div>
-            <div id="fds-resumo-alocacao" class="fds-corpo-dinamico">
-              <p class="fds-texto-aux">
-                A composição vigente, os ativos de referência e a data dos indicadores são carregados do painel do Radar Longo Prazo. Consulte o painel antes de usar este estudo.
-              </p>
-            </div>
-            <div class="fds-card-rodape">
-              <button type="button" class="link-fds-interno" onclick="trocarTab('alocacao')">
-                Ver painel oficial de Alocação 2038 →
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Container para Edicao Publicada -->
-      <div id="conteudo-edicao-publicada">
-      <div class="cabecalho-noticia">
-        <div class="meta-noticia">
-          <span class="categoria-tag">MERCADOS &amp; ECONOMIA</span>
-          <span class="horario-tag" id="fechamento-atualizacao">Edição de 23/12/2026 às 10h30 (Abertura B3)</span>
-        </div>
-        <h2 class="titulo-destaque-fechamento" id="fechamento-titulo">RADAR DE ABERTURA B3 — 23/12/2026</h2>
-        <p class="subtitulo-destaque-fechamento" id="fechamento-subtitulo">Pregão à vista da B3 aberto nesta quarta-feira; Ibovespa em 165.612 pts e Dólar a R$ 5,65 na primeira hora de negócios</p>
-      </div>
-
-      <!-- Tickers Rápidos -->
-      <div class="grid-tickers-fechamento" id="cards-mercado-fechamento">
-        <div class="card-ticker-mercado">
-          <div class="ticker-nome">Ibovespa</div>
-          <div class="ticker-valor">165.612 pts</div>
-          <div class="ticker-variacao" style="color:var(--baixa);">▼ -0,11%</div>
-        </div>
-        <div class="card-ticker-mercado">
-          <div class="ticker-nome">Dólar Comercial</div>
-          <div class="ticker-valor">R$ 5,65</div>
-          <div class="ticker-variacao" style="color:var(--baixa);">▼ -0,10%</div>
-        </div>
-        <div class="card-ticker-mercado">
-          <div class="ticker-nome">S&amp;P 500 Futuro</div>
-          <div class="ticker-valor">7.394 pts</div>
-          <div class="ticker-variacao" style="color:var(--alta);">▲ +0,30%</div>
-        </div>
-        <div class="card-ticker-mercado">
-          <div class="ticker-nome">Bitcoin (BTC)</div>
-          <div class="ticker-valor">US$ 47.177</div>
-          <div class="ticker-variacao" style="color:var(--baixa);">▼ -1,64%</div>
-        </div>
-        <div class="card-ticker-mercado">
-          <div class="ticker-nome">Petróleo Brent</div>
-          <div class="ticker-valor">US$ 89,07</div>
-          <div class="ticker-variacao" style="color:var(--baixa);">▼ -1,75%</div>
-        </div>
-      </div>
-
-      <!-- Leitura Rápida em 2 Minutos -->
-      <section class="card-bloco-noticia leitura-rapida">
-        <div class="bloco-cabecalho">
-          <span class="bloco-icone" aria-hidden="true">⏱️</span>
-          <h3>Leitura Rápida do Dia (Em 2 minutos)</h3>
-        </div>
-        <div class="lista-bullets-noticia" id="leitura-rapida-fechamento">
-          <div class="bullet-noticia-item">
-            <span class="bullet-marcador"></span>
-            <p>Com o pregão regular aberto a partir das 10h00 nesta terça-feira, o Ibovespa marca 165.797 pts na primeira hora de negócios com foco no fluxo institucional. <a href="https://trademap.com.br" target="_blank" rel="noopener" style="color:var(--destaque); font-weight:600;">(TradeMap ↗)</a></p>
-          </div>
-          <div class="bullet-noticia-item">
-            <span class="bullet-marcador"></span>
-            <p>Grandes bancos e Vale concentram o giro financeiro da abertura, enquanto petroleiras monitoram o barril de petróleo Brent em US$ 91,37. <a href="https://visnoinvest.com.br" target="_blank" rel="noopener" style="color:var(--destaque); font-weight:600;">(Visno Invest ↗)</a></p>
-          </div>
-          <div class="bullet-noticia-item">
-            <span class="bullet-marcador"></span>
-            <p>No câmbio doméstico, o dólar comercial marca R$ 5,67 (+0,45%) nas primeiras cotações, acompanhando os juros futuros. <a href="https://br.advfn.com/jornal" target="_blank" rel="noopener" style="color:var(--destaque); font-weight:600;">(ADVFN ↗)</a></p>
-          </div>
-          <div class="bullet-noticia-item">
-            <span class="bullet-marcador"></span>
-            <p>Nos contratos futuros de Wall Street, o S&amp;P 500 Futuro marca 7.376 pts antes da abertura regular de Nova York, enquanto o Bitcoin é negociado a US$ 45.135. <span style="color:#64748b; font-size:0.85rem;">(BB InvesTalk)</span></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Card Resumo Visual da Edição (tamanho amplo e legível abaixo da leitura rápida) -->
-      <figure class="hero-imagem-portal">
-        <img id="fechamento-hero-img" src="marketing_output/2026-12-23_negocios_x.png" alt="Síntese Diária do Mercado B3 — CafeRadar" width="1200" height="675" fetchpriority="high" loading="eager">
-      </figure>
-
-      <!-- Grid de Ações Blue Chips e Destaques -->
-      <div class="grid-duplo-mercado">
-
-        <!-- Blue Chips B3 -->
-        <div class="card-bloco-noticia">
-          <div class="bloco-cabecalho">
-            <span class="bloco-icone" aria-hidden="true">🇧🇷</span>
-            <h3>Ações Mais Negociadas na B3</h3>
-          </div>
-          <div class="tabela-container-responsiva">
-            <table class="tabela-portal">
-              <thead>
-                <tr>
-                  <th>Ativo</th>
-                  <th>Preço</th>
-                  <th>Dia</th>
-                  <th>Mês</th>
-                </tr>
-              </thead>
-              <tbody id="tabela-blue-chips">
-                <tr>
-                  <td><strong>PETR4</strong> <span style="font-size:0.75rem; color:#64748b;">Petrobras PN</span></td>
-                  <td>R$ 40,29</td>
-                  <td style="color:var(--baixa); font-weight:700;">▼ -0,86%</td>
-                  <td style="color:var(--alta);">+3,39%</td>
-                </tr>
-                <tr>
-                  <td><strong>VALE3</strong> <span style="font-size:0.75rem; color:#64748b;">Vale ON</span></td>
-                  <td>R$ 54,91</td>
-                  <td style="color:var(--alta); font-weight:700;">▲ +0,05%</td>
-                  <td style="color:var(--baixa);">-5,99%</td>
-                </tr>
-                <tr>
-                  <td><strong>ITUB4</strong> <span style="font-size:0.75rem; color:#64748b;">Itaú Unibanco PN</span></td>
-                  <td>R$ 38,98</td>
-                  <td style="color:var(--alta); font-weight:700;">▲ +0,67%</td>
-                  <td style="color:var(--baixa);">-1,85%</td>
-                </tr>
-                <tr>
-                  <td><strong>WEGE3</strong> <span style="font-size:0.75rem; color:#64748b;">WEG ON</span></td>
-                  <td>R$ 46,76</td>
-                  <td style="color:var(--baixa); font-weight:700;">▼ -0,06%</td>
-                  <td style="color:var(--baixa);">-6,14%</td>
-                </tr>
-                <tr>
-                  <td><strong>BBAS3</strong> <span style="font-size:0.75rem; color:#64748b;">Banco do Brasil ON</span></td>
-                  <td>R$ 14,57</td>
-                  <td style="color:var(--alta); font-weight:700;">▲ +0,14%</td>
-                  <td style="color:var(--alta);">+2,61%</td>
-                </tr>
-                <tr>
-                  <td><strong>BBDC4</strong> <span style="font-size:0.75rem; color:#64748b;">Bradesco PN</span></td>
-                  <td>R$ 14,11</td>
-                  <td style="color:var(--alta); font-weight:700;">▲ +0,43%</td>
-                  <td style="color:var(--alta);">+3,04%</td>
-                </tr>
-                <tr>
-                  <td><strong>B3SA3</strong> <span style="font-size:0.75rem; color:#64748b;">B3 ON</span></td>
-                  <td>R$ 15,33</td>
-                  <td style="color:var(--alta); font-weight:700;">▲ +0,00%</td>
-                  <td style="color:var(--alta);">+8,26%</td>
-                </tr>
-                <tr>
-                  <td><strong>PRIO3</strong> <span style="font-size:0.75rem; color:#64748b;">PRIO ON</span></td>
-                  <td>R$ 55,90</td>
-                  <td style="color:var(--baixa); font-weight:700;">▼ -1,39%</td>
-                  <td style="color:var(--baixa);">-3,98%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Altas e Baixas -->
-        <div class="card-bloco-noticia">
-          <div class="bloco-cabecalho">
-            <span class="bloco-icone" aria-hidden="true">📊</span>
-            <h3>Destaques do Pregão</h3>
-          </div>
-          <div class="grid-altas-baixas" id="destaques-altas-quedas">
-            <div class="coluna-altas">
-              <div class="titulo-coluna-destaque alta"><span>▲</span> Maiores Altas</div>
-              <div class="item-destaque-ranking">
-                <span class="ticker-tag">ITUB4</span>
-                <span class="cel-num" style="color:var(--alta);font-weight:700;">+0,67%</span>
-              </div>
-              <div class="item-destaque-ranking">
-                <span class="ticker-tag">BBDC4</span>
-                <span class="cel-num" style="color:var(--alta);font-weight:700;">+0,43%</span>
-              </div>
-            </div>
-            <div class="coluna-baixas">
-              <div class="titulo-coluna-destaque baixa"><span>▼</span> Maiores Quedas</div>
-              <div class="item-destaque-ranking">
-                <span class="ticker-tag">PRIO3</span>
-                <span class="cel-num" style="color:var(--baixa);font-weight:700;">-1,39%</span>
-              </div>
-              <div class="item-destaque-ranking">
-                <span class="ticker-tag">PETR4</span>
-                <span class="cel-num" style="color:var(--baixa);font-weight:700;">-0,86%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Comparação com o Dia Anterior -->
-      <section class="card-bloco-noticia comparacao-anterior">
-        <div class="bloco-cabecalho">
-          <span class="bloco-icone" aria-hidden="true">🔄</span>
-          <h3>O que mudou em relação ao pregão anterior</h3>
-        </div>
-        <div class="lista-bullets-noticia" id="comparacao-anterior">
-          <div class="bullet-item">
-            <span class="bullet-ponto">•</span>
-            <div>Primeira hora de negócios de quarta-feira registra a formação de preços após a abertura da B3.</div>
-          </div>
-          <div class="bullet-item">
-            <span class="bullet-ponto">•</span>
-            <div>Os alvos de curto prazo e posições ativas podem ser acompanhados na aba Swing Trade (+5%).</div>
-          </div>
-        </div>
-      </section>
-
-      </div><!-- fim conteudo-edicao-publicada -->
-
-      <!-- Container para Edicao Aguardando Horario -->
-      <div id="conteudo-edicao-aguardando" style="display:none;"></div>
-
-      <!-- Vitrine de Ferramentas Práticas, Planilhas & Estudos Quantitativos -->
-      <section class="secao-vitrine-monetizacao" aria-label="Ferramentas práticas e planilhas do CafeRadar">
-        <div class="secao-vitrine-cabecalho">
-          <div>
-            <span class="badge-produto-auto">FERRAMENTAS OFF-LINE &amp; AUTOSSERVIÇO</span>
-            <h3>Ferramentas Práticas, Planilhas &amp; Estudos Quantitativos</h3>
-            <p>Utilitários matemáticos e educativos prontos para download ou execução no navegador — sem cadastro e sem recomendação de ativos.</p>
-          </div>
-        </div>
-        <div class="vitrine-monetizacao-grid">
-          <article class="card-produto-quant">
-            <div>
-              <span class="badge-produto-auto verde">PLANILHA .XLSX · ZERO GIRO</span>
-              <h4 style="margin-top:8px;">Bússola de Aportes Pelo Fluxo &amp; Simulador 2038</h4>
-              <p>Calcula matematicamente onde distribuir seu aporte mensal novo sem girar carteira, inclui projeção real (Equação de Fisher) e controle mensal da isenção de R$ 20 mil na B3.</p>
-            </div>
-            <a href="carteira-ir.html#kit-ferramentas-pro" data-monetizacao-key="planilhaFluxoUrl" class="btn-produto-cta">Acessar Planilha .XLSX ↗</a>
-          </article>
-          <article class="card-produto-quant">
-            <div>
-              <span class="badge-produto-auto">GOOGLE COLAB · PYTHON</span>
-              <h4 style="margin-top:8px;">Laboratório Python de Backtest B3 (.ipynb)</h4>
-              <p>Código educativo para testar médias móveis, diferentes alvos (+3%, +5%, +8%) e stop loss sobre dados históricos públicos da B3 direto no navegador.</p>
-            </div>
-            <a href="carteira-ir.html#kit-ferramentas-pro" data-monetizacao-key="kitPythonColabUrl" class="btn-produto-cta">Abrir Laboratório Python ↗</a>
-          </article>
-          <article class="card-produto-quant">
-            <div>
-              <span class="badge-produto-auto">ORGANIZAÇÃO IRPF B3</span>
-              <h4 style="margin-top:8px;">App Carteira B3 &amp; Guia Prático de IRPF / DARF</h4>
-              <p>Apure preço médio local-first e consulte a tabela pronta de códigos de Bens e Direitos, compensação de perdas e emissão do DARF 6015 no SicalcWeb.</p>
-            </div>
-            <a href="carteira-ir.html#kit-ferramentas-pro" data-monetizacao-key="guiaIrpfB3Url" class="btn-produto-cta">Conhecer Ferramentas IRPF ↗</a>
-          </article>
-        </div>
-        <p class="nota-transparencia-afiliado">
-          <strong>Transparência &amp; Governança (CVM 19/2021 e 20/2021):</strong> Os materiais acima são softwares, planilhas matemáticas e guias educativos de organização pessoal, não configurando consultoria nem recomendação de compra ou venda de valores mobiliários.
-        </p>
-      </section>
-
-      <div class="card-cvm-aba">
-        <span class="cvm-icone" aria-hidden="true">⚖️</span>
-        <p><strong>Nota Informativa &amp; Governança (Resolução CVM nº 20/2021):</strong> O Fechamento Diário é uma compilação de caráter exclusivamente jornalístico e informativo de dados públicos de mercado. Não constitui recomendação, oferta ou consultoria de valores mobiliários.</p>
+      <h1 id="titulo-principal">Carteira IR — calcule preço médio, DARF e IR da B3 grátis</h1>
+      <p>
+        Feita para o investidor pessoa física que opera ações, FIIs e ETFs na B3 e quer organizar a apuração mensal sem depender de planilhas soltas nem enviar suas notas para servidores de terceiros. Importe os arquivos <code>.xlsx</code> oficiais de Negociação e Movimentação da B3 direto no navegador e acompanhe tudo com privacidade total.
+      </p>
+      <div class="hero-cta-wrap">
+        <a href="carteira-ir.html" class="btn-hero-ir">
+          <span>Abrir Carteira IR Grátis →</span>
+        </a>
+        <span class="hero-cta-nota">Sem cadastro · Sem senha · Funciona no PC e celular</span>
       </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- ABA 2: SWING TRADE B3 (Estudo Tático Quantitativo com Alvo de +5%)         -->
-    <!-- ========================================================================= -->
-    <section id="swingtrade" class="conteudo-tab" role="tabpanel" aria-labelledby="tab-btn-swingtrade">
-
-      <!-- Banner Didático de Swing Trade -->
-      <div class="banner-guia-alocacao" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);">
-        <div class="guia-icone" aria-hidden="true">⚡</div>
-        <div class="guia-texto">
-          <h3>Como funciona o Scanner de Swing Trade do Radar?</h3>
-          <p>
-            Um modelo quantitativo que monitora diariamente <strong>59 ações de alta liquidez da B3</strong> avaliando sinais estatísticos de reversão à média. O parâmetro de saída simulado é fixo e objetivo: <strong>alvo matemático de +5,0% por operação teórica</strong>, sem stop loss automático.
-          </p>
-        </div>
-      </div>
-
-      <!-- Barra de Frescor dos Dados do Swing Trade -->
-      <div id="st-frescor-container" class="barra-frescor-swing">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span id="st-frescor-icone" aria-hidden="true">📅</span>
-          <span id="st-frescor-texto">Scanner B3 sincronizado com dados do pregão oficial</span>
-        </div>
-        <span id="st-badge-frescor" class="badge-frescor">--</span>
-      </div>
-
-      <!-- Painel de Métricas do Motor de Swing -->
-      <div class="grid-metricas-swing">
-        <div class="card-metrica-swing">
-          <span class="rotulo-metrica">Universo de Ativos</span>
-          <span class="valor-metrica" id="st-universo">59 Ações</span>
-          <span class="sub-metrica">Empresas de alta liquidez na B3</span>
-        </div>
-        <div class="card-metrica-swing">
-          <span class="rotulo-metrica">Parâmetro de Alvo</span>
-          <span class="valor-metrica verde" id="st-alvo">+5,00%</span>
-          <span class="sub-metrica">Alvo técnico simulado por operação</span>
-        </div>
-        <div class="card-metrica-swing">
-          <span class="rotulo-metrica">Registro de Backtest (1 ano)</span>
-          <span class="valor-metrica destaque" id="st-assertividade" style="font-size:1.05rem; line-height:1.35;">154 encerradas no alvo · 19 em aberto (18 no vermelho)</span>
-          <span class="sub-metrica" id="st-abertas-detalhe" style="margin-top:6px; font-size:0.78rem; line-height:1.45;">Sem stop loss, toda operação encerrada fecha no alvo por construção; o risco está nas posições em aberto. Backtest histórico simulado, não é histórico de operações reais.</span>
-          <a href="historico-swing.html" target="_blank" rel="noopener" style="display:inline-block; margin-top:8px; font-size:0.75rem; color:var(--destaque); font-weight:700; text-decoration:underline;">Ver log completo das operações simuladas ↗</a></div>
-        <div class="card-metrica-swing">
-          <span class="rotulo-metrica">Prazo Mediano</span>
-          <span class="valor-metrica" id="st-tempo">11 pregões</span>
-          <span class="sub-metrica">Mediana nas encerradas (máx 210)</span>
-        </div>
-      </div>
-
-      <!-- Termômetro do Scanner Hoje -->
-      <div class="card-bloco-noticia">
-        <div class="bloco-cabecalho">
-          <span class="bloco-icone" aria-hidden="true">🎯</span>
-          <h3>Termômetro do Scanner no Pregão Atual</h3>
-        </div>
-        <div class="termometro-scanner" id="st-termometro">
-          <!-- Renderizado dinamicamente pelo JS -->
-        </div>
-      </div>
-
-      <!-- Lista de Ações Monitoradas no Radar -->
-      <div class="card-bloco-noticia">
-        <div class="bloco-cabecalho">
-          <span class="bloco-icone" aria-hidden="true">📋</span>
-          <h3>Monitor de Sinais Técnicos &amp; Posições Simuladas</h3>
-        </div>
-        <div class="scanner-filtros" role="search" aria-label="Buscar e filtrar ações do scanner">
-          <label for="scanner-busca">Buscar ticker, empresa ou setup</label>
-          <input id="scanner-busca" type="search" autocomplete="off" placeholder="Ex.: PETR4 ou reversão">
-          <label for="scanner-categoria">Situação</label>
-          <select id="scanner-categoria">
-            <option value="">Todas as situações</option>
-            <option value="OPORTUNIDADE">Oportunidades</option>
-            <option value="OBSERVAR">Em observação</option>
-            <option value="AGUARDAR">Aguardando gatilho</option>
-            <option value="DESFAVORAVEL">Desfavoráveis</option>
-          </select>
-          <label for="scanner-ordenar">Ordenar</label>
-          <select id="scanner-ordenar">
-            <option value="">Padrão</option>
-            <option value="ticker">Ativo (A-Z)</option>
-            <option value="var-desc">Maior variação</option>
-            <option value="var-asc">Menor variação</option>
-          </select>
-          <span id="scanner-contagem" aria-live="polite">Carregando ações…</span>
-        </div>
-        <div class="tabela-container-responsiva tabela-responsiva-wrapper">
-          <table class="tabela-portal">
-            <thead>
-              <tr>
-                <th>Ação</th>
-                <th>Setup Técnico</th>
-                <th>Preço Entrada</th>
-                <th>Alvo de Saída</th>
-                <th>Desempenho</th>
-                <th>Situação</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-swing-trade">
-              <!-- Renderizado dinamicamente pelo JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- CTA Laboratório Python de Backtest B3 -->
-      <section class="secao-vitrine-monetizacao" aria-label="Laboratório educativo de backtest em Python">
-        <div class="secao-vitrine-cabecalho" style="margin-bottom:12px;">
-          <div>
-            <span class="badge-produto-auto">CÓDIGO EDUCATIVO · GOOGLE COLAB (.IPYNB)</span>
-            <h3>Quer testar outros alvos (+3%, +8%), stop loss ou médias móveis por conta própria?</h3>
-            <p>Preparamos o notebook <strong>Laboratório Python de Backtest B3</strong> para rodar direto no Google Colab sem instalar nada, usando séries históricas públicas da B3 para estudo quantitativo autônomo.</p>
-          </div>
-          <a href="carteira-ir.html#kit-ferramentas-pro" data-monetizacao-key="kitPythonColabUrl" class="btn-produto-cta">Acessar Laboratório Backtest ↗</a>
-        </div>
-        <p class="nota-transparencia-afiliado" style="margin-top:0; padding-top:8px;">
-          Nota: Os botões <strong>📈 Gráfico ↗</strong> da tabela acima direcionam ao gráfico técnico no parceiro <strong>TradingView</strong> (link de afiliado). Para planos e ferramentas avançadas de análise gráfica profissional, <a href="https://br.tradingview.com/black-friday/?aff_id=1175068" data-monetizacao-key="tradingviewUrl" target="_blank" rel="noopener sponsored" style="color:#38bdf8; font-weight:700;">acesse a plataforma TradingView (publicidade / afiliado) ↗</a>. Ferramenta puramente educativa (CVM 19/2021 e 20/2021).
-        </p>
-      </section>
-
-      <!-- As 3 Regras de Ouro do Swing Trade -->
-      <section class="secao tradutores-humanos">
-        <h2>Os 3 Critérios do Modelo de Swing Trade</h2>
-        <div class="grid-cards-humanos" id="st-regras">
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: var(--alta);">
-              <h4>1. Universo de Liquidez Restrito</h4>
-            </div>
-            <p>O algoritmo monitora as 59 empresas com maior liquidez e representatividade na B3. Penny stocks ou empresas em recuperação judicial são sumariamente excluídas dos testes.</p>
-          </div>
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: var(--alta);">
-              <h4>2. Parâmetro Matemático de Alvo (+5%)</h4>
-            </div>
-            <p>Nos modelos de backtest, a posição teórica encerra-se automaticamente ao atingir a variação positiva pré-fixada de +5% sobre o preço de ativação do filtro.</p>
-          </div>
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: var(--alta);">
-              <h4>3. Filtro Restritivo de Tendência</h4>
-            </div>
-            <p>Ativos em tendência de baixa sem confirmação estatística de reversão à média são classificados como 'Desfavorável', inibindo novas entradas no modelo quantitativo.</p>
-          </div>
-        </div>
-      </section>
-
-      <div class="card-cvm-aba">
-        <span class="cvm-icone" aria-hidden="true">⚖️</span>
-        <p><strong>Aviso Regulatório de Renda Variável (Resolução CVM nº 20/2021):</strong> As operações e setups exibidos são simulações quantitativas algorítmicas com finalidade puramente educacional e de estudo. Não configuram 'calls' de compra/venda nem assessoria de investimentos. Rentabilidade passada não garante retornos futuros.</p>
+    <!-- ==================== RECURSOS ==================== -->
+    <section class="secao-home" aria-labelledby="titulo-recursos">
+      <h2 id="titulo-recursos" class="secao-home-titulo">O que a Carteira IR faz por você</h2>
+      <p class="secao-home-sub">
+        Tudo reunido para facilitar a rotina mensal de apuração e o preenchimento anual do Imposto de Renda sobre operações na B3.
+      </p>
+      <div class="grid-recursos">
+        <article class="card-recurso">
+          <span class="card-recurso-tag">Custo de Aquisição</span>
+          <h3>Preço médio</h3>
+          <p>Cálculo do custo médio ponderado por ativo, considerando compras, taxas operacionais informadas e eventos societários básicos como desdobramentos e grupamentos.</p>
+        </article>
+        <article class="card-recurso">
+          <span class="card-recurso-tag">Mensal por Classe</span>
+          <h3>Apuração mensal</h3>
+          <p>Separação entre swing trade e day trade em ações (com a regra da isenção de R$ 20.000/mês em vendas à vista), FIIs (20%) e ETFs (15%).</p>
+        </article>
+        <article class="card-recurso">
+          <span class="card-recurso-tag">Código 6015</span>
+          <h3>DARF 6015</h3>
+          <p>Estimativa mensal do imposto devido com controle do IRRF retido na fonte e da regra de acúmulo para valores inferiores a R$ 10,00.</p>
+        </article>
+        <article class="card-recurso">
+          <span class="card-recurso-tag">Saldos Negativos</span>
+          <h3>Compensação de perdas</h3>
+          <p>Controle de prejuízos acumulados respeitando a separação entre operações comuns, day trade e fundos imobiliários (FIIs).</p>
+        </article>
+        <article class="card-recurso">
+          <span class="card-recurso-tag">Apoio ao IRPF</span>
+          <h3>Códigos de Bens e Direitos</h3>
+          <p>Organização da posição consolidada em 31/12 e apoio aos códigos e campos da ficha de Bens e Direitos para a declaração anual.</p>
+        </article>
+        <article class="card-recurso">
+          <span class="card-recurso-tag">Privacidade Total</span>
+          <h3>Local-first, sem cadastro</h3>
+          <p>Seus dados ficam salvos localmente no seu próprio navegador (IndexedDB), sem envio a servidores e com opção de backup criptografado (AES-256-GCM).</p>
+        </article>
       </div>
     </section>
 
-    <!-- ========================================================================= -->
-    <!-- ABA 3: RADAR LONGO PRAZO (A Bússola Quantitativa de Aportes Patrimoniais)  -->
-    <!-- ========================================================================= -->
-    <section id="alocacao" class="conteudo-tab" role="tabpanel" aria-labelledby="tab-btn-alocacao">
+    <!-- ==================== ARTIGOS E CALCULADORA ==================== -->
+    <section class="secao-home" aria-labelledby="titulo-guias">
+      <h2 id="titulo-guias" class="secao-home-titulo">Guias práticos e calculadora</h2>
+      <p class="secao-home-sub">
+        Comece pelo guia completo de Imposto de Renda no Swing Trade ou explore os demais artigos educativos do CafeRadar.
+      </p>
 
-      <!-- Banner explicativo: Como usar a bússola -->
-      <div class="banner-guia-alocacao">
-        <div class="guia-icone" aria-hidden="true">🧭</div>
-        <div class="guia-texto">
-          <h3>Como funciona o estudo quantitativo de alocação?</h3>
-          <p>
-            <strong>Modelo puramente matemático e não prescritivo.</strong> O Radar funciona como uma modelagem quantitativa macroeconômica concebida para avaliar a assimetria estatística e o prêmio de risco relativo entre as principais classes de ativos brasileiros e globais, sem exigir o giro de posições prévias nem configurar consultoria financeira.
-          </p>
+      <a href="artigos/imposto-de-renda-swing-trade-b3.html" class="artigo-destaque-ir">
+        <div>
+          <span class="destaque-badge">Guia em Destaque · Tributação B3</span>
+          <h3>Imposto de Renda no Swing Trade B3: Isenção de R$ 20 mil, DARF e Prejuízos</h3>
+          <p>Guia prático sobre a regra de isenção mensal, cálculo de preço médio, emissão do DARF 6015 e compensação de prejuízos acumulados.</p>
         </div>
-      </div>
+        <span class="artigo-destaque-cta">Ler guia completo →</span>
+      </a>
 
-      <!-- Banner de Demonstração / Dados Históricos do Motor -->
-      <div class="banner-demo">
-        <strong>RELATÓRIO OFICIAL DO RADAR — MOTOR PYTHON v0.3.0</strong>
-      </div>
-
-      <!-- Metadados da Execução Oficial -->
-      <section class="secao execucao">
-        <h2>Situação da Execução do Motor</h2>
-        <div class="grid-execucao">
-          <div class="campo-execucao">
-            <span class="rotulo">Data de referência do cálculo</span>
-            <span class="valor" id="data-referencia">Carregando…</span>
-          </div>
-          <div class="campo-execucao">
-            <span class="rotulo">Status de validação governada</span>
-            <span class="valor badge-estado" id="estado-execucao">Carregando…</span>
-          </div>
-        </div>
-        <p class="aviso-execucao" id="aviso-demo">Carregando dados do motor… Se esta mensagem persistir, atualize a página.</p>
-      </section>
-
-      <!-- Alocação Patrimonial -->
-      <section class="secao alocacao">
-        <h2>Estudo Teórico de Alocação Macroeconômica do Modelo</h2>
-        <div class="grid-alocacao">
-          <div id="grafico-pizza" class="area-grafico"></div>
-          <div id="lista-alocacao" class="lista-cards"></div>
-        </div>
-        <p class="nota-rodape">Percentuais conceituais derivados automaticamente pelas regras quantitativas do modelo em Python. Não constitui carteira recomendada.</p>
-      </section>
-
-      <!-- Tradução Humana dos Ativos (Cards Educativos) -->
-      <section class="secao tradutores-humanos">
-        <h2>Papel Conceitual de Cada Classe de Ativo no Modelo</h2>
-        <div class="grid-cards-humanos" id="cards-papel-ativos">
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: #1f77b4;">
-              <span class="humano-icone" aria-hidden="true">🏛️</span>
-              <h4>Tesouro IPCA+ <span id="card-ano-ipca">2040</span> <span id="card-perc-ipca"></span> — Âncora de Juro Real</h4>
-            </div>
-            <p id="card-desc-ipca">Quando a taxa real supera o limiar parametrizado (6,50% a.a. acima da inflação) sem alerta de estresse soberano ativo, o modelo prioriza títulos públicos indexados ao IPCA com risco soberano do Tesouro Nacional.</p>
-          </div>
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: #2ca02c;">
-              <span class="humano-icone" aria-hidden="true">🌐</span>
-              <h4>IVVB11 <span id="card-perc-ivvb"></span> — Exposição Global em Moeda Forte</h4>
-            </div>
-            <p id="card-desc-ivvb">Replica o índice S&amp;P 500 em reais. Cumpre o papel de diversificação geográfica e cambial em relação ao risco macroeconômico doméstico, condicionado ao filtro de tendência do câmbio PTAX.</p>
-          </div>
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: #d62728;">
-              <span class="humano-icone" aria-hidden="true">🛡️</span>
-              <h4>BOVA11 <span id="card-perc-bova"></span> — Renda Variável Doméstica</h4>
-            </div>
-            <p id="card-desc-bova">A fatia de bolsa brasileira passa por filtros de prêmio de risco (ERP), tendência (SMA200) e risco fiscal/soberano. Quando esses critérios não são atendidos, o modelo aplica veto técnico (0%).</p>
-          </div>
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: #ff7f0e;">
-              <span class="humano-icone" aria-hidden="true">⚡</span>
-              <h4>Bitcoin <span id="card-perc-btc"></span> — Assimetria Digital Limitada</h4>
-            </div>
-            <p id="card-desc-btc">Fatia conceitual limitada ao teto máximo de 10% do estudo teórico, condicionada aos filtros de drawdown e tendência definidos nas regras do motor.</p>
-          </div>
-          <div class="card-humano">
-            <div class="card-humano-header" style="border-left-color: #7f7f7f;">
-              <span class="humano-icone" aria-hidden="true">💼</span>
-              <h4>Caixa Tático &amp; Residual <span id="card-perc-caixa"></span> — Reserva de Liquidez</h4>
-            </div>
-            <p id="card-desc-caixa">Absorve recursos quando há alertas de estresse ou vetos em classes de risco, preservando liquidez imediata em pós-fixado soberano.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Planilha Mestra de Aporte pelo Fluxo & Ferramentas Globais -->
-      <section class="secao-vitrine-monetizacao" aria-label="Planilha Bússola de Aportes e Recursos de Estudo">
-        <div class="secao-vitrine-cabecalho">
+      <div class="grid-artigos-home">
+        <a href="artigos/alocacao-longo-prazo-tesouro-ipca-2038.html" class="card-artigo-home">
           <div>
-            <span class="badge-produto-auto verde">FERRAMENTA DE ORGANIZAÇÃO PATRIMONIAL</span>
-            <h3>Planilha Mestra: Bússola de Aportes Pelo Fluxo (.XLSX)</h3>
-            <p>Aplique a lógica matemática de aporte marginal na prática: informe seus saldos atuais e o aporte do mês para calcular a distribuição proporcional sem girar posições existentes.</p>
+            <h3>Alocação de Longo Prazo e a Paridade com o Tesouro IPCA+ 2038</h3>
+            <p>Como a marcação a mercado do título IPCA+ 2038 serve como referencial de custo de oportunidade e balizador de risco patrimonial.</p>
           </div>
-          <a href="carteira-ir.html#kit-ferramentas-pro" data-monetizacao-key="planilhaFluxoUrl" class="btn-produto-cta">Ver Planilha Bússola .XLSX ↗</a>
-        </div>
-        <div class="vitrine-monetizacao-grid">
-          <div class="card-produto-quant">
-            <div>
-              <span class="badge-produto-auto">EXPOSIÇÃO EM MOEDA FORTE</span>
-              <h4 style="margin-top:8px;">Infraestrutura de Câmbio &amp; Conta Global</h4>
-              <p>Compare custos de remessa, IOF e estruturas reguladas para estudar diversificação internacional e renda fixa em dólar.</p>
-            </div>
-            <a href="calculadora-rendimento.html#ferramentas-patrimonio" data-monetizacao-key="parceiroDolarGlobalUrl" class="btn-produto-cta secundario">Ver Recursos Globais (Parceiro) ↗</a>
-          </div>
-          <div class="card-produto-quant">
-            <div>
-              <span class="badge-produto-auto">CUSTÓDIA CRIPTO</span>
-              <h4 style="margin-top:8px;">Custódia &amp; Liquidez em Bitcoin</h4>
-              <p>Conheça boas práticas de autocustódia, taxas de negociação e plataformas reguladas para estudo da fatia de assimetria.</p>
-            </div>
-            <a href="calculadora-rendimento.html#ferramentas-patrimonio" data-monetizacao-key="parceiroCriptoUrl" class="btn-produto-cta secundario">Ver Guia Cripto (Parceiro) ↗</a>
-          </div>
-        </div>
-        <p class="nota-transparencia-afiliado">
-          Aviso de Transparência: Alguns links externos desta seção podem gerar comissão de afiliado/parceiro sem custo adicional ao leitor. Conteúdo estritamente informativo (CVM nº 19/2021 e nº 20/2021).
-        </p>
-      </section>
-
-      <!-- Alertas de Risco do Sistema -->
-      <section class="secao alertas">
-        <h2>Monitor de Estresse &amp; Ruptura de Mercado</h2>
-        <div id="lista-alertas" class="grid-alertas"></div>
-      </section>
-
-      <!-- Indicadores Macroeconômicos -->
-      <section class="secao indicadores">
-        <h2>Indicadores Macroeconômicos Auditados</h2>
-        <div id="legenda-estados" class="legenda-estados"></div>
-        <div class="tabela-container-responsiva">
-          <table class="tabela-indicadores">
-            <thead>
-              <tr>
-                <th>Indicador</th>
-                <th>Valor de Mercado</th>
-                <th>Métrica / Limiar</th>
-                <th>Fonte Oficial</th>
-                <th>Atualização</th>
-                <th>Estado de Auditoria</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-indicadores"></tbody>
-          </table>
-        </div>
-        <p style="font-size:0.8rem; color:var(--texto-secundario); margin-top:10px; line-height:1.5;">
-          <strong>Nota sobre referenciais:</strong> O motor de Longo Prazo utiliza o <strong>Dólar PTAX Venda</strong> oficial do Banco Central (média de 4 janelas diárias) e o fechamento oficial do <strong>Ibovespa (Ipeadata/B3)</strong> — que podem diferir pontualmente do <em>Dólar Comercial à vista</em> e das cotações de fechamento da edição diária exibidos na fita superior.
-        </p>
-      </section>
-
-      <!-- Justificativas e Avisos do Motor -->
-      <section class="secao justificativas">
-        <h2>Racional Técnico Homologado pelo Motor</h2>
-        <div id="lista-justificativas" class="lista-justificativas"></div>
-        <div id="lista-avisos"></div>
-      </section>
-
-      <!-- Histórico de Execuções -->
-      <section class="secao historico">
-        <h2>Última Execução Auditada do Sistema</h2>
-        <div class="tabela-container-responsiva">
-          <table class="tabela-historico">
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Status</th>
-                <th>Classificação</th>
-              </tr>
-            </thead>
-            <tbody id="lista-historico"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <div class="card-cvm-aba">
-        <span class="cvm-icone" aria-hidden="true">⚖️</span>
-        <p><strong>Bússola Quantitativa Teórica (Resolução CVM nº 20/2021):</strong> Os percentuais de alocação são derivados de algoritmos matemáticos e modelagem teórica para fins de pesquisa e suporte à decisão. Cada investidor deve respeitar seu perfil de risco e objetivos individuais.</p>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- ABA: SIMULADOR DE RENDA FIXA (FERRAMENTA DE TRÁFEGO ORGÂNICO ETERNO)       -->
-    <!-- ========================================================================= -->
-    <section id="simulador" class="conteudo-tab" role="tabpanel" aria-labelledby="tab-btn-simulador">
-      <div class="card-bloco-noticia secao-calculadora" style="border: 2px solid var(--destaque-suave); margin-bottom: 24px; padding: 32px 28px;">
-        <div class="bloco-cabecalho" style="border-bottom: 1px solid var(--borda); padding-bottom: 16px; margin-bottom: 24px;">
-          <span class="bloco-icone" style="background: var(--destaque-suave); color: var(--destaque); width: 48px; height: 48px; font-size: 1.5rem;" aria-hidden="true">🧮</span>
+          <span class="ler-link">Ler artigo →</span>
+        </a>
+        <a href="artigos/swing-trade-quantitativo-vs-day-trade.html" class="card-artigo-home">
           <div>
-            <h2 style="font-size: 1.45rem; color: var(--primaria); margin-bottom: 6px; font-weight: 800;">Quanto Rendem R$ 5.000 em 12 Meses na Renda Fixa?</h2>
-            <p style="font-size: 0.95rem; color: var(--texto-secundario); margin: 0; line-height: 1.6;">
-              Comparativo de referência com as taxas vigentes do Banco Central (Selic 13,65% + 0,05%, CDI 13,55% e Poupança 6,17%) já com dedução oficial de Imposto de Renda (IR):
-            </p>
+            <h3>Swing Trade Quantitativo vs Day Trade: Por que Eliminar o Viés Emocional</h3>
+            <p>A diferença prática entre operar setups mecânicos baseados em backtests na B3 e especular no ruído intradia.</p>
           </div>
-        </div>
-
-        <!-- 3 Cards Comparativos de Referência -->
-        <div class="grid-calc-resultados" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 24px 0;">
-          <!-- Card Poupança -->
-          <div class="card-resultado-calc" style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 20px; text-align: center;">
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--texto-secundario); text-transform: uppercase;">Poupança Tradicional</span>
-            <div id="sim-rf-poup-total" style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.308,50</div>
-            <div style="font-size: 0.88rem; color: #64748b;">Rendimento: <strong id="sim-rf-poup-lucro" style="color: var(--primaria);">+R$ 308,50</strong></div>
-            <span style="display: inline-block; background: #e2e8f0; color: #475569; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Isento de IR</span>
-          </div>
-
-          <!-- Card CDB 100% CDI -->
-          <div class="card-resultado-calc" style="background: #f8fafc; border: 1px solid var(--borda); border-radius: var(--raio-md); padding: 20px; text-align: center;">
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--texto-secundario); text-transform: uppercase;">CDB 100% do CDI</span>
-            <div id="sim-rf-cdi-total" style="font-size: 1.6rem; font-weight: 800; color: var(--primaria); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.558,94</div>
-            <div style="font-size: 0.88rem; color: #64748b;">Líquido após IR (17,5%): <strong id="sim-rf-cdi-lucro" style="color: var(--verde);">+R$ 558,94</strong></div>
-            <span style="display: inline-block; background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Garantia FGC (até R$ 250 mil)</span>
-          </div>
-
-          <!-- Card Tesouro Selic -->
-          <div class="card-resultado-calc destaque-vencedor" style="background: #eff6ff; border: 2px solid var(--destaque); border-radius: var(--raio-md); padding: 20px; text-align: center; position: relative;">
-            <div style="position: absolute; top: -10px; right: 12px; background: var(--destaque); color: white; font-size: 0.72rem; font-weight: 800; padding: 2px 10px; border-radius: 9999px; text-transform: uppercase;">Risco Soberano</div>
-            <span style="font-size: 0.85rem; font-weight: 700; color: var(--destaque); text-transform: uppercase;">Tesouro Selic Oficial</span>
-            <div id="sim-rf-selic-total" style="font-size: 1.6rem; font-weight: 800; color: var(--destaque); font-family: var(--fonte-mono); margin: 8px 0;">R$ 5.565,13</div>
-            <div style="font-size: 0.88rem; color: #64748b;">Líquido após IR (17,5%): <strong id="sim-rf-selic-lucro" style="color: var(--destaque);">+R$ 565,13</strong></div>
-            <span style="display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 9999px; margin-top: 10px;">Garantia do Tesouro Nacional</span>
-          </div>
-        </div>
-
-        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--raio-md); padding: 14px 18px; margin-bottom: 24px;">
-          <p style="margin: 0; font-size: 0.95rem; color: #065f46; line-height: 1.5;">
-            💡 O <strong>Tesouro Selic</strong> entrega <strong id="sim-rf-diff">R$ 256,63 a mais de rendimento líquido</strong> que a poupança tradicional nesta simulação anual (prazo de 365 dias, alíquota de IR 17,5%; taxas de referência base nov/2026), contando com a máxima segurança jurídica do país.
-          </p>
-        </div>
-
-        <!-- CTA Principal para a Calculadora Completa -->
-        <div style="text-align: center; padding-top: 12px;">
-          <a href="calculadora-rendimento.html" class="btn-tab ativa" style="display: inline-block; text-decoration: none; padding: 14px 32px; font-weight: 800; font-size: 1.05rem; border-radius: 9999px; box-shadow: 0 4px 14px rgba(37,99,235,0.25);">
-            Personalizar Valor, Prazo e Tabela Regressiva de IR na Calculadora Completa ↗
-          </a>
-        </div>
-      </div>
-    </section>
-    <!-- ========================================================================= -->
-    <!-- ABA 4: COMO USAR & FILOSOFIA DE INVESTIMENTO                              -->
-    <!-- ========================================================================= -->
-    <section class="container" style="margin: 36px auto 48px;">
-      <div class="card-bloco-noticia" style="padding: 28px; border: 1px solid var(--borda);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+          <span class="ler-link">Ler artigo →</span>
+        </a>
+        <a href="artigos/protecao-cambial-dolarizacao-carteira.html" class="card-artigo-home">
           <div>
-            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--destaque); letter-spacing:0.05em;">Educação Financeira &amp; Pesquisa</span>
-            <h2 style="margin:4px 0 0; font-size:1.4rem; color:var(--primaria);">Artigos &amp; Guias Quantitativos</h2>
+            <h3>Dolarização Estratégica: O Papel da PTAX na Proteção de Ativos Locais</h3>
+            <p>Como a dinâmica cambial e a taxa PTAX do Banco Central atuam como amortecedores contra choques fiscais e inflacionários.</p>
           </div>
-          <a href="artigos/" style="color:var(--destaque); font-weight:700; text-decoration:none; font-size:0.92rem;">Ver todos os guias →</a>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
-          <a href="artigos/alocacao-longo-prazo-tesouro-ipca-2038.html" style="text-decoration:none; color:inherit; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:16px; display:block;">
-            <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Alocação Longo Prazo &amp; Horizonte 2038 (IPCA+ 2040)</strong>
-            <span style="font-size:0.85rem; color:var(--texto-secundario); line-height:1.5; display:block;">Como o juro real soberano (benchmark vigente: Tesouro IPCA+ 2040) baliza o custo de oportunidade do horizonte 2038.</span>
-          </a>
-          <a href="artigos/swing-trade-quantitativo-vs-day-trade.html" style="text-decoration:none; color:inherit; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:16px; display:block;">
-            <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Swing Trade Quantitativo vs Day Trade</strong>
-            <span style="font-size:0.85rem; color:var(--texto-secundario); line-height:1.5; display:block;">Por que operar regras estatísticas no gráfico diário supera o ruído intradia.</span>
-          </a>
-          <a href="artigos/protecao-cambial-dolarizacao-carteira.html" style="text-decoration:none; color:inherit; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:16px; display:block;">
-            <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Dolarização &amp; Papel da PTAX</strong>
-            <span style="font-size:0.85rem; color:var(--texto-secundario); line-height:1.5; display:block;">Como a exposição cambial amortece choques fiscais e crises locais.</span>
-          </a>
-          <a href="artigos/imposto-de-renda-swing-trade-b3.html" style="text-decoration:none; color:inherit; background:#f8fafc; border:1px solid var(--borda); border-radius:var(--raio-md); padding:16px; display:block;">
-            <strong style="color:var(--primaria); display:block; margin-bottom:6px; font-size:0.98rem;">Imposto de Renda no Swing Trade</strong>
-            <span style="font-size:0.85rem; color:var(--texto-secundario); line-height:1.5; display:block;">Regras de isenção de R$ 20 mil, DARF, compensação de prejuízos e B3.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="metodologia" class="conteudo-tab" role="tabpanel" aria-labelledby="tab-btn-metodologia">
-
-      <div class="card-bloco-noticia filosofia-container">
-        <h2>A Filosofia por Trás do CafeRadar</h2>
-        <p class="lead-filosofia">
-          A maioria dos investidores perde dinheiro tentando adivinhar para onde a bolsa vai amanhã. O CafeRadar nasceu para eliminar a ansiedade e substituir o "achismo" por regras sistemáticas, frias e disciplinadas tanto nos estudos curtos de Swing Trade quanto na alocação de Longo Prazo.
-        </p>
-
-        <div class="grid-pilares-filosofia">
-          <div class="pilar-card">
-            <div class="pilar-numero">01</div>
-            <h4>Longo Prazo: O Poder dos Juros Compostos</h4>
-            <p>Construir patrimônio exige tempo e paciência. Em títulos atrelados à inflação e ETFs globais, o tempo e os lucros das maiores empresas do mundo oferecem proteção conceitual contra choques macroeconômicos e inflacionários.</p>
+          <span class="ler-link">Ler artigo →</span>
+        </a>
+        <a href="artigos/medias-moveis-sma-21-200-b3.html" class="card-artigo-home">
+          <div>
+            <h3>Como Interpretar as Médias Móveis SMA 21 e SMA 200 nas Blue Chips da B3</h3>
+            <p>Uso das médias simples de 21 e 200 períodos para filtrar tendências institucionais e detectar exaustão de movimentos.</p>
           </div>
-          <div class="pilar-card">
-            <div class="pilar-numero">02</div>
-            <h4>Fluxo, Não Estoque (Zero Giro)</h4>
-            <p>O modelo matemático prioriza a alocação conceitual de novos fluxos, sem pressupor a alienação de posições prévias ou fricção tributária decorrente de giro de carteira.</p>
+          <span class="ler-link">Ler artigo →</span>
+        </a>
+        <a href="artigos/gerenciamento-risco-relacao-retorno-risco.html" class="card-artigo-home">
+          <div>
+            <h3>Gerenciamento de Risco e Assimetria Matemática: A Relação Retorno/Risco</h3>
+            <p>Por que a taxa de acerto por si só não garante resultado e como controlar o rebaixamento de capital (drawdown).</p>
           </div>
-          <div class="pilar-card">
-            <div class="pilar-numero">03</div>
-            <h4>Swing Trade: Estudos Táticos com Alvo Objetivo</h4>
-            <p>Para estudos táticos de curto prazo, o scanner monitora as 59 ações de maior liquidez da B3 simulando reversão à média com alvo matemático parametrizado em +5%.</p>
-          </div>
-          <div class="pilar-card">
-            <div class="pilar-numero">04</div>
-            <h4>Independência Matemática e Zero Emoção</h4>
-            <p>Nenhum dado ou estudo do CafeRadar decorre de palpites discricionários. Todos os resultados são apurados por modelos quantitativos algorítmicos sobre dados públicos de preços, médias móveis e indicadores oficiais do mercado.</p>
-          </div>
-        </div>
-
-        <div class="passo-a-passo-aporte">
-          <h3>Como acompanhar os estudos quantitativos:</h3>
-          <ol>
-            <li><strong>Fechamento Diário:</strong> Acompanhe a síntese informativa do pregão com cotações consolidadas e fatos econômicos do dia.</li>
-            <li><strong>Filtro de Swing Trade:</strong> Monitore o comportamento estatístico das 59 ações sob os critérios de reversão à média e volatilidade.</li>
-            <li><strong>Estudo de Longo Prazo:</strong> Avalie a dinâmica matemática de ponderação entre juros reais, moeda forte e ativos de assimetria.</li>
-          </ol>
-        </div>
-
-        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--borda);">
-          <h3 style="font-size: 1.18rem; color: var(--primaria); font-weight: 800; margin-bottom: 12px;">Arquitetura Técnica dos Três Módulos do Portal</h3>
-          <p style="font-size: 0.94rem; color: var(--texto-secundario); line-height: 1.68; margin-bottom: 12px;">
-            <strong>1. Síntese de Pregão B3 (3 Janelas Diárias):</strong> O pipeline editorial coleta dados públicos oficiais em três momentos-chave do ciclo de liquidez brasileiro — <em>Café Matinal (08h00)</em>, refletindo os contratos futuros de Nova York (S&amp;P 500 ES=F), câmbio e petróleo Brent antes da abertura; <em>Abertura B3 (10h30)</em>, capturando a formação inicial de preços das 8 principais blue chips; e <em>Fechamento (18h15)</em>, consolidando o encerramento oficial do Ibovespa e do dólar comercial PTAX.
-          </p>
-          <p style="font-size: 0.94rem; color: var(--texto-secundario); line-height: 1.68; margin-bottom: 12px;">
-            <strong>2. Scanner de Reversão à Média em 59 Blue Chips:</strong> O módulo tático avalia exclusivamente ativos de elevada negociabilidade e governança na B3 utilizando médias móveis (SMA21) e filtros de tendência para classificar cada papel em estados objetivos (<em>Oportunidade</em>, <em>Observar</em>, <em>Aguardar</em> ou <em>Desfavorável</em>). O backtest histórico público (173 operações simuladas entre outubro de 2025 e outubro de 2026) mantém transparência integral ao expor inclusive as 19 posições que permanecem em aberto sem stop loss e seu respectivo rebaixamento a mercado.
-          </p>
-          <p style="font-size: 0.94rem; color: var(--texto-secundario); line-height: 1.68; margin: 0;">
-            <strong>3. Modelo Macroeconômico de Juro Real e Prêmio de Risco (ERP):</strong> No horizonte patrimonial de longo prazo, o motor em Python calcula o diferencial de rentabilidade esperada da bolsa brasileira sobre a taxa real dos títulos públicos indexados à inflação (Tesouro IPCA+ 2040), cruzando a relação Preço/Lucro (P/L) do Ibovespa com o custo de oportunidade soberano, a tendência do Ibovespa frente à SMA200 e indicadores de estresse fiscal/soberano (curva de juros DI e CDS Brasil 5 anos). Todas as decisões do algoritmo obedecem ao princípio <em>fail-closed</em>, bloqueando conclusões caso qualquer série oficial esteja ausente ou defasada.
-          </p>
-        </div>
-
-        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--borda);">
-          <h3 style="font-size: 1.18rem; color: var(--primaria); font-weight: 800; margin-bottom: 10px;">📚 Biblioteca Quantitativa &amp; Leituras de Referência</h3>
-          <p style="font-size: 0.92rem; color: var(--texto-secundario); line-height: 1.6; margin-bottom: 14px;">
-            Obras clássicas sobre disciplina estatística, gestão de risco, finanças quantitativas e programação em Python que fundamentam a abordagem metodológica do portal:
-          </p>
-          <div class="grid-cards-humanos">
-            <div class="card-humano">
-              <div class="card-humano-header" style="border-left-color: var(--destaque);">
-                <h4>O Investidor Inteligente (Benjamin Graham)</h4>
-              </div>
-              <p style="margin-bottom:10px;">Referência clássica sobre margem de segurança, disciplina de longo prazo e separação entre preço e valor.</p>
-              <a href="https://www.amazon.com.br/s?k=o+investidor+inteligente+benjamin+graham" data-monetizacao-key="livroInvestidorInteligenteUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar na Amazon (link de afiliado) ↗</a>
-            </div>
-            <div class="card-humano">
-              <div class="card-humano-header" style="border-left-color: var(--destaque);">
-                <h4>Iludidos pelo Acaso (Nassim Taleb)</h4>
-              </div>
-              <p style="margin-bottom:10px;">Estudo essencial sobre aleatoriedade, viés de sobrevivência e erros estatísticos em séries financeiras.</p>
-              <a href="https://www.amazon.com.br/s?k=iludidos+pelo+acaso+nassim+taleb" data-monetizacao-key="livroIludidosPeloAcasoUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar na Amazon (link de afiliado) ↗</a>
-            </div>
-            <div class="card-humano">
-              <div class="card-humano-header" style="border-left-color: var(--destaque);">
-                <h4>Python para Finanças</h4>
-              </div>
-              <p style="margin-bottom:10px;">Base técnica para análise de séries temporais, backtests reprodutíveis e automação de dados com pandas.</p>
-              <a href="https://www.amazon.com.br/s?k=python+para+financas" data-monetizacao-key="livroPythonFinancasUrl" target="_blank" rel="noopener sponsored" style="font-size:0.84rem; font-weight:700; color:var(--destaque); text-decoration:none;">Consultar na Amazon (link de afiliado) ↗</a>
-            </div>
-          </div>
-          <p class="nota-transparencia-afiliado claro">
-            Nota de transparência: Como participante de programas de associados, o CafeRadar pode receber pequena comissão em compras elegíveis por esses links, sem alteração no preço final.
-          </p>
-        </div>
+          <span class="ler-link">Ler artigo →</span>
+        </a>
       </div>
 
+      <p style="margin: 0 0 24px; font-size: 0.92rem;">
+        <a href="artigos/" style="color: var(--destaque); font-weight: 700; text-decoration: none;">Ver todos os artigos →</a>
+      </p>
+
+      <div class="banner-calculadora">
+        <div>
+          <h3>Calculadora de Rendimento: Poupança vs CDB vs Tesouro Selic</h3>
+          <p>Simule o rendimento líquido considerando a alíquota regressiva oficial de IR para diferentes valores e prazos.</p>
+        </div>
+        <a href="calculadora-rendimento.html" class="btn-calc-home">Abrir Calculadora →</a>
+      </div>
     </section>
 
   </main>
 
-  <!-- ==================== RODAPÉ INSTITUCIONAL (ADSENSE & CVM COMPLIANCE) ==================== -->
+  <!-- ==================== RODAPÉ ==================== -->
   <footer class="rodape-portal">
     <div class="container container-rodape">
       <div class="rodape-colunas">
         <div class="col-institucional">
           <div class="logo-rodape">CAFERADAR</div>
           <p class="desc-rodape">
-            Plataforma independente de inteligência de mercado, síntese de pregão diário, scanner tático de Swing Trade e modelagem quantitativa de alocação patrimonial de longo prazo.
+            Ferramenta gratuita e local-first de apoio ao controle de carteira, preço médio e apuração de Imposto de Renda na B3, além de guias e simuladores educativos.
           </p>
         </div>
         <div class="col-links">
-          <h4>Navegação</h4>
+          <h4>Ferramentas &amp; Guias</h4>
           <ul>
-            <li><a href="#fechamento">Fechamento Diário</a></li>
-            <li><a href="#swingtrade">Swing Trade B3 (+5%)</a></li>
-            <li><a href="#alocacao">Radar Longo Prazo</a></li>
-            <li><a href="artigos/">Artigos & Guias Educativos</a></li>
-            <li><a href="calculadora-rendimento.html">Calculadora de Renda</a></li>
-            <li><a href="carteira-ir.html">Carteira &amp; IR (Beta)</a></li>
-            <li><a href="edicoes/">Acervo de Edições</a></li>
-            <li><a href="#metodologia">Como Usar o Portal</a></li>
+            <li><a href="carteira-ir.html">Carteira IR (Grátis)</a></li>
+            <li><a href="calculadora-rendimento.html">Calculadora de Rendimento</a></li>
+            <li><a href="artigos/">Artigos &amp; Guias</a></li>
+            <li><a href="artigos/imposto-de-renda-swing-trade-b3.html">Guia de IR no Swing Trade</a></li>
           </ul>
         </div>
         <div class="col-links">
           <h4>Institucional &amp; Legal</h4>
           <ul>
-            <li><a href="sobre.html">Sobre &amp; Metodologia</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
             <li><a href="contato.html">Contato</a></li>
             <li><a href="termos.html">Termos de Uso</a></li>
             <li><a href="privacy.html">Política de Privacidade</a></li>
             <li><button type="button" id="link-gerenciar-cookies" class="link-gerenciar-cookies" style="background:none;border:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;">Gerenciar cookies</button></li>
-            <li><a href="rules.html" target="_blank" rel="noopener">Regras Oficiais do Motor</a></li>
+            <li><a href="rules.html">Regras Oficiais</a></li>
           </ul>
         </div>
         <div class="col-links">
           <h4>Fontes Oficiais</h4>
           <ul>
-            <li>Banco Central (PTAX)</li>
-            <li>Tesouro Nacional</li>
-            <li>B3 / Ipeadata (Ibovespa)</li>
-            <li>Binance API (Bitcoin)</li>
+            <li><a href="https://www.gov.br/receitafederal" target="_blank" rel="noopener">Receita Federal</a></li>
+            <li><a href="https://www.b3.com.br" target="_blank" rel="noopener">B3 Oficial</a></li>
+            <li><a href="https://www.bcb.gov.br" target="_blank" rel="noopener">Banco Central (PTAX)</a></li>
+            <li><a href="https://www.tesourodireto.com.br" target="_blank" rel="noopener">Tesouro Nacional</a></li>
           </ul>
         </div>
       </div>
@@ -1136,69 +577,14 @@
       <div class="disclaimer-cvm">
         <strong>AVISO LEGAL &amp; GOVERNANÇA REGULATÓRIA (RESOLUÇÕES CVM Nº 19/2021 E Nº 20/2021):</strong>
         <p>
-          O CafeRadar é uma plataforma independente de informação financeira, pesquisa quantitativa e estudos de mercado. Os fechamentos diários, filtros algorítmicos e estudos de alocação têm finalidade estritamente jornalística, tecnológica e educacional. Não constituem oferta pública, consultoria de investimentos individualizada (Resolução CVM nº 19/2021), gestão de carteira nem recomendação de compra ou venda de valores mobiliários (Resolução CVM nº 20/2021). Os sinais do Swing Trade representam filtros técnicos matemáticos e não correspondem a operações executadas na carteira real do autor. O CafeRadar não custodia valores, não recebe corretagem e não executa ordens. Renda variável envolve risco de perda de capital; rentabilidade passada obtida em simulação algorítmica não garante retornos futuros.
+          O CafeRadar é uma plataforma independente de informação financeira, pesquisa quantitativa e estudos de mercado. As ferramentas e conteúdos disponibilizados têm finalidade estritamente informativa, tecnológica e educacional, e não substituem a conferência por um contador habilitado nem a validação nos programas oficiais da Receita Federal do Brasil. Não constituem oferta pública, consultoria de investimentos individualizada (Resolução CVM nº 19/2021), gestão de carteira nem recomendação de compra ou venda de valores mobiliários (Resolução CVM nº 20/2021). O CafeRadar não custodia valores, não recebe corretagem e não executa ordens.
         </p>
         <p class="copy-texto">© 2026 CafeRadar. Todos os direitos reservados.</p>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261222r1"></script>
-
-  <!-- Modais de Governança & Ciência do Usuário (CVM 19 e 20) -->
-  <div id="modal-governanca-swing" class="modal-governanca" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-swing" style="display:none;">
-    <div class="modal-governanca-backdrop" data-fechar-modal="swing"></div>
-    <div class="modal-governanca-conteudo">
-      <div class="modal-header">
-        <span style="font-size:1.6rem;" aria-hidden="true">⚖️</span>
-        <h3 id="titulo-modal-swing">Aviso de Pesquisa Quantitativa: Swing Trade B3</h3>
-      </div>
-      <div class="modal-corpo">
-        <p><strong>Antes de visualizar os dados desta seção, compreenda os critérios de governança:</strong></p>
-        <ul>
-          <li><strong>Filtros Estatísticos Automatizados:</strong> Os ativos listados decorrem de fórmulas matemáticas pré-programadas de volatilidade e reversão à média, <em>não correspondendo necessariamente a operações executadas na carteira do autor</em>.</li>
-          <li><strong>Ausência de Recomendação:</strong> Estes dados não configuram recomendação de investimento, "call" de compra/venda nem consultoria financeira (Resoluções CVM nº 19/2021 e nº 20/2021).</li>
-          <li><strong>Risco e Ausência de Stop Loss:</strong> O modelo opera sem stop loss clássico; toda operação não encerrada no alvo permanece em aberto acumulando rebaixamento a mercado. Rentabilidade passada em backtests não é garantia de lucros futuros.</li>
-        </ul>
-      </div>
-      <div class="modal-rodape" style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-        <button type="button" id="btn-cancelar-swing" class="btn-tab" style="padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600; border:1px solid var(--borda);">
-          Voltar ao Fechamento
-        </button>
-        <button type="button" id="btn-concordo-swing" class="btn-faixa-app" style="padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:700;">
-          Compreendo e Desejo Acessar o Estudo
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-governanca-alocacao" class="modal-governanca" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-alocacao" style="display:none;">
-    <div class="modal-governanca-backdrop" data-fechar-modal="alocacao"></div>
-    <div class="modal-governanca-conteudo">
-      <div class="modal-header">
-        <span style="font-size:1.6rem;" aria-hidden="true">🏛️</span>
-        <h3 id="titulo-modal-alocacao">Aviso de Estudo Conceitual: Radar de Longo Prazo</h3>
-      </div>
-      <div class="modal-corpo">
-        <p><strong>Antes de visualizar os estudos macroeconômicos de alocação:</strong></p>
-        <ul>
-          <li><strong>Modelo Teórico Quantitativo:</strong> As proporções exibidas são geradas por algoritmos conceituais para fins didáticos e de simulação acadêmica sobre classes de ativos.</li>
-          <li><strong>Não é Carteira Personalizada:</strong> O modelo não avalia o seu perfil de investidor, tolerância a perdas, horizonte de vida ou necessidades de liquidez particulares.</li>
-          <li><strong>Decisão Autônoma:</strong> O conteúdo não substitui consultoria individualizada nem dispensa a realização de avaliação própria antes de qualquer alocação de recursos.</li>
-        </ul>
-      </div>
-      <div class="modal-rodape" style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-        <button type="button" id="btn-cancelar-alocacao" class="btn-tab" style="padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600; border:1px solid var(--borda);">
-          Voltar ao Fechamento
-        </button>
-        <button type="button" id="btn-concordo-alocacao" class="btn-faixa-app" style="padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:700;">
-          Compreendo e Desejo Acessar o Modelo
-        </button>
-      </div>
-    </div>
-  </div>
-
-      <!-- Banner informativo de Cookies & Privacidade (LGPD) -->
+  <!-- Banner informativo de Cookies & Privacidade (LGPD) -->
   <div id="banner-cookies-lgpd" class="banner-cookies-lgpd" role="region" aria-label="Aviso de privacidade e cookies" style="display:none;">
     <div class="banner-cookies-texto">
       Utilizamos cookies e tecnologias semelhantes conforme nossa <a href="/privacy.html">Política de Privacidade</a> para melhorar sua experiência e analisar o tráfego.
@@ -1220,15 +606,15 @@
         if (linkGerenciar) {
           linkGerenciar.addEventListener('click', function(e) {
             e.preventDefault();
-            try { localStorage.removeItem('caferadar_cookies_ack'); } catch(err){}
-            if (banner) { banner.style.display = 'flex'; }
+            if (banner) banner.style.display = 'flex';
           });
         }
-
-        if (ack === null && banner) { banner.style.display = 'flex'; }
+        if (!ack && banner) {
+          banner.style.display = 'flex';
+        }
         if (btnAceitar) {
           btnAceitar.addEventListener('click', function() {
-            try { localStorage.setItem('caferadar_cookies_ack', 'true'); } catch(e){}
+            localStorage.setItem('caferadar_cookies_ack', 'true');
             if (typeof gtag === 'function') {
               gtag('consent', 'update', {
                 'ad_storage': 'granted',
@@ -1242,7 +628,7 @@
         }
         if (btnRecusar) {
           btnRecusar.addEventListener('click', function() {
-            try { localStorage.setItem('caferadar_cookies_ack', 'false'); } catch(e){}
+            localStorage.setItem('caferadar_cookies_ack', 'false');
             if (typeof gtag === 'function') {
               gtag('consent', 'update', {
                 'ad_storage': 'denied',

@@ -1,18 +1,7 @@
 name: Atualizar CafeRadar na Nuvem (Portal & Cotações)
 
 on:
-  schedule:
-    # Horários em UTC (Brasília = UTC - 3)
-    # 11:00 UTC = 08h00 Brasília (Café Matinal / Pré-Mercado, Seg a Sex)
-    - cron: '0 11 * * 1-5'
-    # 13:30 UTC = 10h30 Brasília (Abertura B3 / Primeiros Negócios, Seg a Sex)
-    - cron: '30 13 * * 1-5'
-    # 16:00 UTC = 13h00 Brasília (Atualização de Almoço, Seg a Sex)
-    - cron: '0 16 * * 1-5'
-    # 21:15 UTC = 18h15 Brasília (Fechamento B3 consolidado, Seg a Sex)
-    - cron: '15 21 * * 1-5'
-
-  # Permite executar manualmente pelo site ou app do GitHub a qualquer momento
+  # Edições arquivadas. Os horários originais estão no backup da desativação.
   workflow_dispatch:
     inputs:
       edicao:
