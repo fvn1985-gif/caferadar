@@ -19,6 +19,7 @@ import re
 from datetime import datetime
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -435,7 +436,6 @@ def gerar_pagina_edicao(
         aviso_captura_html = ""
 
     if sem_captura:
-        meta_robots = '<meta name="robots" content="noindex, nofollow">'
         adsense_head_tag = ""
         bloco_contexto_metodologico = ""
         bloco_ferramentas_portal = ""
@@ -445,7 +445,6 @@ def gerar_pagina_edicao(
       </div>
         '''
     else:
-        meta_robots = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
         adsense_head_tag = '\n  <!-- Google AdSense Oficial -->\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6721082194258309" crossorigin="anonymous"></script>'
         bloco_contexto_metodologico = _construir_bloco_contexto_metodologico(slug_canonico)
         bloco_ferramentas_portal = _construir_bloco_ferramentas_portal()
@@ -459,7 +458,7 @@ def gerar_pagina_edicao(
   <title>{_esc(titulo_seo)}</title>
   <meta name="description" content="{_esc(subtitulo)}">
   <meta name="author" content="Fernando Rossi">
-  {meta_robots}
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="{_esc(canonical_url)}">
 
   <!-- Preconnect & Preload de Performance -->
@@ -746,6 +745,7 @@ def gerar_pagina_redirect(slug_destino: str, titulo_destino: str, canonical_url:
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, follow">
   <title>Redirecionando... | CafeRadar</title>
   <link rel="canonical" href="{_esc(canonical_url)}">
   <meta http-equiv="refresh" content="0; url={_esc(slug_destino)}">
@@ -834,8 +834,11 @@ def extrair_metadados_edicao_html(arq_path: Path) -> dict | None:
     # Se for página de redirect prévia, pula para não duplicar no índice
     if "Redirecionando..." in html and 'http-equiv="refresh"' in html:
         return None
-    # Páginas retiradas por correção editorial não devem voltar ao acervo.
-    if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', html, re.IGNORECASE):
+    # O noindex do acervo não determina a presença na lista interna.
+    if re.search(r"<title>\s*Correção Editorial\b", html, re.IGNORECASE) or (
+        "⚠️ Edição sem captura no horário:" in html
+        or arq_path.name == "2026-11-09-matinal.html"
+    ):
         return None
 
     m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.DOTALL)
@@ -899,6 +902,11 @@ def edicao_tem_data_compativel(data_ref: str, ed_dados: dict) -> bool:
         return False
     return True
 
+def _url_oculta_no_sitemap(url: str) -> bool:
+    caminho = urlsplit(url).path
+    return caminho in {"/edicoes", "/historico-swing.html"} or caminho.startswith("/edicoes/")
+
+
 def atualizar_sitemap_edicoes(novas_edicoes_urls: list[dict], bases: list[Path] | None = None, data_hoje: str = ""):
     target_bases = bases if bases is not None else _detectar_bases_acervo()
     for base in target_bases:
@@ -909,51 +917,27 @@ def atualizar_sitemap_edicoes(novas_edicoes_urls: list[dict], bases: list[Path] 
         with open(sm_file, "r", encoding="utf-8") as f:
             content = f.read()
 
-        # Atualiza lastmod da Home e de /edicoes/
+        # Atualiza lastmod da Home
         if data_hoje:
             content = re.sub(
                 r"(<loc>https://caferadar\.com\.br/</loc>\s*<lastmod>)[^<]+(</lastmod>)",
                 rf"\g<1>{data_hoje}\g<2>",
                 content
             )
-            content = re.sub(
-                r"(<loc>https://caferadar\.com\.br/edicoes/</loc>\s*<lastmod>)[^<]+(</lastmod>)",
-                rf"\g<1>{data_hoje}\g<2>",
-                content
-            )
 
-                # Remove URLs de stubs / redirects legados e páginas sem captura legítima
-        content = re.sub(
-            r"\s*<url>\s*<loc>https://caferadar\.com\.br/edicoes/2026-11-09-matinal\.html</loc>[\s\S]*?</url>",
-            "",
-            content
-        )
-        # Remove URLs de stubs / redirects legados do sitemap
-        content = re.sub(
-            r"\s*<url>\s*<loc>https://caferadar\.com\.br/edicoes/[^<]+-(?:almoco|negocios)\.html</loc>[\s\S]*?</url>",
-            "",
-            content
-        )
-
-        def retirar_pagina_noindex(match):
-            url_match = re.search(r"<loc>https://caferadar\.com\.br/edicoes/([^<]+\.html)</loc>", match.group(0))
-            if url_match:
-                pagina = base / "edicoes" / url_match.group(1)
-                if pagina.is_file() and re.search(
-                    r'<meta\s+name="robots"\s+content="[^"]*noindex',
-                    pagina.read_text(encoding="utf-8", errors="replace"),
-                    re.IGNORECASE,
-                ):
-                    return ""
+        def retirar_url_oculta(match):
+            loc = re.search(r"<loc>\s*([^<]+?)\s*</loc>", match.group(0))
+            if loc and _url_oculta_no_sitemap(loc.group(1)):
+                return ""
             return match.group(0)
 
-        content = re.sub(r"\s*<url>[\s\S]*?</url>", retirar_pagina_noindex, content)
+        content = re.sub(r"\s*<url>[\s\S]*?</url>", retirar_url_oculta, content)
 
         # Inserção de novas URLs canônicas
         for item in novas_edicoes_urls:
             url = item["url"]
             lastmod = item["lastmod"]
-            if url not in content:
+            if not _url_oculta_no_sitemap(url) and url not in content:
                 prio = "0.7" if lastmod == data_hoje else "0.5"
                 entry = f"""  <url>
     <loc>{url}</loc>
@@ -963,27 +947,11 @@ def atualizar_sitemap_edicoes(novas_edicoes_urls: list[dict], bases: list[Path] 
 </urlset>"""
                 content = content.replace("</urlset>", entry)
 
-        # Reajuste de lastmod e prioridades nas edições:
-        # cada /edicoes/YYYY-MM-DD-*.html usa sua própria data YYYY-MM-DD como lastmod real
-        def ajustar_bloco_url_edicao(m):
-            bloco = m.group(0)
-            m_ed = re.search(r"<loc>https://caferadar\.com\.br/edicoes/(\d{4}-\d{2}-\d{2})-[^<]+\.html</loc>", bloco)
-            if m_ed:
-                dt_real = m_ed.group(1)
-                bloco = re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{dt_real}</lastmod>", bloco)
-                if data_hoje:
-                    prio = "0.7" if dt_real == data_hoje else "0.5"
-                    bloco = re.sub(r"<priority>[^<]+</priority>", f"<priority>{prio}</priority>", bloco)
-            return bloco
-
-        content = re.sub(r"<url>[\s\S]*?</url>", ajustar_bloco_url_edicao, content)
-
         with open(sm_file, "w", encoding="utf-8") as f:
             f.write(content)
         print(f"Sitemap atualizado com sucesso em {sm_file}")
 
 def gerar_todas_edicoes(include_deploy: bool = False):
-    novas_urls_sitemap = []
     target_bases = _detectar_bases_acervo(include_deploy)
     # target_bases já inclui web_deploy quando include_deploy=True
 
@@ -1104,11 +1072,6 @@ def gerar_todas_edicoes(include_deploy: bool = False):
             with open(out_file, "w", encoding="utf-8") as out:
                 out.write(html_content)
             print(f"[OK] Edição canônica gerada: {out_file.name}")
-
-            url_canonica = f"https://caferadar.com.br/edicoes/{nome_arq}"
-            if not ed_dados.get("sem_captura_legitima", False):
-                if not any(x["url"] == url_canonica for x in novas_urls_sitemap):
-                    novas_urls_sitemap.append({"url": url_canonica, "lastmod": data_ref})
 
         # 3. Geração de redirects de compatibilidade para URLs legadas (-almoco.html, -negocios.html)
         # Para todos os dias presentes no acervo, se houver -almoco.html, ele deve redirecionar para -abertura.html
@@ -1287,15 +1250,11 @@ def gerar_todas_edicoes(include_deploy: bool = False):
         arquivos_acervo.sort(key=lambda x: x["sort_key"], reverse=True)
 
         itens_acervo_html = ""
-        mapa_urls_sitemap = {it["url"]: it["lastmod"] for it in novas_urls_sitemap if isinstance(it, dict) and "url" in it}
         for item in arquivos_acervo:
             if item["arquivo"] == "2026-11-09-matinal.html" or "sem captura" in item["titulo"].lower():
                 continue
-            url_item = f"https://caferadar.com.br/edicoes/{item['arquivo']}"
             m_dt_arq = re.match(r"^(\d{4}-\d{2}-\d{2})-", item["arquivo"])
             dt_arq_iso = m_dt_arq.group(1) if m_dt_arq else (item.get("data_iso") or data_ref)
-            if url_item not in mapa_urls_sitemap:
-                mapa_urls_sitemap[url_item] = dt_arq_iso
             eh_fds_arq = False
             try:
                 eh_fds_arq = datetime.strptime(dt_arq_iso, "%Y-%m-%d").weekday() >= 5
@@ -1322,6 +1281,7 @@ def gerar_todas_edicoes(include_deploy: bool = False):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
   <title>Acervo Histórico de Edições do Pregão B3 | CafeRadar B3</title>
   <meta name="description" content="Arquivo permanente com todas as edições diárias (Café Matinal, Abertura B3 e Fechamento) do CafeRadar. Dados históricos oficiais do pregão da B3.">
   <link rel="canonical" href="https://caferadar.com.br/edicoes/">
@@ -1395,6 +1355,9 @@ def gerar_todas_edicoes(include_deploy: bool = False):
   </header>
 
   <main class="container" style="max-width:860px; margin:32px auto 60px;">
+    <aside aria-label="Aviso de acervo" style="background:var(--destaque-suave); border:1px solid var(--borda); border-radius:var(--raio-md); padding:14px 18px; margin-bottom:20px;">
+      Acervo encerrado em dez/2026 — o CafeRadar agora é a <a href="/carteira-ir.html">Carteira IR</a>.
+    </aside>
     <h1 style="font-size:1.6rem; color:var(--primaria); font-weight:800; margin-bottom:8px;">📚 Acervo Permanente de Edições</h1>
     <p style="font-size:0.95rem; color:var(--texto-secundario); margin-bottom:28px;">
       Consulte o histórico de todas as sínteses do pregão diário publicadas pelo CafeRadar, com cotações preservadas, blue chips e destaques da B3.
@@ -1488,9 +1451,7 @@ def gerar_todas_edicoes(include_deploy: bool = False):
             f_idx.write(index_acervo)
         print(f"[OK] Acervo index gerado: {edicoes_dir / 'index.html'}")
 
-    if mapa_urls_sitemap:
-        lista_sitemap = [{"url": u, "lastmod": lm} for u, lm in sorted(mapa_urls_sitemap.items())]
-        atualizar_sitemap_edicoes(lista_sitemap, bases=target_bases, data_hoje=data_ref)
+        atualizar_sitemap_edicoes([], bases=[base], data_hoje=data_ref)
 
 if __name__ == "__main__":
     import sys
